@@ -48,3 +48,20 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] **사용자 확인**: `status: review` 4장 (커클랜드 무드컷 2, 음 리슬링 병 사진, 진맥소주 식탁 사진) → 4장 모두 ok
 - [ ] (MVP 이후) 블로그 113개 전체 이미지 일괄 분류
 - [ ] **사용자**: 판매처에 상품 이미지 사용 허락 문의 (진도홍주, 진맥소주). 답변을 `context-notes.md` 에 기록
+
+## 4단계 — Remotion 템플릿 1종
+
+완료 기준: Studio 미리보기, 1080×1920 30초 렌더, "이 정도면 올린다" 수준
+
+- [x] 작업 브랜치 `feat/render-template`
+- [x] Remotion 공식 스킬 설치, 라이선스 확인 (개인 무료·상업 가능)
+- [x] `packages/render` 뼈대 — Remotion 4 + Studio, `card-v1` 컴포지션이 `RenderProps` 를 입력으로 받음
+- [x] Pretendard 로컬 폰트
+- [x] 샘플 2개 — 진맥소주(store_pick), 수이진(review). 손으로 쓴 `ClipScript` 장면 + 맥 `say` 임시 오디오 → `props.json`
+- [x] 장면 5종 (훅·제품·데이터시트·한줄평·CTA), 카드 전환
+- [x] 데이터시트 게이지 — `cue` 프레임에 하나씩 채움
+- [x] 단어 하이라이트 자막, 하단 진행 바
+- [x] 사진 줌·패닝 (`motion`), 3:4 원본은 흐린 배경 + 카드
+- [ ] 팔레트 3안(밤술·한지·보틀그린) Studio 비교 → **사용자 선택** → CLAUDE.md 에 기록
+- [ ] 1080×1920 렌더, 사용자가 보고 "올린다" 판정
+- [ ] typecheck·test, DEV_LOG, 커밋

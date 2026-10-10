@@ -4,6 +4,7 @@ import { Scene } from "./script.ts";
 
 export const Word = z.object({
   text: z.string(), // 자막에 보일 표기 (show 가 있으면 show 기준)
+  // 오디오 시작 기준 ms
   startMs: z.number().int().nonnegative(),
   endMs: z.number().int().nonnegative(),
 });
@@ -14,7 +15,7 @@ export const RenderScene = z.object({
   startFrame: z.number().int().nonnegative(),
   durationFrames: z.number().int().positive(),
   words: z.array(Word),
-  cueFrames: z.record(z.string(), z.number().int().nonnegative()), // "gauge:0" → 프레임
+  cueFrames: z.record(z.string(), z.number().int().nonnegative()), // "gauge:0" → 컴포지션 기준 절대 프레임 (startFrame 과 같은 기준)
 });
 export type RenderScene = z.infer<typeof RenderScene>;
 
