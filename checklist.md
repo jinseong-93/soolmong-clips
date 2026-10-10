@@ -65,3 +65,10 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] 팔레트 3안(밤술·한지·보틀그린) Studio 비교 → **사용자 선택: 밤술** → CLAUDE.md 에 기록
 - [x] 1080×1920 렌더 (`jobs/<글번호>/sample.mp4`, 20.1초·21.2초), 사용자 확인 완료
 - [x] typecheck·test, DEV_LOG, 커밋
+
+## 5단계 — TTS + 정렬
+
+- [x] 작업 브랜치 `feat/tts`
+- [x] Azure Speech F0 리소스, `.env` 키 확인 (음성 목록 API 200)
+- [x] 음성 비교 → **사용자 선택: `ko-KR-InJoonNeural`, 속도 +20%**
+- [ ] F0 상업적 사용 여부 → 8단계 전에 S0 전환 판단

@@ -65,7 +65,8 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 
 #### 아직 정하지 않은 것 (추측으로 채우지 마세요)
 
-- Azure 한국어 Neural 음성 (후보 3~4개 비교 후 1개 고정)과 브랜드명 발음 사전
+- 브랜드명 발음 사전
+- Azure F0 음성의 상업적 사용 가능 여부 (약관 문구가 유료 계층 한정으로 읽힘. 8단계 실전 업로드 전에 S0 로 올릴지 결정. `context-notes.md`)
 - 로고·워터마크 위치, BGM 사용 여부와 음원 출처
 - 쇼핑커넥트 판매처 이미지의 영상 사용 허용 범위 (약관에 언급 없음. 출처 표기 조건으로 사용 중, 판매처 답변 대기. `context-notes.md`)
 - 네이버 클립의 주류 콘텐츠·AI 음성·이미지 표기 정책, 제휴 표시 방식
@@ -85,7 +86,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 폰트 | Pretendard (로컬) | 상업 이용 가능 |
 | 본문 추출 | cheerio, rss-parser | 네이버 블로그 HTML/RSS |
 | LLM | @anthropic-ai/sdk | 대본 생성 전용 (구조화 출력) |
-| TTS | Azure Speech SDK (F0) | 교체 후보 ElevenLabs. 출력은 `{ audio, words[] }` 로 통일 |
+| TTS | Azure Speech SDK (F0) | 음성 `ko-KR-InJoonNeural`, 속도 `+20%` (2026-10-11 확정). 교체 후보 ElevenLabs. 출력은 `{ audio, words[] }` 로 통일 |
 | CLI | commander, tsx | |
 | 테스트 | vitest | 데이터시트 파서 회귀 테스트 |
 

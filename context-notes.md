@@ -118,3 +118,11 @@
 
 - 사용자가 Studio 에서 3안을 비교하고 A 밤술(#14161F/#F4EDE1/#E0A458)을 골랐습니다. 노트에 적은 대로 한지·보틀그린은 지웠습니다.
 - 팔레트가 하나뿐이라 컴포지션 입력에서 `palette` 를 빼고 `{ postId }` 만 받습니다. 컴포지션도 샘플당 1개(`jinmaek-store-pick`, `suijin-review`)로 줄였습니다.
+
+## 2026-10-11 — TTS 음성 InJoon, 속도 +20% 확정 (5단계 시작)
+
+- Azure Speech F0 리소스(`koreacentral`)를 만들었습니다. 음성 목록 API 로 받은 ko-KR Neural 음성은 10개입니다.
+- 내레이션용 태그가 붙은 5개(SunHi·SeoHyeon·InJoon·Hyunsu·HyunsuMultilingual)로 진맥소주 샘플 대본(128음절)을 +10% 속도로 읽혀 비교했고, 사용자가 **`ko-KR-InJoonNeural`**(남성, 대화·내레이션 태그)을 골랐습니다.
+- InJoon 은 +10% 에서도 쉼 없이 27.0초라, 장면 사이 쉼을 더하면 30초 한도에 닿습니다. +20%(24.7초)·+30%(22.8초)를 다시 비교해 사용자가 **+20%** 를 골랐습니다. SSML `<prosody rate="+20%">` 로 적용합니다.
+- 비교 파일은 `jobs/_voices/` 에 있습니다(커밋하지 않음).
+- **F0 의 상업적 사용은 불확실합니다.** Microsoft Q&A 에 인용된 제품 약관에 "For Customers of the paid tier TTS Service only" 문구가 있고 답변이 엇갈립니다. 개발과 비교는 F0 로 하고, 8단계 실전 업로드 전에 같은 리소스를 S0 로 올릴지 다시 판단합니다.
