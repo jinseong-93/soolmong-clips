@@ -1,5 +1,11 @@
 # DEVLOG
 
+## 2026-10-10 — 파서 회귀 테스트용 fixture 7개 추가
+
+- 무엇을: 술몽 글 7개의 모바일 HTML(2026-10-10 수집)과 선정 이유·조회수를 담은 `fixtures/index.json` 추가
+- 왜: 2단계 파서를 네이버에 매번 요청하지 않고 고정된 원문으로 검증하려고
+- 트레이드오프: 계획서의 6개에 다제품 글(커클랜드) 1개를 더함. HTML 을 그대로 커밋해 약 650KB 가 저장소에 들어감
+
 ## 2026-10-10 — pnpm 모노레포와 schema 패키지 구성
 
 - 무엇을: pnpm workspace, 공통 tsconfig, `@soolmong/schema` 에 PostData·ClipScript·RenderProps zod 스키마와 계약 테스트 8개 추가

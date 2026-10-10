@@ -1,0 +1,13 @@
+{
+  "fetchedAt": "2026-10-10",
+  "source": "https://m.blog.naver.com/soolmong/<postId> (모바일 User-Agent)",
+  "posts": [
+    { "postId": "224317733873", "title": "산토리 수이진", "category": "whisky", "products": 1, "views": 668, "why": "예전 포맷(체크리스트)" },
+    { "postId": "224316624381", "title": "신동엽 블랙서클", "category": "whisky", "products": 1, "views": 583, "why": "예전 포맷, 비표준 축(타격감)" },
+    { "postId": "224349509792", "title": "일품진로", "category": "traditional", "products": 1, "views": 709, "why": "쇼핑 링크 없는 전통주 → review, 체험형, 📝 줄바꿈" },
+    { "postId": "224405738671", "title": "편의점 음 리슬링", "category": "wine", "products": 1, "views": 238, "why": "와인, 최신 포맷, 📝 줄바꿈" },
+    { "postId": "224411225043", "title": "진도아리랑 홍주", "category": "traditional", "products": 1, "views": 56, "why": "store_pick, 쇼핑 링크 있음" },
+    { "postId": "224423759599", "title": "안동 진맥소주", "category": "traditional", "products": 1, "views": 39, "why": "store_pick, 쇼핑 링크 있음" },
+    { "postId": "224331996951", "title": "커클랜드 위스키", "category": "whisky", "products": 2, "views": 723, "why": "다제품 파서 검증, 첫 compare 후보" }
+  ]
+}
