@@ -13,8 +13,9 @@ const SAMPLES = join(ROOT, "packages/render/samples");
 const FPS = 30;
 const RATE = 24000;
 const LEAD_MS = 200; // 첫 음성 전 여백
-const SEGMENT_GAP_MS = 120;
-const SCENE_GAP_MS = 350;
+const SEGMENT_GAP_MS = 80;
+const SCENE_GAP_MS = 250;
+const SAY_RATE = "220"; // 분당 단어 수. Yuna 기본(약 180)보다 빠르게
 const TAIL_MS = 1000; // CTA 뒤 여백
 
 const ids = process.argv.slice(2).length > 0
@@ -25,7 +26,7 @@ const ids = process.argv.slice(2).length > 0
 function speak(text: string, dir: string, n: number): Buffer {
   const aiff = join(dir, `${n}.aiff`);
   const wav = join(dir, `${n}.wav`);
-  execFileSync("say", ["-v", "Yuna", "-o", aiff, text]);
+  execFileSync("say", ["-v", "Yuna", "-r", SAY_RATE, "-o", aiff, text]);
   execFileSync("afconvert", ["-f", "WAVE", "-d", `LEI16@${RATE}`, "-c", "1", aiff, wav]);
   return pcmData(readFileSync(wav));
 }
