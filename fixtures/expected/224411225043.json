@@ -1,0 +1,26 @@
+{
+  "category": "traditional",
+  "experienced": false,
+  "hasDisclosure": true,
+  "products": [
+    {
+      "name": "진도아리랑 홍주",
+      "verdict": "달콤함이 아니라 깊이로 승부하는, 어른의 붉은 술이에요.",
+      "datasheet": {
+        "title": "술몽 데이터시트: 진도아리랑 홍주",
+        "kind": "gauge",
+        "items": [
+          { "label": "부드러움", "value": 2.5, "note": "40도라 첫입은 힘 있는 편" },
+          { "label": "향의 강도", "value": 4, "note": "지초·누룩의 개성 있는 향" },
+          { "label": "도수", "value": 5, "note": "40도, 증류주급" },
+          { "label": "가성비", "value": 3, "note": "선물·특별한 날용" }
+        ]
+      }
+    }
+  ],
+  "tips": [
+    { "title": "술몽의 홍주 꿀팁", "bullets": ["유통기한이 따로 없어요", "보관은 직사광선 피해 서늘한 곳에", "고도수라 급하게 들이켜기보단"] }
+  ],
+  "hashtags": ["진도홍주", "진도아리랑홍주", "홍주", "지초", "전통주", "우리술", "리큐르", "증류주", "40도전통주", "진도특산주", "전통주선물", "홈술", "술몽"],
+  "shoppingLinks": ["https://naver.me/IFEkh9NU"]
+}

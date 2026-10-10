@@ -1,0 +1,24 @@
+{
+  "category": "traditional",
+  "experienced": true,
+  "hasDisclosure": true,
+  "products": [
+    {
+      "name": "안동 진맥소주 40도",
+      "verdict": "소주라기보단, 밀로 만든 우리 위스키 같은 술이에요.",
+      "datasheet": {
+        "title": "술몽 데이터시트: 안동 진맥소주 40도",
+        "kind": "gauge",
+        "items": [
+          { "label": "부드러움", "value": 4, "note": "40도인데 25도급 순한 목넘김" },
+          { "label": "통밀 고소함", "value": 4, "note": "고소함 위에 은은한 풀꽃 향" },
+          { "label": "도수", "value": 5, "note": "40도 고도주, 한두 잔씩" },
+          { "label": "가성비", "value": 3, "note": "프리미엄·선물용 가격대" }
+        ]
+      }
+    }
+  ],
+  "tips": [],
+  "hashtags": ["안동진맥소주", "진맥소주", "맹개마을", "밀소주", "증류식소주", "증류주", "전통주", "우리술", "유기농소주", "프리미엄소주", "안동소주", "위스키같은소주", "전통주선물", "술몽"],
+  "shoppingLinks": ["https://naver.me/xEXdhgGd"]
+}
