@@ -48,7 +48,7 @@
 
 ### 현재 상태
 
-**3단계(이미지 라이브러리)까지 완료 (2026-10-10).** 다음은 4단계 Remotion 템플릿입니다.
+**4단계(Remotion 템플릿)까지 완료 (2026-10-10).** 다음은 5단계 TTS + 정렬입니다. 임시 음성(맥 `say`)은 Azure Neural 음성으로 바꿉니다.
 MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따릅니다.
 디자인이 가장 주관적이고 반복이 많으므로 **Remotion 템플릿(4단계)을 TTS·LLM보다 먼저** 만듭니다.
 
@@ -57,7 +57,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 1 뼈대와 계약 (모노레포, `schema`, fixture 7개) | ✅ |
 | 2 ingest 파서 (`parsePost`, `fetchPostHtml`) | ✅ |
 | 3 이미지 라이브러리 구축 (`library/index.json`, `blocked.json`) | ✅ |
-| 4 Remotion 템플릿 1종 | ⬜ |
+| 4 Remotion 템플릿 1종 (`card-v1`, 팔레트 밤술) | ✅ |
 | 5 TTS + 정렬 | ⬜ |
 | 6 대본 생성 | ⬜ |
 | 7 CLI 관통 (`clip make`) | ⬜ |
@@ -69,7 +69,6 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 로고·워터마크 위치, BGM 사용 여부와 음원 출처
 - 쇼핑커넥트 판매처 이미지의 영상 사용 허용 범위 (약관에 언급 없음. 출처 표기 조건으로 사용 중, 판매처 답변 대기. `context-notes.md`)
 - 네이버 클립의 주류 콘텐츠·AI 음성·이미지 표기 정책, 제휴 표시 방식
-- Remotion 개인 무료 라이선스 조건
 
 ---
 
@@ -118,7 +117,8 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 
 아래는 해당 단계에서 만들 예정입니다.
 
-- 미리보기:  Remotion Studio (`render` 패키지, 4단계)
+- 미리보기:  `pnpm --filter render studio` (Remotion Studio, http://localhost:3000)
+- 샘플 다시 만들기: `node scripts/make-render-sample.ts` (맥 `say` 임시 음성 → `jobs/<글번호>/audio.wav`, `props.json`)
 - 글 목록 갱신: `clip sync` (MVP 이후)
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 클립 생성:  `clip make <글번호|URL> [--from=<단계>]` (7단계)
