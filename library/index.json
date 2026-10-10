@@ -87,7 +87,7 @@
         "bar",
         "warm"
       ],
-      "status": "review",
+      "status": "ok",
       "note": "배경에 흐릿하게 건배하는 사람들이 있음. 음주 장면 연출 지양 규칙에 걸리는지 확인 필요",
       "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTFfMTIy/MDAxNzgzNzYwNzUxNzcz.5zCFLc-wCDAqPwQzCxsXkslyl93mZDnKLL-GXnuDVQAg.IEbfdWhe_YKFKaxSrqp53zGuPlAaNgoGOVxgAjyo03gg.JPEG/9d3712a1-a829-43cc-88e4-25198d323df2.jpg",
       "sha256": "f54cd8105d244552c02004697fb326e2f90e9d81a00b27dbac4ac9496c263425"
@@ -106,7 +106,7 @@
         "bar",
         "dark"
       ],
-      "status": "review",
+      "status": "ok",
       "note": "배경에 흐릿하게 사람들이 있음. 음주 장면 연출 지양 규칙에 걸리는지 확인 필요",
       "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTFfMjIz/MDAxNzgzNzYwNzcxMzI2.7dEAcBOKgcbIRvziRdi9M0AnXntM7TCoD5bqIwupkdsg.hk1A4mqZgWE8ql884mRG4BotjdMgGfykMuuid-3nK-Ug.JPEG/e5a45394-da20-4782-b88c-bade5ca48b48.jpg",
       "sha256": "ca4bc44f194063f682b271c6de4c98eff77ab45462ce630a8e2f8ed0186eae8b"
@@ -159,7 +159,7 @@
         "snack",
         "indoor"
       ],
-      "status": "review",
+      "status": "ok",
       "note": "배경이 어수선함(방·TV). 다른 제품 포장 일부가 보임",
       "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDlfOTAg/MDAxNzg4OTE4ODQ2MDUx.qT9WtjErRIWmqEKQi496lB5mJpGkShJrz-nWJJXTZugg.xOlND1ha575v4wLnqdVMr4_zmtpd7rUayof9HGS9yOsg.PNG/image.png",
       "sha256": "699dc0e6c4f1cbe569eae323d5041575e354b2c9195e16469979750237950328"
@@ -247,7 +247,7 @@
         "box",
         "bottle"
       ],
-      "status": "review",
+      "status": "ok",
       "note": "노트북(애플 로고)과 사람 손이 보임",
       "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MjdfODQg/MDAxNzkwNDgwNjk1OTcz.jrSWrzRA-Q4CHwLrzdPArAi63P8YxgJLccYVQu1mEKYg.xpCAaZbXEV08hk7x4j2kflfSjsqd8NwpRJNHwP932oAg.PNG/image.png",
       "sha256": "b49fde77179cecd3970a09a474ae4eaf1661c95acc41421977108d48726a324f"

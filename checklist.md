@@ -45,5 +45,5 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] `library/index.json` (schema `LibraryIndex`), 파일을 photos·mood·shopping 으로 이동
 - [x] 금지 이미지 — 아이리쉬 위스키 글(224213604122) 4장 `library/blocked.json` 등록
 - [x] 라이브러리 검증 테스트
-- [ ] **사용자 확인**: `status: review` 4장 (커클랜드 무드컷 2, 음 리슬링 병 사진, 진맥소주 식탁 사진)
+- [x] **사용자 확인**: `status: review` 4장 (커클랜드 무드컷 2, 음 리슬링 병 사진, 진맥소주 식탁 사진) → 4장 모두 ok
 - [ ] (MVP 이후) 블로그 113개 전체 이미지 일괄 분류
