@@ -1,5 +1,11 @@
 # DEVLOG
 
+## 2026-10-10 — pnpm 모노레포와 schema 패키지 구성
+
+- 무엇을: pnpm workspace, 공통 tsconfig, `@soolmong/schema` 에 PostData·ClipScript·RenderProps zod 스키마와 계약 테스트 8개 추가
+- 왜: 모듈 간 계약을 제일 먼저 고정해야 ingest·script·render 를 독립적으로 만들 수 있어서
+- 트레이드오프: PostData 를 처음부터 `products[]` 로 만들어 단독 리뷰에도 배열을 씀. 데이터시트 항목명은 글마다 달라 enum 대신 문자열로 받으므로 오타를 타입으로 잡지 못함
+
 ## 2026-10-10 — 프로젝트 문서와 작업 규칙 정리
 
 - 무엇을: 다른 프로젝트에서 쓰던 CLAUDE.md 를 술몽쇼츠에 맞게 다시 쓰고, 계획서·soolmong-rules 스킬·checklist·context-notes 를 저장소에 넣음
