@@ -69,6 +69,13 @@ export function parsePost(html: string): PostData {
   return parsed.data!;
 }
 
+/** 본문 이미지만 읽습니다. 데이터시트가 없는 글(가이드·초기 리스트형)에서도 동작합니다 */
+export function parseImages(html: string): { url: string; alt?: string }[] {
+  return readComponents(load(html)).flatMap((c) =>
+    c.type === "image" ? [c.caption ? { url: c.url, alt: c.caption } : { url: c.url }] : [],
+  );
+}
+
 function readComponents($: CheerioAPI): Component[] {
   const clean = (s: string) => s.replace(/[​ ]/g, " ").replace(/\s+/g, " ").trim();
   return $(".se-main-container > .se-component")

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "sha256": "f2c3fcd921b55da9f6b1f617fc9ba320d4cf1d0a1f10b5ca642b379d4bbe9b36",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTJfNzcg/MDAxNzczMjgwMzczMTI2.3nYumsdUFwwknJ7Bbk1kyNaDbdolvUSZEH706fev3kQg.DCNrqMOxkqNNCyt9Eh-i7Yb_gT3Yb7QI8OGQiurnsogg.JPEG/unnamed.jpg",
+      "postId": "224213604122",
+      "reason": "실존 라벨(코네마라)을 AI 로 재현"
+    },
+    {
+      "sha256": "bf1e16ab2d254457bf422cba389db98c32e952c4158b95f25aa890cd3794ca50",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTJfMTQw/MDAxNzczMjgwNTYzNzg3.mU0DoD9kPtVHyN0DpZWxc0vRDOB1zS3iwxJ2-Cg-dvQg.aNshK_Ydm5iuDaZdCh_0LveEpmIAGB755JFfuwxPbb4g.JPEG/unnamed_(1).jpg",
+      "postId": "224213604122",
+      "reason": "실존 라벨(제임슨)을 AI 로 재현"
+    },
+    {
+      "sha256": "3c19a2823762e9387d84086da7acd79b6f62087270ce51b7a28505a138418ef7",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTJfMTI1/MDAxNzczMjgwODQxOTI1.D7dDDRSAw_2h_d-bU0AjY9fDIHIz5f25pTpwlN96eA8g.eQ1GcaAZJYL-Sq1pJJGH5a1K7ZP8C9WMLhNTXAhk8iIg.JPEG/unnamed_(2).jpg",
+      "postId": "224213604122",
+      "reason": "실존 라벨(부쉬밀)을 AI 로 재현"
+    },
+    {
+      "sha256": "8de7ac08d1f0d29e636121dac9158516ad887eceeb89a6c319bb0a831178cd61",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTJfMjMy/MDAxNzczMjgxMjk1MTA2._OSGFlvPj561Rqn_ZhtTWr249mE2Rnp8HQHohYjzVmAg.osb-Lwb8OL2JrUd82IewYVNvADtZu5uPvfTwBbnzJesg.JPEG/unnamed_(3).jpg",
+      "postId": "224213604122",
+      "reason": "실존 라벨(레드브레스트)을 AI 로 재현"
+    }
+  ]
+}

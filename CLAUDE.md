@@ -48,7 +48,7 @@
 
 ### 현재 상태
 
-**2단계(ingest 파서) 완료 (2026-10-10).** 다음은 3단계 이미지 라이브러리 구축입니다.
+**3단계(이미지 라이브러리) 진행 중 (2026-10-10).** review 이미지 4장 확정만 남았습니다. 다음은 4단계 Remotion 템플릿입니다.
 MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따릅니다.
 디자인이 가장 주관적이고 반복이 많으므로 **Remotion 템플릿(4단계)을 TTS·LLM보다 먼저** 만듭니다.
 
@@ -56,7 +56,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 |---|---|
 | 1 뼈대와 계약 (모노레포, `schema`, fixture 7개) | ✅ |
 | 2 ingest 파서 (`parsePost`, `fetchPostHtml`) | ✅ |
-| 3 이미지 라이브러리 구축 | ⬜ |
+| 3 이미지 라이브러리 구축 (`library/index.json`, `blocked.json`) | 🔄 |
 | 4 Remotion 템플릿 1종 | ⬜ |
 | 5 TTS + 정렬 | ⬜ |
 | 6 대본 생성 | ⬜ |
@@ -114,6 +114,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 설치:      `pnpm install`
 - 타입체크:  `pnpm typecheck` (전 패키지)
 - 테스트:    `pnpm test` (루트에서 vitest)
+- 이미지 수집: `node scripts/collect-images.ts [글번호...]` → `library/_inbox/<글번호>/` (생략하면 fixture 글). 분류 뒤 `library/` 로 옮기고 `index.json` 에 등록
 
 아래는 해당 단계에서 만들 예정입니다.
 
@@ -135,15 +136,19 @@ packages/
   assets/   이미지 슬롯 해석. library 에서만 선택, 사용 이력 관리
   render/   Remotion (Composition, 카드 컴포넌트, 자막, 진행 바)
   cli/      오케스트레이터 (clip sync / list / make)
-library/
+library/                  이미지 파일은 커밋하지 않음. 목록(json)만 커밋
+  index.json              등록된 이미지 목록 (종류·제품·태그·status·sha256). 영상에는 status ok 만
   photos/<product-slug>/  직접 촬영 실물 사진
-  mood/<category>/        검수 완료된 라벨 없는 무드컷 (+ 태그)
-  blocked.json            사용 금지 이미지 목록
+  mood/<category>/        검수 완료된 라벨 없는 무드컷
+  shopping/<product-slug>/ 쇼핑커넥트 판매처 이미지 (전통주)
+  _inbox/<글번호>/          분류 전 임시 보관소
+  blocked.json            사용 금지 이미지 목록 (sha256)
   hooks.jsonl             과거 훅 문장 기록
 posts/
   index.json              글 목록 (번호·제목·카테고리·등급·클립 제작 여부)
   <글번호>/raw.html | manuscript.txt   본문 캐시
-fixtures/                 테스트용 글 7개 (HTML) + index.json. 커밋합니다
+fixtures/                 테스트용 글 7개 (HTML) + index.json + expected/ 기댓값. 커밋합니다
+scripts/                  일회성·보조 스크립트 (node 로 바로 실행)
 jobs/<글번호>/             단계별 산출물 (위 파이프라인 표)
 ```
 

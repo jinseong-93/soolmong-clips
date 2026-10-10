@@ -13,3 +13,7 @@ library/mood/
 
 # 로컬 Claude 설정
 .claude/settings.local.json
+
+# 분류 전 이미지 임시 보관소, 판매처 이미지
+library/_inbox/
+library/shopping/

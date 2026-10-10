@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "library/mood/whisky/224317733873-01.jpg",
+      "kind": "mood",
+      "postId": "224317733873",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "bottle",
+        "gin",
+        "juniper",
+        "dark",
+        "cool"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfMjAw/MDAxNzg0MTYxODA5ODQ4.7U3Lf7Z7yppqefgBBl5cVBIiSRCIsxK0wMsT1NhNbk8g.KWKjfi06j_ONtAEd8zX6Rq6t92KJFI-32VJVmRWEGFog.JPEG/3acf3506-2e95-4105-95db-4cc11954b1f0.jpg",
+      "sha256": "55c2fa344a0aa612cd1ac0cf1039ce14f090efb6bb5b75a400ce94f3356e7cfe"
+    },
+    {
+      "file": "library/mood/whisky/224317733873-02.jpg",
+      "kind": "mood",
+      "postId": "224317733873",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "highball",
+        "lime",
+        "ice",
+        "dark",
+        "cool"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfODgg/MDAxNzg0MTYxODI5NzYw.cA6kmzKFix07EKzJqiYPxqaupu6VAIcVIJ9qn1iyD80g.e9sD33ex8poAo7YdshCORRnsYKnwkoZZNutexn79o88g.JPEG/745e31f8-0f4a-44e6-8afb-fcaf03132a19.jpg",
+      "sha256": "b99daeee290896ed10c4a416d7b2c6f9f19ef469c48c78569d79b60f164c137b"
+    },
+    {
+      "file": "library/mood/whisky/224316624381-01.jpg",
+      "kind": "mood",
+      "postId": "224316624381",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "bottle",
+        "tin-case",
+        "glencairn",
+        "bar",
+        "warm"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfMTEx/MDAxNzg0MTYyNDk4MzAx.gr8zv8RPAOwsqwq4eTEyXphR5umLXiMNN2ElOnV_26Ag.2hy14oJfczox5faFDz0xyfS7TLWezTPQSRb9x5VJt88g.JPEG/808192c3-ef02-4588-8151-9e6474354323.jpg",
+      "sha256": "6c87e7bb1763001908e2129b03ac95ec807a9955a9219fe5c3aba5e89f4a0166"
+    },
+    {
+      "file": "library/mood/whisky/224316624381-02.jpg",
+      "kind": "mood",
+      "postId": "224316624381",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "highball",
+        "lemon",
+        "ice",
+        "bar",
+        "warm"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfOTYg/MDAxNzg0MTYyNTI3NDc0.BKK3qW59Q_jW0-SSwYPYcXZj_B7Ns1VOTKdAiLsiyGog.C2yfxH3FaWypm59HsfPlLq473jbtr7ByZYMcVDY1ipwg.JPEG/bf98c796-da22-4410-b102-0c2641da1cee.jpg",
+      "sha256": "ccff96ad6a3ebad60b6dbbc16e90445eb8d7bf80cefb850645a389b4a505c1d1"
+    },
+    {
+      "file": "library/mood/whisky/224331996951-01.jpg",
+      "kind": "mood",
+      "postId": "224331996951",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "bottle",
+        "glencairn",
+        "jigger",
+        "bar",
+        "warm"
+      ],
+      "status": "review",
+      "note": "배경에 흐릿하게 건배하는 사람들이 있음. 음주 장면 연출 지양 규칙에 걸리는지 확인 필요",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTFfMTIy/MDAxNzgzNzYwNzUxNzcz.5zCFLc-wCDAqPwQzCxsXkslyl93mZDnKLL-GXnuDVQAg.IEbfdWhe_YKFKaxSrqp53zGuPlAaNgoGOVxgAjyo03gg.JPEG/9d3712a1-a829-43cc-88e4-25198d323df2.jpg",
+      "sha256": "f54cd8105d244552c02004697fb326e2f90e9d81a00b27dbac4ac9496c263425"
+    },
+    {
+      "file": "library/mood/whisky/224331996951-02.jpg",
+      "kind": "mood",
+      "postId": "224331996951",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "highball",
+        "lemon",
+        "ice",
+        "bar",
+        "dark"
+      ],
+      "status": "review",
+      "note": "배경에 흐릿하게 사람들이 있음. 음주 장면 연출 지양 규칙에 걸리는지 확인 필요",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTFfMjIz/MDAxNzgzNzYwNzcxMzI2.7dEAcBOKgcbIRvziRdi9M0AnXntM7TCoD5bqIwupkdsg.hk1A4mqZgWE8ql884mRG4BotjdMgGfykMuuid-3nK-Ug.JPEG/e5a45394-da20-4782-b88c-bade5ca48b48.jpg",
+      "sha256": "ca4bc44f194063f682b271c6de4c98eff77ab45462ce630a8e2f8ed0186eae8b"
+    },
+    {
+      "file": "library/photos/ilpum-jinro/224349509792-01.png",
+      "kind": "photo",
+      "postId": "224349509792",
+      "category": "traditional",
+      "product": "일품진로",
+      "width": 3024,
+      "height": 4032,
+      "tags": [
+        "bottle",
+        "label",
+        "plain-bg"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTdfMjM2/MDAxNzg0MjczMTM4Mzgx.PGceEtTQCu24r1Er1sbRTth8sDEDLuh2tmrTrg8LoGMg.KZ5twU46IyQeagPz7UTZPnZ1nJdpuNR-uu-xDfeEYBIg.PNG/image.png",
+      "sha256": "0d36cb6d396e5fc0d5687ece2e74cbba9c0ee85a6e7b5cf731397f5428970853"
+    },
+    {
+      "file": "library/photos/ilpum-jinro/224349509792-02.png",
+      "kind": "photo",
+      "postId": "224349509792",
+      "category": "traditional",
+      "product": "일품진로",
+      "width": 4032,
+      "height": 3024,
+      "tags": [
+        "table",
+        "food",
+        "bottle"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTdfMjgw/MDAxNzg0MjczMjQ2NjI4.Zls-4HAn4wtY1WV4gAeiFTq5pFEePRGVBkvei39fbXQg.H5nI7x3F19c-4B-h1fOasQf6Kw9OHUlN28dDfXgG7bEg.PNG/image.png",
+      "sha256": "582ce55d18608bb3b0b375f7d797d9a6e9c72a3fb2d28631db37a339089089af"
+    },
+    {
+      "file": "library/photos/mmm-riesling/224405738671-01.png",
+      "kind": "photo",
+      "postId": "224405738671",
+      "category": "wine",
+      "product": "음 리슬링",
+      "width": 3024,
+      "height": 4032,
+      "tags": [
+        "bottle",
+        "label",
+        "snack",
+        "indoor"
+      ],
+      "status": "review",
+      "note": "배경이 어수선함(방·TV). 다른 제품 포장 일부가 보임",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDlfOTAg/MDAxNzg4OTE4ODQ2MDUx.qT9WtjErRIWmqEKQi496lB5mJpGkShJrz-nWJJXTZugg.xOlND1ha575v4wLnqdVMr4_zmtpd7rUayof9HGS9yOsg.PNG/image.png",
+      "sha256": "699dc0e6c4f1cbe569eae323d5041575e354b2c9195e16469979750237950328"
+    },
+    {
+      "file": "library/photos/mmm-riesling/224405738671-02.png",
+      "kind": "photo",
+      "postId": "224405738671",
+      "category": "wine",
+      "product": "음 리슬링",
+      "width": 3024,
+      "height": 4032,
+      "tags": [
+        "glass",
+        "ice",
+        "plain-bg"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDlfMTQ4/MDAxNzg4OTE4OTIzNjI5.G7FfkCfvnlGnwLDraEz_P5Gl5j-0xOWHOf2htd-KQo0g.dPdjw6B-gWhrYi4qhilA6faUt5PwqriAz84LO-LqFRcg.PNG/image.png",
+      "sha256": "106273ea453508287c985230e4e869dc1d1ade5ee5703be9fd25c5611dc25f91"
+    },
+    {
+      "file": "library/mood/traditional/224411225043-01.png",
+      "kind": "mood",
+      "postId": "224411225043",
+      "category": "traditional",
+      "width": 765,
+      "height": 1024,
+      "tags": [
+        "cup",
+        "red",
+        "herb-root",
+        "wood",
+        "warm"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MTRfMTYx/MDAxNzg5MzYzNTMyNjI0.vMgHfV0-a-uvSo-3OdgMpk2fJcG_rJFBH12davqegvIg.uEatBHGhvcsBLXe8oWgRcG1AwefFj__sJhvrISlss08g.PNG/image.png",
+      "sha256": "dbae764215ff00090804f16795516d5e1ab42d133d2982cb33a466e3539cbf99"
+    },
+    {
+      "file": "library/shopping/jindo-hongju/224411225043-shop-01.jpg",
+      "kind": "shopping",
+      "postId": "224411225043",
+      "category": "traditional",
+      "product": "진도아리랑 홍주",
+      "width": 2967,
+      "height": 2967,
+      "tags": [
+        "bottle",
+        "box",
+        "plain-bg"
+      ],
+      "status": "ok",
+      "origin": "https://shop-phinf.pstatic.net/20230927_44/1695782103925PdUyq_JPEG/14109624009668660_1991789641.jpg",
+      "sha256": "9c06d51f024171d13ac0d37c799c5e17c74b9bff709b3e7e19630dc2abbca9e1"
+    },
+    {
+      "file": "library/photos/andong-jinmaek-soju/224423759599-01.png",
+      "kind": "photo",
+      "postId": "224423759599",
+      "category": "traditional",
+      "product": "안동 진맥소주",
+      "width": 3024,
+      "height": 4032,
+      "tags": [
+        "bottle",
+        "label",
+        "plain-bg"
+      ],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MjdfMTUz/MDAxNzkwNDgwNTI3NjAz.IiSn1l_mNeJchfnrdlwTLMVRyU9jFxhe6GkInlJokeAg.Fhh2xeO_Y9ktrwd1OEISG2KvmA5sRgnkjAy9-0T9DBAg.PNG/image.png",
+      "sha256": "75d401fab5be0b10b530ba7796ce712b731f56456f9ef50d422fd46c55cbe6b7"
+    },
+    {
+      "file": "library/photos/andong-jinmaek-soju/224423759599-02.png",
+      "kind": "photo",
+      "postId": "224423759599",
+      "category": "traditional",
+      "product": "안동 진맥소주",
+      "width": 3024,
+      "height": 4032,
+      "tags": [
+        "table",
+        "food",
+        "box",
+        "bottle"
+      ],
+      "status": "review",
+      "note": "노트북(애플 로고)과 사람 손이 보임",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MjdfODQg/MDAxNzkwNDgwNjk1OTcz.jrSWrzRA-Q4CHwLrzdPArAi63P8YxgJLccYVQu1mEKYg.xpCAaZbXEV08hk7x4j2kflfSjsqd8NwpRJNHwP932oAg.PNG/image.png",
+      "sha256": "b49fde77179cecd3970a09a474ae4eaf1661c95acc41421977108d48726a324f"
+    },
+    {
+      "file": "library/shopping/andong-jinmaek-soju/224423759599-shop-01.png",
+      "kind": "shopping",
+      "postId": "224423759599",
+      "category": "traditional",
+      "product": "안동 진맥소주",
+      "width": 1280,
+      "height": 1280,
+      "tags": [
+        "bottle",
+        "box",
+        "plain-bg"
+      ],
+      "status": "ok",
+      "origin": "https://shop-phinf.pstatic.net/20230314_124/1678720710166Wu1J1_PNG/79856543921788865_2132131759.png",
+      "sha256": "ba4727557410f051926c26f3203b4a6c1c03f0bc35d822a1bccb316aa8da24ca"
+    }
+  ]
+}
