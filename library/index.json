@@ -212,7 +212,7 @@
         "box",
         "plain-bg"
       ],
-      "status": "review",
+      "status": "ok",
       "origin": "https://shop-phinf.pstatic.net/20230927_44/1695782103925PdUyq_JPEG/14109624009668660_1991789641.jpg",
       "sha256": "9c06d51f024171d13ac0d37c799c5e17c74b9bff709b3e7e19630dc2abbca9e1"
     },
@@ -265,7 +265,7 @@
         "box",
         "plain-bg"
       ],
-      "status": "review",
+      "status": "ok",
       "origin": "https://shop-phinf.pstatic.net/20230314_124/1678720710166Wu1J1_PNG/79856543921788865_2132131759.png",
       "sha256": "ba4727557410f051926c26f3203b4a6c1c03f0bc35d822a1bccb316aa8da24ca"
     }
