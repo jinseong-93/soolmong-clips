@@ -71,4 +71,11 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] 작업 브랜치 `feat/tts`
 - [x] Azure Speech F0 리소스, `.env` 키 확인 (음성 목록 API 200)
 - [x] 음성 비교 → **사용자 선택: `ko-KR-InJoonNeural`, 속도 +20%**
+- [x] 스키마 `Timing` (`timing.json`) — 단어 `{ text, startMs, endMs, segment }`, `durationMs`
+- [x] `packages/tts` Azure 어댑터 — SSML 한 번 합성, 구간마다 bookmark, 구간·장면 사이 break
+- [x] 실제 이벤트로 단위 확인 (audioOffset·duration 틱/ms) → `docs/troubleshooting/azure-word-boundary.md`
+- [x] 순수 함수 테스트 (SSML 이스케이프, 틱→ms, 단어→구간 배정)
+- [ ] `timing.json` → `RenderProps` 변환 (say 단어 → show 자막 매핑, cue 프레임)
+- [ ] 샘플 2개 InJoon 으로 재생성, 하이라이트 ±100ms 사용자 확인
+- [ ] 길이: 128음절이 28.0초. 160음절 상한이면 30초 초과 가능 → 음절 상한 또는 속도 재결정 (사용자)
 - [ ] F0 상업적 사용 여부 → 8단계 전에 S0 전환 판단

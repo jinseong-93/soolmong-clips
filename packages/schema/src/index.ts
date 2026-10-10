@@ -3,3 +3,4 @@ export * from "./post.ts";
 export * from "./script.ts";
 export * from "./render.ts";
 export * from "./library.ts";
+export * from "./timing.ts";
