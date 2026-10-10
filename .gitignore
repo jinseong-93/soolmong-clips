@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+
+# 본문 캐시·산출물·원본 이미지는 커밋하지 않습니다 (fixtures/ 는 커밋)
+posts/
+jobs/
+library/photos/
+library/mood/
+
+# 로컬 Claude 설정
+.claude/settings.local.json
