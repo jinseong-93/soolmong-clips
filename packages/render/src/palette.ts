@@ -1,4 +1,4 @@
-// 컬러 팔레트. 3안은 Studio 비교용 임시안이며, 사용자가 하나를 고르면 나머지는 지웁니다.
+// 컬러 팔레트 "밤술". 2026-10-10 3안 비교 후 사용자가 고정. 색을 임의로 추가하지 않습니다.
 export type Palette = {
   bg: string;
   surface: string; // 카드·칩 배경
@@ -8,10 +8,4 @@ export type Palette = {
   track: string; // 빈 게이지·진행 바 바탕
 };
 
-export const PALETTES = {
-  bamsul: { bg: "#14161F", surface: "#1E212D", text: "#F4EDE1", sub: "#A9A49A", accent: "#E0A458", track: "#3A3D4A" },
-  hanji: { bg: "#F5EFE6", surface: "#FFFFFF", text: "#2B2622", sub: "#7A7068", accent: "#B23A3A", track: "#D9CFC1" },
-  bottlegreen: { bg: "#12201B", surface: "#1A2C25", text: "#EDE9DF", sub: "#A3ADA4", accent: "#C9A227", track: "#34463E" },
-} satisfies Record<string, Palette>;
-
-export type PaletteName = keyof typeof PALETTES;
+export const PALETTE: Palette = { bg: "#14161F", surface: "#1E212D", text: "#F4EDE1", sub: "#A9A49A", accent: "#E0A458", track: "#3A3D4A" };

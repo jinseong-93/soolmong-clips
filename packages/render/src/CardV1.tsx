@@ -13,11 +13,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { PALETTES, type Palette, type PaletteName } from "./palette.ts";
+import { PALETTE, type Palette } from "./palette.ts";
 
 export type CardV1Props = {
   postId: string;
-  palette: PaletteName;
   data?: RenderProps; // calculateMetadata 가 채웁니다
 };
 
@@ -28,10 +27,10 @@ const CAPTION_TOP = 1300; // 자막 영역 시작. 장면 내용은 이 위에 �
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
-export const CardV1 = ({ palette, data }: CardV1Props) => {
+export const CardV1 = ({ data }: CardV1Props) => {
   const { fps } = useVideoConfig();
   if (!data) return null;
-  const p = PALETTES[palette];
+  const p = PALETTE;
   return (
     <AbsoluteFill style={{ backgroundColor: p.bg, fontFamily: FONT, color: p.text }}>
       {data.scenes.map((rs) => (
