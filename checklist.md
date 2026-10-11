@@ -126,8 +126,10 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 ## 8단계 준비 — 다중 플랫폼 (네이버 클립 + 유튜브 쇼츠 + 인스타 릴스 + 틱톡)
 
 - [x] **사용자 결정**: 플랫폼은 가능한 전부(쇼츠·릴스·틱톡), SNS CTA 는 "프로필 링크", 2버전은 상품 태그 클립만
-- [ ] `script` — `toSnsVariant(script, slots)`: CTA·수익 분기를 블로그형으로, 판매처 이미지 슬롯을 다른 이미지로. 테스트
-- [ ] `render` — 컴포지션 입력 `{ postId, variant? }` → `jobs/<글번호>/sns/props.json`
-- [ ] `cli` — store_pick 이면 tts·render 단계에서 `jobs/<글번호>/sns/` 도 함께 생성
-- [ ] `upload.md` — 플랫폼별 섹션(네이버·쇼츠·릴스·틱톡), 어느 영상 파일을 올리는지 표시. 테스트
-- [ ] 진맥소주·진도홍주 `--from=tts` 로 두 버전 생성, 영상 확인
+- [x] `script` — `toSnsVariant(script, slots)`: CTA·수익 분기를 블로그형으로, 판매처 이미지 슬롯을 다른 이미지로. 테스트
+- [x] `render` — 컴포지션 입력 `{ postId, variant? }` → `jobs/<글번호>/sns/props.json`
+- [x] `cli` — store_pick 이면 tts·render 단계에서 `jobs/<글번호>/sns/` 도 함께 생성
+- [x] `upload.md` — 플랫폼별 섹션(네이버·쇼츠·릴스·틱톡), 어느 영상 파일을 올리는지 표시. 테스트
+- [x] 진맥소주·진도홍주 `--from=tts` 로 두 버전 생성, review 4편은 `--from=upload` 로 upload.md 갱신
+- [x] 발견·수정: SNS 버전 CTA 카드가 "블로그에서 ↓" 로 음성과 어긋남 → CTA 변형 `profile` 추가. 판매처 대신 넣은 이미지가 훅과 같으면 텍스트 카드
+- [ ] **사용자**: 두 버전 영상 확인

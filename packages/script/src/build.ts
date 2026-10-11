@@ -18,7 +18,10 @@ export const CTA_SNS = "자세한 건 프로필 링크에서 확인하세요.";
 // 상품 태그 클립의 SNS 버전. 대본은 그대로 두고 CTA·수익 분기만 블로그형으로, 판매처 이미지는 SNS 용 슬롯으로 바꿉니다
 export function toSnsVariant(script: ClipScript, snsSlots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
   if (script.intent !== "store_pick") throw new Error("SNS 버전은 상품 태그 클립(store_pick)만 만듭니다");
-  const swap = (slot: ImageSlot, alt: ImageSlot) => (slot.source === "shopping" ? alt : slot);
+  // 바꿔 넣을 이미지가 이미 다른 장면에 쓰였으면 같은 사진이 연달아 나오지 않게 텍스트 카드로 둡니다
+  const used = script.scenes.flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : []));
+  const swap = (slot: ImageSlot, alt: ImageSlot): ImageSlot =>
+    slot.source !== "shopping" ? slot : alt.ref && used.includes(alt.ref) ? { source: "text_card", motion: "static" } : alt;
   return ClipScript.parse({
     ...script,
     intent: "review",
@@ -26,7 +29,7 @@ export function toSnsVariant(script: ClipScript, snsSlots: { hook: ImageSlot; pr
     scenes: script.scenes.map((s) => {
       if (s.kind === "hook") return { ...s, bg: swap(s.bg, snsSlots.hook) };
       if (s.kind === "product") return { ...s, image: swap(s.image, snsSlots.product) };
-      if (s.kind === "cta") return { ...s, variant: "blog", narration: [{ say: CTA_SNS }] };
+      if (s.kind === "cta") return { ...s, variant: "profile", narration: [{ say: CTA_SNS }] };
       return s;
     }),
   });

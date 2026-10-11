@@ -60,7 +60,8 @@ export const Scene = z.discriminatedUnion("kind", [
     label: z.enum(["술몽's 한줄평", "술몽의 꿀팁"]),
     text: z.string().min(1),
   }),
-  z.object({ id: z.string(), kind: z.literal("cta"), narration, variant: z.enum(["blog", "shopping"]) }),
+  // profile = 상품 태그 클립의 SNS 버전 (쇼츠·릴스·틱톡, 프로필 링크로 안내)
+  z.object({ id: z.string(), kind: z.literal("cta"), narration, variant: z.enum(["blog", "shopping", "profile"]) }),
 ]);
 export type Scene = z.infer<typeof Scene>;
 

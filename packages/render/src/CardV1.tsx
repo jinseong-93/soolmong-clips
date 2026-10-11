@@ -226,7 +226,8 @@ const Verdict = ({ s, p, lift }: { s: SceneOf<"verdict">; p: Palette; lift: CSSP
 const Cta = ({ s, p, lift }: { s: SceneOf<"cta">; p: Palette; lift: CSSProperties }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const [top, bottom] = s.variant === "shopping" ? ["구매 링크는", "상품 태그에서"] : ["자세한 이야기는", "블로그에서"];
+  const [top, bottom] =
+    s.variant === "shopping" ? ["구매 링크는", "상품 태그에서"] : s.variant === "profile" ? ["자세한 이야기는", "프로필 링크에서"] : ["자세한 이야기는", "블로그에서"];
   // 화살표가 천천히 위아래로 움직입니다
   const bob = Math.sin((frame / fps) * Math.PI * 2) * 14;
   return (
@@ -234,8 +235,9 @@ const Cta = ({ s, p, lift }: { s: SceneOf<"cta">; p: Palette; lift: CSSPropertie
       <div style={{ position: "absolute", left: SIDE, right: SIDE, top: 560, textAlign: "center", ...lift }}>
         <div style={{ fontSize: 72, fontWeight: 700 }}>{top}</div>
         <div style={{ fontSize: 104, fontWeight: 800, color: p.accent, letterSpacing: -2, marginTop: 8 }}>{bottom}</div>
-        {s.variant === "blog" ? <div style={{ fontSize: 44, color: p.sub, marginTop: 40 }}>네이버 블로그 · 술몽</div> : null}
-        <div style={{ fontSize: 96, color: p.accent, marginTop: 40, translate: `0px ${bob}px` }}>↓</div>
+        {s.variant !== "shopping" ? <div style={{ fontSize: 44, color: p.sub, marginTop: 40 }}>네이버 블로그 · 술몽</div> : null}
+        {/* 프로필 링크는 플랫폼마다 위치가 달라 화살표를 두지 않습니다 */}
+        {s.variant !== "profile" ? <div style={{ fontSize: 96, color: p.accent, marginTop: 40, translate: `0px ${bob}px` }}>↓</div> : null}
       </div>
     </AbsoluteFill>
   );

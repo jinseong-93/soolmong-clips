@@ -140,7 +140,7 @@ describe("toSnsVariant", () => {
   it("CTA·수익 분기를 블로그형으로 바꾸고 대본은 그대로 둔다", () => {
     expect(sns.intent).toBe("review");
     expect(sns.monetization).toEqual({ mode: "blog_link", blogUrl: naver.source.url });
-    expect(sns.scenes.at(-1)).toMatchObject({ kind: "cta", variant: "blog", narration: [{ say: CTA_SNS }] });
+    expect(sns.scenes.at(-1)).toMatchObject({ kind: "cta", variant: "profile", narration: [{ say: CTA_SNS }] });
     expect(sns.scenes.slice(0, 4).map((s) => s.narration)).toEqual(naver.scenes.slice(0, 4).map((s) => s.narration));
   });
   it("판매처 이미지만 SNS 슬롯으로 바꾼다", () => {
@@ -149,6 +149,12 @@ describe("toSnsVariant", () => {
     const h = sns.scenes.find((s) => s.kind === "hook")!;
     expect(h.kind === "hook" && h.bg).toEqual(slot);
   });
+  it("바꿔 넣을 이미지가 훅과 같으면 텍스트 카드로 둔다", () => {
+    const n = buildClipScript(post, good, { hook: mood, product: shop });
+    const p = toSnsVariant(n, { hook: slot, product: mood }).scenes.find((s) => s.kind === "product")!;
+    expect(p.kind === "product" && p.image).toEqual({ source: "text_card", motion: "static" });
+  });
+
   it("review 클립에는 만들지 않는다", () => {
     expect(() => toSnsVariant(sns, { hook: slot, product: slot })).toThrow("store_pick");
   });
