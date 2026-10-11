@@ -48,7 +48,7 @@
 
 ### 현재 상태
 
-**5단계(TTS + 정렬)까지 완료 (2026-10-11).** 다음은 6단계 대본 생성입니다.
+**6단계(대본 생성)까지 완료 (2026-10-11).** 다음은 7단계 CLI 관통(`clip make`)입니다.
 MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따릅니다.
 디자인이 가장 주관적이고 반복이 많으므로 **Remotion 템플릿(4단계)을 TTS·LLM보다 먼저** 만듭니다.
 
@@ -59,7 +59,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 3 이미지 라이브러리 구축 (`library/index.json`, `blocked.json`) | ✅ |
 | 4 Remotion 템플릿 1종 (`card-v1`, 팔레트 밤술) | ✅ |
 | 5 TTS + 정렬 (Azure InJoon +20%, `timing.json` → `props.json`) | ✅ |
-| 6 대본 생성 | ⬜ |
+| 6 대본 생성 (`script` Claude + 검증, `assets` 이미지 슬롯) | ✅ |
 | 7 CLI 관통 (`clip make`) | ⬜ |
 | 8 실전 업로드 | ⬜ |
 
@@ -122,6 +122,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 샘플 다시 만들기: `node --env-file=.env scripts/make-render-sample.ts` (Azure TTS → `jobs/<글번호>/audio.wav`, `timing.json`, `props.json`)
 - 글 목록 갱신: `clip sync` (MVP 이후)
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
+- 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
 - 클립 생성:  `clip make <글번호|URL> [--from=<단계>]` (7단계)
 
 ---

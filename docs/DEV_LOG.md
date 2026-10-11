@@ -52,7 +52,7 @@
 
 ## 2026-10-11 — 6단계: Claude 대본 생성, 이미지 슬롯 자동 선택
 
-**유형:** 기능 | 상태: 🔄 진행 중 (사용자 검토 대기)
+**유형:** 기능 | 상태: ✅ 완료 (사용자 Studio 확인)
 **관련:** `packages/script/`, `packages/assets/`, `scripts/make-script.ts`
 
 ### 배경 / 문제
