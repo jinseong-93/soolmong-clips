@@ -20,6 +20,7 @@ const seg = (d: DraftSegment, last: boolean, cue?: string): Segment => {
   const show = punct(d.show, last ? "." : ",");
   return { say, ...(show !== say ? { show } : {}), ...(cue ? { cue } : {}) };
 };
+const toComma = (t: string) => t.trim().replace(/[.!?]$/, ",");
 const segs = (ds: DraftSegment[], cue?: (i: number) => string) => ds.map((d, i) => seg(d, i === ds.length - 1, cue?.(i)));
 
 export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
@@ -48,7 +49,8 @@ export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hoo
       {
         id: "s4", kind: "datasheet",
         items: ds.items.map((i) => ({ label: i.label, value: i.value })),
-        narration: segs(draft.datasheet, (i) => `gauge:${i}`),
+        // 항목 사이는 쉼표로 잇습니다. 마침표면 TTS 가 문장 끝으로 보고 0.8~0.9초 쉬어 늘어집니다 (2026-10-11 실측)
+        narration: segs(draft.datasheet.map((d, i, all) => (i < all.length - 1 ? { say: toComma(d.say), show: toComma(d.show) } : d)), (i) => `gauge:${i}`),
       },
       { id: "s5", kind: "cta", variant: intent === "store_pick" ? "shopping" : "blog", narration: [{ say: CTA[intent] }] },
     ],

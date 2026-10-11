@@ -54,6 +54,13 @@ describe("buildClipScript", () => {
     expect(ds.narration[3]!.say).toBe("가성비 삼 점.");
   });
 
+  it("데이터시트는 마지막 항목만 빼고 쉼표로 잇는다", () => {
+    const d = structuredClone(good);
+    d.datasheet = d.datasheet.map((x) => ({ say: x.say.replace(/,$/, "."), show: x.show.replace(/,$/, ".") }));
+    const ds = buildClipScript(post, d, slots).scenes.find((x) => x.kind === "datasheet")!;
+    expect(ds.narration.map((n) => n.say)).toEqual(["마셔보니 부드러움 사 점,", "통밀 고소함 사 점,", "도수 오 점,", "가성비 삼 점."]);
+  });
+
   it("show 가 say 와 같으면 생략한다", () => {
     expect(s.scenes[1]!.narration[1]).toEqual({ say: "통밀로 빚은 증류식 소주예요." });
   });
