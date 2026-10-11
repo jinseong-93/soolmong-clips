@@ -69,10 +69,10 @@ describe("toSegments", () => {
     expect(segs.map((s) => s.text)).toEqual(script.scenes.flatMap((s) => s.narration.map((n) => n.say)));
   });
 
-  it("장면 안은 80ms, 장면 사이는 250ms, 마지막은 1000ms 쉰다", () => {
+  it("장면 안은 50ms, 장면 사이는 200ms, 마지막은 500ms 쉰다", () => {
     const sceneLast = script.scenes.flatMap((s) => s.narration.map((_, i) => i === s.narration.length - 1));
     segs.forEach((s, i) => {
-      const expected = i === segs.length - 1 ? 1000 : sceneLast[i] ? 250 : 80;
+      const expected = i === segs.length - 1 ? 500 : sceneLast[i] ? 200 : 50;
       expect(s.pauseAfterMs).toBe(expected);
     });
   });

@@ -2,9 +2,9 @@
 import { type ClipScript, Timing } from "@soolmong/schema";
 import { RATE, synthesizeAzure, type TtsSegment, VOICE } from "./azure.ts";
 
-const SEGMENT_GAP_MS = 80; // 같은 장면 안 구간 사이
-const SCENE_GAP_MS = 250; // 장면 사이
-const TAIL_MS = 1000; // CTA 뒤 여백. 영상 길이는 오디오가 정하므로 오디오에 넣습니다
+const SEGMENT_GAP_MS = 50; // 같은 장면 안 구간 사이
+const SCENE_GAP_MS = 200; // 장면 사이
+const TAIL_MS = 500; // CTA 뒤 여백. 영상 길이는 오디오가 정하므로 오디오에 넣습니다
 
 // 장면 순서 → narration 순서로 펼칩니다. 이 순번이 TimedWord.segment 입니다
 export function toSegments(script: ClipScript): TtsSegment[] {
