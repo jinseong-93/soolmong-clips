@@ -8,8 +8,8 @@ export type Stage = (typeof STAGES)[number];
 export const OUTPUTS: Record<Stage, string[]> = {
   ingest: ["post.json"],
   script: ["script.json"],
-  tts: ["audio.wav", "timing.json"],
-  render: ["props.json", "out.mp4"],
+  tts: ["audio.wav", "timing.json", "sns/audio.wav"],
+  render: ["props.json", "out.mp4", "sns/out.mp4"],
   upload: ["upload.md"],
 };
 

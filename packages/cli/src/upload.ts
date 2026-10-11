@@ -22,7 +22,7 @@ export function imageCredits(script: ClipScript): string[] {
 const hashtags = (tags: string[]) => tags.map((t) => `#${t}`).join(" ");
 const SNS_CTA_LINE = "자세한 리뷰는 프로필 링크에서 확인하세요.";
 
-// sns: 상품 태그 클립의 SNS 버전(jobs/<글번호>/sns/out.mp4). 없으면 네이버용 영상을 모든 플랫폼에 올립니다
+// sns: SNS 버전(jobs/<글번호>/sns/out.mp4, CTA 프로필 링크). 없으면 네이버용 영상을 모든 플랫폼에 올립니다
 export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScript): string {
   const { title, description, tags } = script.meta;
   const credit = (s: ClipScript) => (imageCredits(s).length ? [`이미지 출처: ${imageCredits(s).join(" / ")}`] : []);

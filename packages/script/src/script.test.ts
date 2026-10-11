@@ -155,7 +155,12 @@ describe("toSnsVariant", () => {
     expect(p.kind === "product" && p.image).toEqual({ source: "text_card", motion: "static" });
   });
 
-  it("review 클립에는 만들지 않는다", () => {
-    expect(() => toSnsVariant(sns, { hook: slot, product: slot })).toThrow("store_pick");
+  it("review 클립도 CTA 만 프로필 링크로 바꾼다", () => {
+    const review = buildClipScript({ ...post, shoppingLinks: [] }, good, slots);
+    const v = toSnsVariant(review, { hook: mood, product: mood });
+    expect(v.intent).toBe("review");
+    expect(v.monetization).toEqual(review.monetization);
+    expect(v.scenes.at(-1)).toMatchObject({ variant: "profile", narration: [{ say: CTA_SNS }] });
+    expect(v.scenes.slice(0, 4)).toEqual(review.scenes.slice(0, 4));
   });
 });

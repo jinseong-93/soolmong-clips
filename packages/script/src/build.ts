@@ -15,9 +15,8 @@ export const CTA: Record<Intent, string> = {
 // 상품 태그가 없는 SNS(쇼츠·릴스·틱톡)용. 설명란 링크를 누를 수 없어 프로필 링크로 안내합니다 (context-notes 다중 플랫폼)
 export const CTA_SNS = "자세한 건 프로필 링크에서 확인하세요.";
 
-// 상품 태그 클립의 SNS 버전. 대본은 그대로 두고 CTA·수익 분기만 블로그형으로, 판매처 이미지는 SNS 용 슬롯으로 바꿉니다
+// SNS(쇼츠·릴스·틱톡) 버전. 대본은 그대로 두고 CTA 를 프로필 링크로, 상품 태그 클립은 수익 분기를 블로그형으로, 판매처 이미지를 SNS 용 슬롯으로 바꿉니다
 export function toSnsVariant(script: ClipScript, snsSlots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
-  if (script.intent !== "store_pick") throw new Error("SNS 버전은 상품 태그 클립(store_pick)만 만듭니다");
   // 바꿔 넣을 이미지가 이미 다른 장면에 쓰였으면 같은 사진이 연달아 나오지 않게 텍스트 카드로 둡니다
   const used = script.scenes.flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : []));
   const swap = (slot: ImageSlot, alt: ImageSlot): ImageSlot =>

@@ -9,7 +9,7 @@
 **술몽쇼츠 (soolmong-clips)** — 네이버 블로그 "술몽"(blog.naver.com/soolmong) 글 1개를 넣으면
 15~30초 세로 숏폼(MP4)과 업로드용 메타(`upload.md`)를 자동으로 만드는 개인용 CLI 도구.
 네이버 클립에 공개 업로드 API가 없으므로 **업로드와 상품 태그 연결은 사람이 수동으로 합니다.**
-플랫폼은 네이버 클립과 유튜브 쇼츠·인스타 릴스·틱톡입니다(2026-10-11 결정). 상품 태그 클립만 네이버용과 SNS용(CTA "프로필 링크", 판매처 이미지 제외) 두 버전을 만듭니다.
+플랫폼은 네이버 클립과 유튜브 쇼츠·인스타 릴스·틱톡입니다(2026-10-11 결정). 모든 클립을 네이버용과 SNS용(CTA "프로필 링크", 판매처 이미지 제외) 두 버전으로 만듭니다.
 
 | 카테고리 | intent | 수익 경로 | CTA |
 |---|---|---|---|
@@ -122,7 +122,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 글 목록 갱신: `clip sync` (MVP 이후)
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
-- 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(+ 상품 태그 클립은 `sns/out.mp4`), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
+- 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(네이버)·`sns/out.mp4`(쇼츠·릴스·틱톡), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
 
 ---
 

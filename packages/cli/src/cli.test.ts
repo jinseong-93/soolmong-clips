@@ -1,5 +1,5 @@
 // CLI 순수 부분 테스트 — 시작 단계 결정, upload.md(대가성 문구·이미지 출처·상품 태그).
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ClipScript, PostData } from "@soolmong/schema";
@@ -11,9 +11,10 @@ describe("startStage", () => {
   const dir = mkdtempSync(join(tmpdir(), "clip-"));
   it("산출물이 빠진 첫 단계부터 시작한다", () => {
     expect(startStage(dir)).toBe("ingest");
-    for (const f of ["post.json", "script.json", "audio.wav"]) writeFileSync(join(dir, f), "");
-    expect(startStage(dir)).toBe("tts"); // timing.json 없음
-    for (const f of ["timing.json", "props.json", "out.mp4", "upload.md"]) writeFileSync(join(dir, f), "");
+    for (const f of ["post.json", "script.json", "audio.wav", "timing.json"]) writeFileSync(join(dir, f), "");
+    expect(startStage(dir)).toBe("tts"); // SNS 버전 음성 없음
+    mkdirSync(join(dir, "sns"));
+    for (const f of ["sns/audio.wav", "props.json", "out.mp4", "sns/out.mp4", "upload.md"]) writeFileSync(join(dir, f), "");
     expect(startStage(dir)).toBeNull();
   });
   it("--from 은 그 단계부터 강제하고, 모르는 단계면 멈춘다", () => {
@@ -69,12 +70,13 @@ describe("buildUploadMd", () => {
     expect(section(md, "인스타그램 릴스")).toContain("자세한 리뷰는 프로필 링크에서 확인하세요.");
   });
 
-  it("review 클립은 대가성 문구·상품 태그 없이 모든 플랫폼에 같은 영상을 쓴다", () => {
-    const md = buildUploadMd({ ...post, category: "whisky", shoppingLinks: [] }, script("blog", "mood", "mood"));
+  it("review 클립은 대가성 문구·상품 태그가 없고, SNS 섹션은 SNS 버전 영상을 쓴다", () => {
+    const md = buildUploadMd({ ...post, category: "whisky", shoppingLinks: [] }, script("blog", "mood", "mood"), script("blog", "mood", "mood"));
     expect(md).not.toContain("수수료");
     expect(md).toContain("이미지 출처: AI 생성 이미지(분위기 컷)");
     expect(md).toContain("달지 않습니다");
-    expect(md).not.toContain("sns/out.mp4");
+    expect(section(md, "네이버 클립")).toContain("- 영상: `out.mp4`");
+    expect(section(md, "틱톡")).toContain("- 영상: `sns/out.mp4`");
   });
 
   it("텍스트 카드만 쓰면 이미지 출처 줄이 없다", () => {
