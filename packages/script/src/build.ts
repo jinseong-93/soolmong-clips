@@ -1,0 +1,54 @@
+// ScriptDraft + PostData + 이미지 슬롯 → ClipScript. 사실 필드(제품명·데이터시트 값·CTA·수익 분기)는 여기서 원문으로 채웁니다.
+import { ClipScript, type ImageSlot, type PostData, type Segment } from "@soolmong/schema";
+import type { DraftSegment, ScriptDraft } from "./draft.ts";
+
+export type Intent = "store_pick" | "review";
+
+// 전통주이면서 쇼핑커넥트 링크가 있을 때만 store_pick (context-notes "수익 분기 규칙")
+export const intentOf = (post: PostData): Intent =>
+  post.category === "traditional" && post.shoppingLinks.length > 0 ? "store_pick" : "review";
+
+export const CTA: Record<Intent, string> = {
+  store_pick: "구매 링크는 상품 태그에서 확인하세요.",
+  review: "자세한 건 블로그에서 확인하세요.",
+};
+
+const seg = (d: DraftSegment, cue?: string): Segment => ({
+  say: d.say,
+  ...(d.show !== d.say ? { show: d.show } : {}),
+  ...(cue ? { cue } : {}),
+});
+
+export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
+  const product = post.products[0]!;
+  const ds = product.datasheet;
+  if (!ds || ds.kind !== "gauge") throw new Error("게이지형 데이터시트가 없는 글은 아직 대본을 만들지 않습니다");
+  const intent = intentOf(post);
+  const blogUrl = `https://blog.naver.com/soolmong/${post.postId}`;
+  return ClipScript.parse({
+    version: 1,
+    source: { postId: post.postId, url: blogUrl, category: post.category },
+    intent,
+    template: "card-v1",
+    monetization: intent === "store_pick" ? { mode: "shopping_tag", productTagHint: product.name } : { mode: "blog_link", blogUrl },
+    // 장면 순서: 훅 → 제품 → 한줄평 → 데이터시트 → CTA (스킬 3.1)
+    scenes: [
+      { id: "s1", kind: "hook", headline: draft.hook.headline, bg: slots.hook, narration: draft.hook.narration.map((d) => seg(d)) },
+      {
+        id: "s2", kind: "product", nickname: draft.product.nickname, name: product.name, positioning: draft.product.positioning,
+        image: slots.product, narration: draft.product.narration.map((d) => seg(d)),
+      },
+      {
+        id: "s3", kind: "verdict", label: product.verdict ? "술몽's 한줄평" : "술몽의 꿀팁", text: draft.verdict.text,
+        narration: draft.verdict.narration.map((d) => seg(d)),
+      },
+      {
+        id: "s4", kind: "datasheet",
+        items: ds.items.map((i) => ({ label: i.label, value: i.value })),
+        narration: draft.datasheet.map((d, i) => seg(d, `gauge:${i}`)),
+      },
+      { id: "s5", kind: "cta", variant: intent === "store_pick" ? "shopping" : "blog", narration: [{ say: CTA[intent] }] },
+    ],
+    meta: { title: draft.meta.title, description: draft.meta.description, tags: draft.meta.tags },
+  });
+}
