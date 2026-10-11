@@ -123,7 +123,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 글 목록 갱신: `clip sync` (MVP 이후)
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
-- 클립 생성:  `clip make <글번호|URL> [--from=<단계>]` (7단계)
+- 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`, `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
 
 ---
 
