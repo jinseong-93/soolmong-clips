@@ -18,6 +18,9 @@ const calculateMetadata: CalculateMetadataFunction<CardV1Props> = async ({ props
 export const RemotionRoot = () => {
   return (
     <>
+      {/* 범용. clip make 가 --props '{"postId":"<글번호>"}' 로 렌더합니다 */}
+      <Composition id="card-v1" component={CardV1} durationInFrames={900} fps={30} width={1080} height={1920}
+        defaultProps={{ postId: "224423759599" }} calculateMetadata={calculateMetadata} />
       <Composition id="jinmaek-store-pick" component={CardV1} durationInFrames={900} fps={30} width={1080} height={1920}
         defaultProps={{ postId: "224423759599" }} calculateMetadata={calculateMetadata} />
       <Composition id="suijin-review" component={CardV1} durationInFrames={900} fps={30} width={1080} height={1920}

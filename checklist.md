@@ -103,3 +103,20 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] 진맥소주·수이진 생성 대본으로 TTS·props → 장면 프레임 확인 (26.2초, 25.3초)
 - [x] 사용자 피드백: 데이터시트 항목 사이 텀이 김 → 항목 사이 쉼표로 (약 2초 단축)
 - [x] **사용자**: Studio 에서 생성 대본 2편 확인 → "좋다", 6단계 완료
+
+## 7단계 — CLI 관통 (`clip make`)
+
+완료 기준(계획서): 6개 글을 명령 한 줄로 생성, 사람 개입은 이미지 슬롯 확인 정도.
+
+- [x] `main` 에 4~6단계 fast-forward, 작업 브랜치 `feat/cli`
+- [x] render 에 범용 컴포지션 `card-v1` (입력 `{ postId }`) → `--props` 로 아무 글이나 렌더되는지 실제 확인
+- [x] `packages/cli` — `clip make <글번호|URL> [--from=<단계>]`. 단계 ingest → script → tts → render → upload
+  - `--from` 없으면 산출물이 없는 첫 단계부터, 있으면 그 단계부터 강제로
+  - ingest: 다제품 글·서술형 데이터시트는 post.json 만 남기고 멈춤
+  - tts: 오디오가 15~30초를 벗어나면 렌더하지 않고 멈춤
+  - render: `props.json` → `npx remotion render ... card-v1 out.mp4 --props`
+  - upload: `upload.md`, `library/hooks.jsonl` 에 훅 기록, `library/usage.jsonl` 에 이미지 사용 기록
+- [x] 무드컷 최근 사용분 재선택 금지 (다른 글에서 최근 10편 안에 쓴 무드컷 제외)
+- [x] `upload.md` — 제목, 설명(대가성 문구 → 요약 → 블로그 URL → 이미지 출처), 태그, 상품 태그 정보. 테스트
+- [x] 루트 `pnpm clip make <글번호>`
+- [ ] fixture 6개를 `clip make` 로 끝까지 → out.mp4·upload.md 확인

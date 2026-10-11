@@ -1,0 +1,62 @@
+// CLI 순수 부분 테스트 — 시작 단계 결정, upload.md(대가성 문구·이미지 출처·상품 태그).
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ClipScript, PostData } from "@soolmong/schema";
+import { describe, expect, it } from "vitest";
+import { startStage } from "./stages.ts";
+import { buildUploadMd, DISCLOSURE, imageCredits } from "./upload.ts";
+
+describe("startStage", () => {
+  const dir = mkdtempSync(join(tmpdir(), "clip-"));
+  it("산출물이 빠진 첫 단계부터 시작한다", () => {
+    expect(startStage(dir)).toBe("ingest");
+    for (const f of ["post.json", "script.json", "audio.wav"]) writeFileSync(join(dir, f), "");
+    expect(startStage(dir)).toBe("tts"); // timing.json 없음
+    for (const f of ["timing.json", "props.json", "out.mp4", "upload.md"]) writeFileSync(join(dir, f), "");
+    expect(startStage(dir)).toBeNull();
+  });
+  it("--from 은 그 단계부터 강제하고, 모르는 단계면 멈춘다", () => {
+    expect(startStage(dir, "script")).toBe("script");
+    expect(() => startStage(dir, "voice")).toThrow("--from");
+  });
+});
+
+const post = PostData.parse({
+  version: 1, postId: "224423759599", url: "https://m.blog.naver.com/soolmong/224423759599", title: "안동 진맥소주",
+  category: "traditional", products: [{ name: "안동 진맥소주 40도" }], tips: [], hashtags: ["술몽"], images: [],
+  shoppingLinks: [{ url: "https://naver.me/xEXdhgGd" }], experienced: true, hasDisclosure: true,
+});
+const scenes = (bg: string, img: string) => [
+  { id: "s1", kind: "hook", headline: "h", bg: { source: bg, ...(bg === "text_card" ? {} : { ref: `library/${bg === "photo" ? "photos" : bg}/a.png` }), motion: "zoom-in" }, narration: [{ say: "a" }] },
+  { id: "s2", kind: "product", nickname: "n", name: "안동 진맥소주 40도", positioning: "p", image: { source: img, ...(img === "text_card" ? {} : { ref: `library/${img}/b.png` }), motion: "pan-left" }, narration: [{ say: "b" }] },
+  { id: "s3", kind: "verdict", label: "술몽's 한줄평", text: "t", narration: [{ say: "c" }] },
+  { id: "s4", kind: "datasheet", items: [{ label: "x", value: 4 }], narration: [{ say: "d", cue: "gauge:0" }] },
+];
+const script = (mode: "shopping" | "blog", bg = "photo", img = "shopping") => ClipScript.parse({
+  version: 1, source: { postId: post.postId, url: "https://blog.naver.com/soolmong/224423759599", category: mode === "shopping" ? "traditional" : "whisky" },
+  intent: mode === "shopping" ? "store_pick" : "review", template: "card-v1",
+  monetization: mode === "shopping" ? { mode: "shopping_tag", productTagHint: "안동 진맥소주 40도" } : { mode: "blog_link", blogUrl: "https://blog.naver.com/soolmong/224423759599" },
+  scenes: [...scenes(bg, img), { id: "s5", kind: "cta", variant: mode, narration: [{ say: "e" }] }],
+  meta: { title: "제목", description: "요약 한 줄", tags: ["진맥소주", "술몽"] },
+});
+
+describe("buildUploadMd", () => {
+  it("상품 태그 클립은 설명 첫 줄이 대가성 문구이고, 상품 태그 정보를 적는다", () => {
+    const md = buildUploadMd(post, script("shopping"));
+    const desc = md.split("## 설명\n")[1]!.split("\n");
+    expect(desc[0]).toBe(DISCLOSURE);
+    expect(desc.slice(1, 4)).toEqual(["요약 한 줄", "https://blog.naver.com/soolmong/224423759599", "이미지 출처: 직접 촬영 / 제품 이미지: 판매처 제공"]);
+    expect(md).toContain("- 쇼핑커넥트 링크: https://naver.me/xEXdhgGd");
+    expect(md).toContain("#진맥소주 #술몽");
+  });
+  it("블로그 유입 클립에는 대가성 문구와 상품 태그가 없다", () => {
+    const md = buildUploadMd({ ...post, category: "whisky", shoppingLinks: [] }, script("blog", "mood", "mood"));
+    expect(md).not.toContain("수수료");
+    expect(md).toContain("이미지 출처: AI 생성 이미지(분위기 컷)");
+    expect(md).toContain("달지 않습니다");
+  });
+  it("텍스트 카드만 쓰면 이미지 출처 줄이 없다", () => {
+    expect(imageCredits(script("blog", "text_card", "text_card"))).toEqual([]);
+  });
+});

@@ -1,0 +1,17 @@
+{
+  "name": "@soolmong/cli",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@soolmong/assets": "workspace:*",
+    "@soolmong/ingest": "workspace:*",
+    "@soolmong/render": "workspace:*",
+    "@soolmong/schema": "workspace:*",
+    "@soolmong/script": "workspace:*",
+    "@soolmong/tts": "workspace:*",
+    "commander": "^15.0.0"
+  }
+}

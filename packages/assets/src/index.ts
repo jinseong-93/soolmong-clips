@@ -1,7 +1,8 @@
 // 이미지 슬롯 선택. library/index.json 의 status ok 이미지만, blocked.json 에 없는 것만 고릅니다.
 import type { BlockedList, Category, ImageSlot, LibraryImage, LibraryIndex } from "@soolmong/schema";
 
-export type SlotInput = { postId: string; category: Category; storePick: boolean };
+// recentRefs: 다른 글의 최근 클립에서 쓴 이미지 (CLAUDE.md "무드컷은 최근 사용분을 재선택하지 않음")
+export type SlotInput = { postId: string; category: Category; storePick: boolean; recentRefs?: string[] };
 export type Slots = { hook: ImageSlot; product: ImageSlot };
 
 const TEXT_CARD: ImageSlot = { source: "text_card", motion: "static" };
@@ -15,7 +16,7 @@ function candidates(input: SlotInput, index: LibraryIndex, blocked: BlockedList)
     ...own("photo"),
     ...(input.storePick ? own("shopping") : []),
     ...own("mood"),
-    ...usable.filter((i) => i.kind === "mood" && i.postId !== input.postId && i.category === input.category),
+    ...usable.filter((i) => i.kind === "mood" && i.postId !== input.postId && i.category === input.category && !input.recentRefs?.includes(i.file)),
   ];
 }
 

@@ -59,4 +59,10 @@ describe("selectSlots — 규칙", () => {
     expect(s.product.ref).toBe("library/mood/whisky/z.jpg");
     expect(s.hook.source).toBe("text_card");
   });
+
+  it("다른 글에서 최근 쓴 공용 무드컷은 고르지 않는다", () => {
+    const lib = LibraryIndex.parse({ version: 1, images: [img({ postId: "3", file: "library/mood/whisky/z.jpg", sha256: "d".repeat(64) })] });
+    const s = selectSlots({ postId: "1", category: "whisky", storePick: false, recentRefs: ["library/mood/whisky/z.jpg"] }, lib, none);
+    expect(s.product.source).toBe("text_card");
+  });
 });

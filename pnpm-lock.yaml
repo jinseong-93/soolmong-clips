@@ -182,6 +182,30 @@ importers:
         specifier: workspace:*
         version: link:../schema
 
+  packages/cli:
+    dependencies:
+      '@soolmong/assets':
+        specifier: workspace:*
+        version: link:../assets
+      '@soolmong/ingest':
+        specifier: workspace:*
+        version: link:../ingest
+      '@soolmong/render':
+        specifier: workspace:*
+        version: link:../render
+      '@soolmong/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@soolmong/script':
+        specifier: workspace:*
+        version: link:../script
+      '@soolmong/tts':
+        specifier: workspace:*
+        version: link:../tts
+      commander:
+        specifier: ^15.0.0
+        version: 15.0.0
+
   packages/ingest:
     dependencies:
       '@soolmong/schema':
@@ -1286,6 +1310,10 @@ packages:
   chrome-trace-event@1.0.4:
     resolution: {integrity: sha512-rNjApaLzuwaOTjCiT8lSDdGN1APCiqkChLMJxJPWLunPAt5fy8xgU9/jNOchV84wfIxrA0lRQB7oCT8jrn/wrQ==}
     engines: {node: '>=6.0'}
+
+  commander@15.0.0:
+    resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
+    engines: {node: '>=22.12.0'}
 
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
@@ -3265,6 +3293,8 @@ snapshots:
       whatwg-mimetype: 4.0.0
 
   chrome-trace-event@1.0.4: {}
+
+  commander@15.0.0: {}
 
   commander@2.20.3: {}
 

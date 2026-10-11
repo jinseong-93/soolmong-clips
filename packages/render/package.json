@@ -2,6 +2,9 @@
   "name": "@soolmong/render",
   "private": true,
   "type": "module",
+  "exports": {
+    "./props": "./src/props.ts"
+  },
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit -p ."

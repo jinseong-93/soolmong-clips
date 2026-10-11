@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "pnpm -r typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "clip": "node --env-file-if-exists=.env packages/cli/src/main.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
