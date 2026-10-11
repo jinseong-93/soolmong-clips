@@ -7,15 +7,25 @@
   },
   "intent": "store_pick",
   "template": "card-v1",
-  "monetization": { "mode": "shopping_tag", "productTagHint": "안동 진맥소주 40도" },
+  "monetization": {
+    "mode": "shopping_tag",
+    "productTagHint": "안동 진맥소주 40도"
+  },
   "scenes": [
     {
       "id": "s1",
       "kind": "hook",
       "headline": "40도인데\n목넘김이 순한 소주?",
-      "bg": { "source": "photo", "ref": "library/photos/andong-jinmaek-soju/224423759599-02.png", "motion": "zoom-in" },
+      "bg": {
+        "source": "photo",
+        "ref": "library/photos/andong-jinmaek-soju/224423759599-02.png",
+        "motion": "zoom-in"
+      },
       "narration": [
-        { "say": "사십 도인데 목넘김이 순한 소주, 들어보셨어요?", "show": "40도인데 목넘김이 순한 소주, 들어보셨어요?" }
+        {
+          "say": "사십 도인데 목넘김이 순한 소주, 아세요?",
+          "show": "40도인데 목넘김이 순한 소주, 아세요?"
+        }
       ]
     },
     {
@@ -24,26 +34,63 @@
       "nickname": "밀로 빚은 증류식 소주",
       "name": "안동 진맥소주 40도",
       "positioning": "통밀의 고소함을 담은 우리 증류주",
-      "image": { "source": "photo", "ref": "library/photos/andong-jinmaek-soju/224423759599-01.png", "motion": "pan-left" },
+      "image": {
+        "source": "photo",
+        "ref": "library/photos/andong-jinmaek-soju/224423759599-01.png",
+        "motion": "pan-left"
+      },
       "narration": [
-        { "say": "오늘의 술은 안동 진맥소주 사십 도.", "show": "오늘의 술은 안동 진맥소주 40도." },
-        { "say": "통밀로 빚은 증류식 소주예요." }
+        {
+          "say": "안동 진맥소주 사십 도.",
+          "show": "안동 진맥소주 40도."
+        },
+        {
+          "say": "통밀로 빚은 증류식 소주예요."
+        }
       ]
     },
     {
       "id": "s3",
       "kind": "datasheet",
       "items": [
-        { "label": "부드러움", "value": 4 },
-        { "label": "통밀 고소함", "value": 4 },
-        { "label": "도수", "value": 5 },
-        { "label": "가성비", "value": 3 }
+        {
+          "label": "부드러움",
+          "value": 4
+        },
+        {
+          "label": "통밀 고소함",
+          "value": 4
+        },
+        {
+          "label": "도수",
+          "value": 5
+        },
+        {
+          "label": "가성비",
+          "value": 3
+        }
       ],
       "narration": [
-        { "say": "직접 마셔보니 부드러움 사 점,", "show": "직접 마셔보니 부드러움 4점,", "cue": "gauge:0" },
-        { "say": "통밀 고소함 사 점,", "show": "통밀 고소함 4점,", "cue": "gauge:1" },
-        { "say": "도수는 오 점 만점,", "show": "도수는 5점 만점,", "cue": "gauge:2" },
-        { "say": "가성비는 삼 점이에요.", "show": "가성비는 3점이에요.", "cue": "gauge:3" }
+        {
+          "say": "마셔보니 부드러움 사 점,",
+          "show": "마셔보니 부드러움 4점,",
+          "cue": "gauge:0"
+        },
+        {
+          "say": "통밀 고소함 사 점,",
+          "show": "통밀 고소함 4점,",
+          "cue": "gauge:1"
+        },
+        {
+          "say": "도수 오 점,",
+          "show": "도수 5점,",
+          "cue": "gauge:2"
+        },
+        {
+          "say": "가성비 삼 점.",
+          "show": "가성비 3점.",
+          "cue": "gauge:3"
+        }
       ]
     },
     {
@@ -51,18 +98,32 @@
       "kind": "verdict",
       "label": "술몽's 한줄평",
       "text": "소주라기보단, 밀로 만든 우리 위스키 같은 술",
-      "narration": [{ "say": "소주라기보단, 밀로 만든 우리 위스키 같은 술이에요." }]
+      "narration": [
+        {
+          "say": "밀로 만든 우리 위스키 같은 술이에요."
+        }
+      ]
     },
     {
       "id": "s5",
       "kind": "cta",
       "variant": "shopping",
-      "narration": [{ "say": "구매 링크는 상품 태그에서 확인하세요." }]
+      "narration": [
+        {
+          "say": "구매 링크는 상품 태그에서 확인하세요."
+        }
+      ]
     }
   ],
   "meta": {
     "title": "40도인데 순한 소주, 안동 진맥소주",
     "description": "통밀로 빚은 증류식 소주, 안동 진맥소주 40도 데이터시트",
-    "tags": ["안동진맥소주", "진맥소주", "전통주", "증류식소주", "술몽"]
+    "tags": [
+      "안동진맥소주",
+      "진맥소주",
+      "전통주",
+      "증류식소주",
+      "술몽"
+    ]
   }
 }

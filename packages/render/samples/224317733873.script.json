@@ -7,14 +7,25 @@
   },
   "intent": "review",
   "template": "card-v1",
-  "monetization": { "mode": "blog_link", "blogUrl": "https://blog.naver.com/soolmong/224317733873" },
+  "monetization": {
+    "mode": "blog_link",
+    "blogUrl": "https://blog.naver.com/soolmong/224317733873"
+  },
   "scenes": [
     {
       "id": "s1",
       "kind": "hook",
       "headline": "유자·녹차·생강이\n들어간 진?",
-      "bg": { "source": "mood", "ref": "library/mood/whisky/224317733873-02.jpg", "motion": "zoom-in" },
-      "narration": [{ "say": "유자, 녹차, 생강이 들어간 진, 알고 계셨어요?" }]
+      "bg": {
+        "source": "mood",
+        "ref": "library/mood/whisky/224317733873-02.jpg",
+        "motion": "zoom-in"
+      },
+      "narration": [
+        {
+          "say": "유자, 녹차, 생강이 들어간 진, 아세요?"
+        }
+      ]
     },
     {
       "id": "s2",
@@ -22,26 +33,59 @@
       "nickname": "동양의 싱그러움을 담은 맛",
       "name": "산토리 수이진",
       "positioning": "유자, 녹차, 생강이 만들어내는 깔끔한 탄산 맛",
-      "image": { "source": "mood", "ref": "library/mood/whisky/224317733873-01.jpg", "motion": "pan-right" },
+      "image": {
+        "source": "mood",
+        "ref": "library/mood/whisky/224317733873-01.jpg",
+        "motion": "pan-right"
+      },
       "narration": [
-        { "say": "산토리 수이진.", "show": "산토리 수이진." },
-        { "say": "동양의 싱그러움을 담은 맛이라고 불러요." }
+        {
+          "say": "산토리 수이진."
+        }
       ]
     },
     {
       "id": "s3",
       "kind": "datasheet",
       "items": [
-        { "label": "부드러움", "value": 4 },
-        { "label": "스모키함", "value": 0 },
-        { "label": "가성비", "value": 5 },
-        { "label": "추천점수", "value": 4.5 }
+        {
+          "label": "부드러움",
+          "value": 4
+        },
+        {
+          "label": "스모키함",
+          "value": 0
+        },
+        {
+          "label": "가성비",
+          "value": 5
+        },
+        {
+          "label": "추천점수",
+          "value": 4.5
+        }
       ],
       "narration": [
-        { "say": "술몽 데이터시트로 보면 부드러움 사 점,", "show": "술몽 데이터시트로 보면 부드러움 4점,", "cue": "gauge:0" },
-        { "say": "스모키함은 영 점,", "show": "스모키함은 0점,", "cue": "gauge:1" },
-        { "say": "가성비 오 점,", "show": "가성비 5점,", "cue": "gauge:2" },
-        { "say": "추천 점수는 사 점 오예요.", "show": "추천 점수는 4.5점이에요.", "cue": "gauge:3" }
+        {
+          "say": "부드러움 사 점,",
+          "show": "부드러움 4점,",
+          "cue": "gauge:0"
+        },
+        {
+          "say": "스모키함 영 점,",
+          "show": "스모키함 0점,",
+          "cue": "gauge:1"
+        },
+        {
+          "say": "가성비 오 점,",
+          "show": "가성비 5점,",
+          "cue": "gauge:2"
+        },
+        {
+          "say": "추천 점수 사 점 오.",
+          "show": "추천 점수 4.5점.",
+          "cue": "gauge:3"
+        }
       ]
     },
     {
@@ -49,18 +93,31 @@
       "kind": "verdict",
       "label": "술몽's 한줄평",
       "text": "단맛 없이 드라이하고 깔끔한 청량함",
-      "narration": [{ "say": "단맛 없이 드라이하고 깔끔해서, 야식 안주의 느끼함을 싹 씻어줘요." }]
+      "narration": [
+        {
+          "say": "드라이하고 깔끔해서, 야식의 느끼함을 싹 씻어줘요."
+        }
+      ]
     },
     {
       "id": "s5",
       "kind": "cta",
       "variant": "blog",
-      "narration": [{ "say": "하이볼 레시피는 블로그에서 확인하세요." }]
+      "narration": [
+        {
+          "say": "하이볼 레시피는 블로그에서 확인하세요."
+        }
+      ]
     }
   ],
   "meta": {
     "title": "유자·녹차·생강이 들어간 진, 산토리 수이진",
     "description": "산토리 수이진 술몽 데이터시트와 한줄평",
-    "tags": ["산토리수이진", "수이진", "하이볼", "술몽"]
+    "tags": [
+      "산토리수이진",
+      "수이진",
+      "하이볼",
+      "술몽"
+    ]
   }
 }
