@@ -95,6 +95,7 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] `packages/assets` — `selectSlots(post, intent, index, blocked)` → 훅 배경·제품 이미지. 테스트(library 밖·blocked·review 거부, 우선순위)
 - [x] `packages/script` — LLM 출력 스키마 `ScriptDraft`, `buildClipScript(post, draft, slots)` 조립
 - [x] 검증 `validateScript` — 음절 80~100, 데이터시트 값(say·show), 원문에 없는 숫자, 가격, 음주 권유, 체험 표현(experienced), 훅 중복, 장면 순서. 테스트
-- [ ] 생성 `generateScript` — 스킬 2·3장을 프롬프트로, Claude 구조화 출력, 검증 실패 시 이유를 붙여 최대 2회 재시도, 끝내 실패하면 멈춤
+- [x] 생성 `generateScript` — 스킬 2·3장을 프롬프트로, Claude 구조화 출력, 검증 실패 시 이유를 붙여 최대 2회 재시도, 끝내 실패하면 멈춤
 - [ ] **사용자**: `.env` 에 `ANTHROPIC_API_KEY`
+- [x] 실행 스크립트 `scripts/make-script.ts`
 - [ ] fixture 6개로 실제 생성 → 완료 기준 확인, 샘플 1~2개 TTS·렌더로 눈 확인

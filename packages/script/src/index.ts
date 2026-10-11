@@ -2,3 +2,4 @@
 export { ScriptDraft } from "./draft.ts";
 export { buildClipScript, intentOf, CTA, type Intent } from "./build.ts";
 export { validateScript, syllables, similarity, gaugeSay, gaugeShow, SYLLABLES } from "./validate.ts";
+export { generateScript, MODEL, type GenerateResult } from "./generate.ts";
