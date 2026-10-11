@@ -75,7 +75,9 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] `packages/tts` Azure 어댑터 — SSML 한 번 합성, 구간마다 bookmark, 구간·장면 사이 break
 - [x] 실제 이벤트로 단위 확인 (audioOffset·duration 틱/ms) → `docs/troubleshooting/azure-word-boundary.md`
 - [x] 순수 함수 테스트 (SSML 이스케이프, 틱→ms, 단어→구간 배정)
-- [ ] `timing.json` → `RenderProps` 변환 (say 단어 → show 자막 매핑, cue 프레임)
+- [x] `timing.json` → `RenderProps` 변환 (say 단어 → show 자막 매핑, cue 프레임)
+- [x] 샘플 생성 스크립트를 Azure TTS + `buildRenderProps` 로 교체
 - [ ] 샘플 2개 InJoon 으로 재생성, 하이라이트 ±100ms 사용자 확인
 - [x] 길이: 128음절이 28.0초 → **사용자 결정: 대본 110~130음절** (스킬·CLAUDE.md 반영)
+- [ ] 음절 상한 재확인: 실측 117음절=28.0초, 122음절=29.3초 → 130음절이면 30초 초과 (사용자 결정 필요)
 - [ ] F0 상업적 사용 여부 → 8단계 전에 S0 전환 판단

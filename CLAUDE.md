@@ -119,7 +119,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 아래는 해당 단계에서 만들 예정입니다.
 
 - 미리보기:  `pnpm --filter render studio` (Remotion Studio, http://localhost:3000)
-- 샘플 다시 만들기: `node scripts/make-render-sample.ts` (맥 `say` 임시 음성 → `jobs/<글번호>/audio.wav`, `props.json`)
+- 샘플 다시 만들기: `node --env-file=.env scripts/make-render-sample.ts` (Azure TTS → `jobs/<글번호>/audio.wav`, `timing.json`, `props.json`)
 - 글 목록 갱신: `clip sync` (MVP 이후)
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 클립 생성:  `clip make <글번호|URL> [--from=<단계>]` (7단계)
