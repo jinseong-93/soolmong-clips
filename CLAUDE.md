@@ -48,7 +48,7 @@
 
 ### 현재 상태
 
-**7단계(CLI 관통)까지 완료 (2026-10-11).** 다음은 8단계 실전 업로드입니다. 그 전에 Azure F0 음성의 상업적 사용 여부와 클립 대가성 문구를 정해야 합니다.
+**7단계(CLI 관통)까지 완료 (2026-10-11).** 다음은 8단계 실전 업로드입니다.
 MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따릅니다.
 디자인이 가장 주관적이고 반복이 많으므로 **Remotion 템플릿(4단계)을 TTS·LLM보다 먼저** 만듭니다.
 
@@ -66,7 +66,6 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 #### 아직 정하지 않은 것 (추측으로 채우지 마세요)
 
 - 브랜드명 발음 사전
-- Azure F0 음성의 상업적 사용 가능 여부 (약관 문구가 유료 계층 한정으로 읽힘. 8단계 실전 업로드 전에 S0 로 올릴지 결정. `context-notes.md`)
 - 로고·워터마크 위치, BGM 사용 여부와 음원 출처
 - 쇼핑커넥트 판매처 이미지의 영상 사용 허용 범위 (약관에 언급 없음. 출처 표기 조건으로 사용 중, 판매처 답변 대기. `context-notes.md`)
 - 네이버 클립의 주류 콘텐츠 정책(연령 제한 등), 제휴 표시 방식 (AI 활용 표시는 2026-10-11 "끈다" 로 결정, `context-notes.md`)
@@ -86,7 +85,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 폰트 | Pretendard (로컬) | 상업 이용 가능 |
 | 본문 추출 | cheerio, rss-parser | 네이버 블로그 HTML/RSS |
 | LLM | @anthropic-ai/sdk | 대본 생성 전용 (구조화 출력) |
-| TTS | Azure Speech SDK (F0) | 음성 `ko-KR-InJoonNeural`, 속도 `+20%` (2026-10-11 확정). 교체 후보 ElevenLabs. 출력은 `{ audio, words[] }` 로 통일 |
+| TTS | Azure Speech SDK (Foundry `AIServices` 리소스, S0 유료) | 음성 `ko-KR-InJoonNeural`, 속도 `+20%` (2026-10-11 확정). 교체 후보 ElevenLabs. 출력은 `{ audio, words[] }` 로 통일 |
 | CLI | commander, tsx | |
 | 테스트 | vitest | 데이터시트 파서 회귀 테스트 |
 
@@ -105,7 +104,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 블로그 본문 | `m.blog.naver.com/soolmong/<글번호>` (공개 페이지) | 요청 간격을 두고 한 번만 받아 캐시 |
 | 새 글 목록 | `rss.blog.naver.com/soolmong.xml` | |
 | 대본 | Anthropic API | 편당 수십 원 |
-| 음성 | Azure Speech F0 | Neural 월 50만 자 무료 |
+| 음성 | Azure Speech S0 (Foundry, koreacentral) | Neural 100만 자당 15달러. 편당 수십 원 이하 |
 
 ---
 
