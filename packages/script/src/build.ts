@@ -13,11 +13,14 @@ export const CTA: Record<Intent, string> = {
   review: "자세한 건 블로그에서 확인하세요.",
 };
 
-const seg = (d: DraftSegment, cue?: string): Segment => ({
-  say: d.say,
-  ...(d.show !== d.say ? { show: d.show } : {}),
-  ...(cue ? { cue } : {}),
-});
+// 자막은 문장부호에서 화면을 나누므로(render Captions), 끝에 부호가 없으면 붙입니다. 장면 안은 쉼표, 장면 끝은 마침표
+const punct = (t: string, end: string) => (/[,.?!]$/.test(t.trim()) ? t.trim() : t.trim() + end);
+const seg = (d: DraftSegment, last: boolean, cue?: string): Segment => {
+  const say = punct(d.say, last ? "." : ",");
+  const show = punct(d.show, last ? "." : ",");
+  return { say, ...(show !== say ? { show } : {}), ...(cue ? { cue } : {}) };
+};
+const segs = (ds: DraftSegment[], cue?: (i: number) => string) => ds.map((d, i) => seg(d, i === ds.length - 1, cue?.(i)));
 
 export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
   const product = post.products[0]!;
@@ -33,19 +36,19 @@ export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hoo
     monetization: intent === "store_pick" ? { mode: "shopping_tag", productTagHint: product.name } : { mode: "blog_link", blogUrl },
     // 장면 순서: 훅 → 제품 → 한줄평 → 데이터시트 → CTA (스킬 3.1)
     scenes: [
-      { id: "s1", kind: "hook", headline: draft.hook.headline, bg: slots.hook, narration: draft.hook.narration.map((d) => seg(d)) },
+      { id: "s1", kind: "hook", headline: draft.hook.headline, bg: slots.hook, narration: segs(draft.hook.narration) },
       {
         id: "s2", kind: "product", nickname: draft.product.nickname, name: product.name, positioning: draft.product.positioning,
-        image: slots.product, narration: draft.product.narration.map((d) => seg(d)),
+        image: slots.product, narration: segs(draft.product.narration),
       },
       {
         id: "s3", kind: "verdict", label: product.verdict ? "술몽's 한줄평" : "술몽의 꿀팁", text: draft.verdict.text,
-        narration: draft.verdict.narration.map((d) => seg(d)),
+        narration: segs(draft.verdict.narration),
       },
       {
         id: "s4", kind: "datasheet",
         items: ds.items.map((i) => ({ label: i.label, value: i.value })),
-        narration: draft.datasheet.map((d, i) => seg(d, `gauge:${i}`)),
+        narration: segs(draft.datasheet, (i) => `gauge:${i}`),
       },
       { id: "s5", kind: "cta", variant: intent === "store_pick" ? "shopping" : "blog", narration: [{ say: CTA[intent] }] },
     ],

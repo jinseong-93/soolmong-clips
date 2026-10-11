@@ -96,6 +96,9 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 - [x] `packages/script` — LLM 출력 스키마 `ScriptDraft`, `buildClipScript(post, draft, slots)` 조립
 - [x] 검증 `validateScript` — 음절 80~100, 데이터시트 값(say·show), 원문에 없는 숫자, 가격, 음주 권유, 체험 표현(experienced), 훅 중복, 장면 순서. 테스트
 - [x] 생성 `generateScript` — 스킬 2·3장을 프롬프트로, Claude 구조화 출력, 검증 실패 시 이유를 붙여 최대 2회 재시도, 끝내 실패하면 멈춤
-- [ ] **사용자**: `.env` 에 `ANTHROPIC_API_KEY`
+- [x] **사용자**: `.env` 에 `ANTHROPIC_API_KEY`
 - [x] 실행 스크립트 `scripts/make-script.ts`
-- [ ] fixture 6개로 실제 생성 → 완료 기준 확인, 샘플 1~2개 TTS·렌더로 눈 확인
+- [x] fixture 6개로 실제 생성 → 6개 모두 첫 시도 통과 (93~99음절)
+- [x] 생성 결과를 사람이 읽고 발견한 문제 3개 수정 — 설명의 대가성 문구(LLM 금지, 7단계 코드가 공식 문구), 훅 제품명 검사, 구간 끝 문장부호 보정
+- [x] 진맥소주·수이진 생성 대본으로 TTS·props → 장면 프레임 확인 (26.2초, 25.3초)
+- [ ] **사용자**: Studio 에서 생성 대본 2편 확인, 6개 대본 문구 검토 → 6단계 완료 판정

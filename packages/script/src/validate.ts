@@ -86,6 +86,11 @@ export function validateScript(post: PostData, script: ClipScript, recentHooks: 
     issues.push(`제품 소개 자막에 제품명 "${product.name}" 이 그대로 있어야 합니다`);
   }
   if (hook.headline.split("\n").length > 2) issues.push("훅 헤드라인은 2줄 이내여야 합니다");
+  // 스킬 3.2. 첫 2초(훅)에 제품명. "안동 진맥소주 40도" 처럼 끝의 도수 표기는 빼고 봅니다
+  const core = squash(product.name).replace(/\d+(\.\d+)?도$/, "");
+  if (!squash([hook.headline, ...hook.narration.map((s) => s.show ?? s.say)].join("")).includes(core)) {
+    issues.push(`훅(헤드라인이나 내레이션)에 제품명 "${core}" 이 있어야 합니다`);
+  }
 
   const hookText = hook.narration.map((s) => s.say).join(" ");
   for (const old of recentHooks) {
@@ -96,6 +101,8 @@ export function validateScript(post: PostData, script: ClipScript, recentHooks: 
   if (tags.length < 5 || tags.length > 8) issues.push(`태그는 5~8개입니다. 지금 ${tags.length}개`);
   if (!tags.includes("술몽")) issues.push(`태그에 "술몽" 이 있어야 합니다`);
   for (const t of tags) if (!post.hashtags.includes(t)) issues.push(`원문 해시태그에 없는 태그 "${t}"`);
+  // 대가성 문구는 7단계 upload.md 에서 코드가 공식 문구로 넣습니다. LLM 이 쓰면 문구가 달라집니다
+  if (/수수료|대가성|쇼핑\s*커넥트/.test(script.meta.description)) issues.push("설명에 대가성(수수료) 문구를 쓰지 마세요. 코드가 공식 문구를 넣습니다");
   if (EMOJI.test(script.meta.title) || /\d[\d,]*\s*원/.test(script.meta.title)) issues.push("업로드 제목에 이모지나 가격을 넣지 마세요");
 
   return issues;

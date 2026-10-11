@@ -19,7 +19,7 @@ const slots = { hook: slot, product: slot };
 
 // 4단계 샘플 대본(94음절)과 같은 내용
 const good: ScriptDraft = {
-  hook: { headline: "40도인데\n순한 소주?", narration: [{ say: "사십 도인데 목넘김이 순한 소주, 아세요?", show: "40도인데 목넘김이 순한 소주, 아세요?" }] },
+  hook: { headline: "안동 진맥소주\n40도인데 순한 소주?", narration: [{ say: "사십 도인데 목넘김이 순한 소주, 아세요?", show: "40도인데 목넘김이 순한 소주, 아세요?" }] },
   product: {
     nickname: "밀로 빚은 증류식 소주", positioning: "통밀의 고소함을 담은 우리 증류주",
     narration: [{ say: "안동 진맥소주 사십 도.", show: "안동 진맥소주 40도." }, { say: "통밀로 빚은 증류식 소주예요.", show: "통밀로 빚은 증류식 소주예요." }],
@@ -46,6 +46,14 @@ describe("buildClipScript", () => {
     expect(ds.narration.map((n) => n.cue)).toEqual(["gauge:0", "gauge:1", "gauge:2", "gauge:3"]);
     expect(s.scenes.at(-1)!.narration).toEqual([{ say: "구매 링크는 상품 태그에서 확인하세요." }]);
   });
+  it("끝에 문장부호가 없으면 장면 안은 쉼표, 장면 끝은 마침표를 붙인다", () => {
+    const d = structuredClone(good);
+    d.datasheet = d.datasheet.map((x) => ({ say: x.say.replace(/[,.]$/, ""), show: x.show.replace(/[,.]$/, "") }));
+    const ds = buildClipScript(post, d, slots).scenes.find((x) => x.kind === "datasheet")!;
+    expect(ds.narration.map((n) => n.show)).toEqual(["마셔보니 부드러움 4점,", "통밀 고소함 4점,", "도수 5점,", "가성비 3점."]);
+    expect(ds.narration[3]!.say).toBe("가성비 삼 점.");
+  });
+
   it("show 가 say 와 같으면 생략한다", () => {
     expect(s.scenes[1]!.narration[1]).toEqual({ say: "통밀로 빚은 증류식 소주예요." });
   });
@@ -100,6 +108,15 @@ describe("validateScript", () => {
     const r = issues(edit((d) => { d.meta.tags = ["안동진맥소주", "진맥소주", "전통주", "증류식소주", "고량주"]; }));
     expect(r.join()).toContain('"술몽"');
     expect(r.join()).toContain('"고량주"');
+  });
+
+  it("훅에 제품명이 없으면 잡는다 (끝의 도수 표기는 빼고 본다)", () => {
+    expect(issues(edit((d) => { d.hook = { headline: "40도인데\n순한 소주?", narration: [{ say: "사십 도인데 목넘김이 순한 소주, 아세요?", show: "40도인데 목넘김이 순한 소주, 아세요?" }] }; })).join()).toContain("훅");
+    expect(issues(edit((d) => { d.hook.headline = "안동 진맥소주\n아세요?"; }))).toEqual([]);
+  });
+
+  it("설명에 대가성 문구를 쓰면 잡는다", () => {
+    expect(issues(edit((d) => { d.meta.description = "이 클립은 쇼핑커넥트 활동으로 수수료를 받습니다. 통밀 소주"; })).join()).toContain("대가성");
   });
 
   it("제품 소개에 제품명이 없으면 잡는다", () => {
