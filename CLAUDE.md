@@ -48,7 +48,7 @@
 
 ### 현재 상태
 
-**4단계(Remotion 템플릿)까지 완료 (2026-10-10).** 다음은 5단계 TTS + 정렬입니다. 임시 음성(맥 `say`)은 Azure Neural 음성으로 바꿉니다.
+**5단계(TTS + 정렬)까지 완료 (2026-10-11).** 다음은 6단계 대본 생성입니다.
 MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따릅니다.
 디자인이 가장 주관적이고 반복이 많으므로 **Remotion 템플릿(4단계)을 TTS·LLM보다 먼저** 만듭니다.
 
@@ -58,7 +58,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | 2 ingest 파서 (`parsePost`, `fetchPostHtml`) | ✅ |
 | 3 이미지 라이브러리 구축 (`library/index.json`, `blocked.json`) | ✅ |
 | 4 Remotion 템플릿 1종 (`card-v1`, 팔레트 밤술) | ✅ |
-| 5 TTS + 정렬 | ⬜ |
+| 5 TTS + 정렬 (Azure InJoon +20%, `timing.json` → `props.json`) | ✅ |
 | 6 대본 생성 | ⬜ |
 | 7 CLI 관통 (`clip make`) | ⬜ |
 | 8 실전 업로드 | ⬜ |

@@ -68,7 +68,7 @@
 
 ## 2026-10-11 — 단어 타이밍 → 렌더 입력 변환 (say → show 자막 매핑)
 
-**유형:** 기능 | 상태: 🔄 진행 중 (사용자 하이라이트 확인 대기)
+**유형:** 기능 | 상태: ✅ 완료 (사용자 하이라이트 확인, 5단계 완료)
 **관련:** `packages/render/src/props.ts`, `scripts/make-render-sample.ts`
 
 ### 배경 / 문제
@@ -84,7 +84,7 @@ TTS 는 읽는 표기(say, "사 점")로 단어 타이밍을 주고, 자막은 �
 
 ## 2026-10-11 — 5단계: Azure TTS 어댑터와 단어 타이밍
 
-**유형:** 기능 | 상태: 🔄 진행 중
+**유형:** 기능 | 상태: ✅ 완료
 **관련:** `packages/tts/`, `packages/schema/src/timing.ts`, `docs/troubleshooting/azure-word-boundary.md`
 
 ### 배경 / 문제
