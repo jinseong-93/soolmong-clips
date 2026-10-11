@@ -52,7 +52,7 @@
 
 ## 2026-10-11 — 7단계: `clip make` 한 줄로 블로그 글 → MP4 + 업로드 메타
 
-**유형:** 기능 | 상태: 🔄 진행 중 (사용자 영상 확인 대기)
+**유형:** 기능 | 상태: ✅ 완료 (사용자 영상 6편 확인)
 **관련:** `packages/cli/`, `packages/render/src/Root.tsx`, `library/hooks.jsonl`, `library/usage.jsonl`
 
 ### 배경 / 문제
