@@ -19,31 +19,60 @@ export function imageCredits(script: ClipScript): string[] {
   return (["photo", "mood", "shopping"] as const).filter((k) => sources.has(k)).map((k) => CREDIT[k]);
 }
 
-export function buildUploadMd(post: PostData, script: ClipScript): string {
-  const shopping = script.monetization.mode === "shopping_tag";
-  const credits = imageCredits(script);
-  const description = [
-    ...(shopping ? [DISCLOSURE] : []),
-    script.meta.description,
+const hashtags = (tags: string[]) => tags.map((t) => `#${t}`).join(" ");
+const SNS_CTA_LINE = "자세한 리뷰는 프로필 링크에서 확인하세요.";
+
+// sns: 상품 태그 클립의 SNS 버전(jobs/<글번호>/sns/out.mp4). 없으면 네이버용 영상을 모든 플랫폼에 올립니다
+export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScript): string {
+  const { title, description, tags } = script.meta;
+  const credit = (s: ClipScript) => (imageCredits(s).length ? [`이미지 출처: ${imageCredits(s).join(" / ")}`] : []);
+  const snsScript = sns ?? script;
+  const snsFile = sns ? "sns/out.mp4" : "out.mp4";
+
+  const naver = [
+    "## 네이버 클립",
+    "- 영상: `out.mp4`",
+    "",
+    "### 제목",
+    title,
+    "",
+    "### 설명",
+    ...(script.monetization.mode === "shopping_tag" ? [DISCLOSURE] : []),
+    description,
     script.source.url,
-    ...(credits.length ? [`이미지 출처: ${credits.join(" / ")}`] : []),
+    ...credit(script),
+    "",
+    "### 태그",
+    hashtags(tags),
+    "",
+    ...(script.monetization.mode === "shopping_tag"
+      ? ["### 상품 태그 (수동 연결)", `- 상품: ${script.monetization.productTagHint}`, ...post.shoppingLinks.map((l) => `- 쇼핑커넥트 링크: ${l.url}`)]
+      : ["### 상품 태그", "- 달지 않습니다 (위스키·와인·링크 없는 전통주는 블로그 유입)"]),
   ];
-  const lines = [
+  // SNS 에는 제휴 링크가 없으므로 대가성 문구를 넣지 않습니다
+  const youtube = [
+    "## 유튜브 쇼츠",
+    `- 영상: \`${snsFile}\``,
+    "",
+    "### 제목",
+    title.slice(0, 100),
+    "",
+    "### 설명",
+    description,
+    `블로그: ${script.source.url}`,
+    ...credit(snsScript),
+    "",
+    hashtags(["Shorts", ...tags]),
+  ];
+  const caption = [title, description, SNS_CTA_LINE, ...credit(snsScript), "", hashtags(tags)];
+  const instagram = ["## 인스타그램 릴스", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption];
+  const tiktok = ["## 틱톡", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption];
+
+  return [
     `# ${post.products[0]!.name} — 업로드 메타`,
     "",
-    "## 제목",
-    script.meta.title,
+    "> 쇼츠·릴스·틱톡은 플랫폼마다 주류 콘텐츠 정책(연령 제한 등)이 다릅니다. 업로드 화면에서 확인하세요.",
     "",
-    "## 설명",
-    ...description,
-    "",
-    "## 태그",
-    script.meta.tags.map((t) => `#${t}`).join(" "),
-  ];
-  if (script.monetization.mode === "shopping_tag") {
-    lines.push("", "## 상품 태그 (수동 연결)", `- 상품: ${script.monetization.productTagHint}`, ...post.shoppingLinks.map((l) => `- 쇼핑커넥트 링크: ${l.url}`));
-  } else {
-    lines.push("", "## 상품 태그", "- 달지 않습니다 (위스키·와인·링크 없는 전통주는 블로그 유입)");
-  }
-  return lines.join("\n") + "\n";
+    ...naver, "", ...youtube, "", ...instagram, "", ...tiktok,
+  ].join("\n") + "\n";
 }

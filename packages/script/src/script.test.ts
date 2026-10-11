@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ImageSlot, PostData } from "@soolmong/schema";
 import { describe, expect, it } from "vitest";
-import { buildClipScript, intentOf } from "./build.ts";
+import { buildClipScript, CTA_SNS, intentOf, toSnsVariant } from "./build.ts";
 import type { ScriptDraft } from "./draft.ts";
 import { gaugeSay, similarity, validateScript } from "./validate.ts";
 
@@ -128,5 +128,28 @@ describe("validateScript", () => {
 
   it("제품 소개에 제품명이 없으면 잡는다", () => {
     expect(issues(edit((d) => { d.product.narration[0] = { say: "안동 진맥소주.", show: "안동 진맥소주." }; })).join()).toContain("제품명");
+  });
+});
+
+describe("toSnsVariant", () => {
+  const shop: ImageSlot = { source: "shopping", ref: "library/shopping/p/a.png", motion: "pan-left" };
+  const mood: ImageSlot = { source: "mood", ref: "library/mood/traditional/b.png", motion: "zoom-out" };
+  const naver = buildClipScript(post, good, { hook: slot, product: shop });
+  const sns = toSnsVariant(naver, { hook: slot, product: mood });
+
+  it("CTA·수익 분기를 블로그형으로 바꾸고 대본은 그대로 둔다", () => {
+    expect(sns.intent).toBe("review");
+    expect(sns.monetization).toEqual({ mode: "blog_link", blogUrl: naver.source.url });
+    expect(sns.scenes.at(-1)).toMatchObject({ kind: "cta", variant: "blog", narration: [{ say: CTA_SNS }] });
+    expect(sns.scenes.slice(0, 4).map((s) => s.narration)).toEqual(naver.scenes.slice(0, 4).map((s) => s.narration));
+  });
+  it("판매처 이미지만 SNS 슬롯으로 바꾼다", () => {
+    const p = sns.scenes.find((s) => s.kind === "product")!;
+    expect(p.kind === "product" && p.image).toEqual(mood);
+    const h = sns.scenes.find((s) => s.kind === "hook")!;
+    expect(h.kind === "hook" && h.bg).toEqual(slot);
+  });
+  it("review 클립에는 만들지 않는다", () => {
+    expect(() => toSnsVariant(sns, { hook: slot, product: slot })).toThrow("store_pick");
   });
 });

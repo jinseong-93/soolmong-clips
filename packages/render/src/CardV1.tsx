@@ -17,6 +17,7 @@ import { PALETTE, type Palette } from "./palette.ts";
 
 export type CardV1Props = {
   postId: string;
+  variant?: "sns"; // 상품 태그 클립의 SNS 버전 → jobs/<글번호>/sns/
   data?: RenderProps; // calculateMetadata 가 채웁니다
 };
 

@@ -9,8 +9,9 @@ for (const [weight, name] of [["400", "Regular"], ["600", "SemiBold"], ["700", "
 }
 
 const calculateMetadata: CalculateMetadataFunction<CardV1Props> = async ({ props, abortSignal }) => {
-  const res = await fetch(staticFile(`jobs/${props.postId}/props.json`), { signal: abortSignal });
-  if (!res.ok) throw new Error(`jobs/${props.postId}/props.json 이 없습니다 (${res.status})`);
+  const dir = props.variant ? `jobs/${props.postId}/${props.variant}` : `jobs/${props.postId}`;
+  const res = await fetch(staticFile(`${dir}/props.json`), { signal: abortSignal });
+  if (!res.ok) throw new Error(`${dir}/props.json 이 없습니다 (${res.status})`);
   const data = RenderProps.parse(await res.json());
   return { durationInFrames: data.durationFrames, fps: data.fps, width: data.width, height: data.height, props: { ...props, data } };
 };
@@ -18,7 +19,7 @@ const calculateMetadata: CalculateMetadataFunction<CardV1Props> = async ({ props
 export const RemotionRoot = () => {
   return (
     <>
-      {/* 범용. clip make 가 --props '{"postId":"<글번호>"}' 로 렌더합니다 */}
+      {/* 범용. clip make 가 --props '{"postId":"<글번호>","variant":"sns"?}' 로 렌더합니다 */}
       <Composition id="card-v1" component={CardV1} durationInFrames={900} fps={30} width={1080} height={1920}
         defaultProps={{ postId: "224423759599" }} calculateMetadata={calculateMetadata} />
       <Composition id="jinmaek-store-pick" component={CardV1} durationInFrames={900} fps={30} width={1080} height={1920}

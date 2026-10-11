@@ -41,21 +41,42 @@ const script = (mode: "shopping" | "blog", bg = "photo", img = "shopping") => Cl
   meta: { title: "제목", description: "요약 한 줄", tags: ["진맥소주", "술몽"] },
 });
 
+const section = (md: string, name: string) => md.split(`## ${name}\n`)[1]!.split("\n## ")[0]!;
+
 describe("buildUploadMd", () => {
-  it("상품 태그 클립은 설명 첫 줄이 대가성 문구이고, 상품 태그 정보를 적는다", () => {
-    const md = buildUploadMd(post, script("shopping"));
-    const desc = md.split("## 설명\n")[1]!.split("\n");
+  const naver = script("shopping");
+  const sns = script("blog", "photo", "mood");
+
+  it("네이버: 상품 태그 클립은 설명 첫 줄이 대가성 문구이고, 상품 태그 정보를 적는다", () => {
+    const n = section(buildUploadMd(post, naver, sns), "네이버 클립");
+    const desc = n.split("### 설명\n")[1]!.split("\n");
     expect(desc[0]).toBe(DISCLOSURE);
     expect(desc.slice(1, 4)).toEqual(["요약 한 줄", "https://blog.naver.com/soolmong/224423759599", "이미지 출처: 직접 촬영 / 제품 이미지: 판매처 제공"]);
-    expect(md).toContain("- 쇼핑커넥트 링크: https://naver.me/xEXdhgGd");
-    expect(md).toContain("#진맥소주 #술몽");
+    expect(n).toContain("- 영상: `out.mp4`");
+    expect(n).toContain("- 쇼핑커넥트 링크: https://naver.me/xEXdhgGd");
+    expect(n).toContain("#진맥소주 #술몽");
   });
-  it("블로그 유입 클립에는 대가성 문구와 상품 태그가 없다", () => {
+
+  it("SNS 섹션은 SNS 버전 영상을 쓰고, 대가성 문구·판매처 출처가 없다", () => {
+    const md = buildUploadMd(post, naver, sns);
+    for (const name of ["유튜브 쇼츠", "인스타그램 릴스", "틱톡"]) {
+      const sec = section(md, name);
+      expect(sec).toContain("- 영상: `sns/out.mp4`");
+      expect(sec).not.toContain("수수료");
+      expect(sec).not.toContain("판매처");
+    }
+    expect(section(md, "유튜브 쇼츠")).toContain("#Shorts #진맥소주 #술몽");
+    expect(section(md, "인스타그램 릴스")).toContain("자세한 리뷰는 프로필 링크에서 확인하세요.");
+  });
+
+  it("review 클립은 대가성 문구·상품 태그 없이 모든 플랫폼에 같은 영상을 쓴다", () => {
     const md = buildUploadMd({ ...post, category: "whisky", shoppingLinks: [] }, script("blog", "mood", "mood"));
     expect(md).not.toContain("수수료");
     expect(md).toContain("이미지 출처: AI 생성 이미지(분위기 컷)");
     expect(md).toContain("달지 않습니다");
+    expect(md).not.toContain("sns/out.mp4");
   });
+
   it("텍스트 카드만 쓰면 이미지 출처 줄이 없다", () => {
     expect(imageCredits(script("blog", "text_card", "text_card"))).toEqual([]);
   });

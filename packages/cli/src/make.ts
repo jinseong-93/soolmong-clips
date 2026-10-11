@@ -7,7 +7,7 @@ import { selectSlots } from "@soolmong/assets";
 import { fetchPostHtml, parsePost, toPostId } from "@soolmong/ingest";
 import { buildRenderProps } from "@soolmong/render/props";
 import { BlockedList, ClipScript, LibraryIndex, PostData, Timing } from "@soolmong/schema";
-import { generateScript, intentOf } from "@soolmong/script";
+import { generateScript, intentOf, toSnsVariant } from "@soolmong/script";
 import { synthesizeScript } from "@soolmong/tts";
 import { buildUploadMd } from "./upload.ts";
 import { STAGES, type Stage, startStage } from "./stages.ts";
@@ -68,34 +68,52 @@ export async function make(input: string, from?: string): Promise<void> {
     },
     async tts() {
       const script = ClipScript.parse(await readJson(at("script.json")));
-      const { audio, timing } = await synthesizeScript(script);
-      await writeFile(at("audio.wav"), audio);
-      await writeFile(at("timing.json"), JSON.stringify(timing, null, 2) + "\n");
-      const s = timing.durationMs / 1000;
-      // 길이가 범위를 벗어나면 렌더하지 않고 멈춥니다 (원칙 6)
-      if (timing.durationMs < LENGTH_MS.min || timing.durationMs > LENGTH_MS.max) {
-        throw new Error(`오디오가 ${s.toFixed(1)}초입니다. 15~30초를 벗어나 렌더하지 않습니다. 대본을 줄이고 --from=script 로 다시 만드세요`);
+      // 상품 태그 클립은 SNS 버전(jobs/<글번호>/sns/)도 만듭니다. 대본은 같고 CTA·이미지만 다릅니다 (context-notes 다중 플랫폼)
+      if (script.intent === "store_pick") {
+        const post = PostData.parse(await readJson(at("post.json")));
+        const index = LibraryIndex.parse(await readJson(join(ROOT, "library/index.json")));
+        const blocked = BlockedList.parse(await readJson(join(ROOT, "library/blocked.json")));
+        const snsSlots = selectSlots({ postId, category: post.category, storePick: false }, index, blocked);
+        await mkdir(at("sns"), { recursive: true });
+        await writeFile(at("sns/script.json"), JSON.stringify(toSnsVariant(script, snsSlots), null, 2) + "\n");
       }
-      console.log(`  음성: ${s.toFixed(1)}초`);
+      for (const dir of await variantDirs(job)) {
+        const v = ClipScript.parse(await readJson(join(job, dir, "script.json")));
+        const { audio, timing } = await synthesizeScript(v);
+        await writeFile(join(job, dir, "audio.wav"), audio);
+        await writeFile(join(job, dir, "timing.json"), JSON.stringify(timing, null, 2) + "\n");
+        const s = timing.durationMs / 1000;
+        // 길이가 범위를 벗어나면 렌더하지 않고 멈춥니다 (원칙 6)
+        if (timing.durationMs < LENGTH_MS.min || timing.durationMs > LENGTH_MS.max) {
+          throw new Error(`${dir || "네이버"} 오디오가 ${s.toFixed(1)}초입니다. 15~30초를 벗어나 렌더하지 않습니다. 대본을 줄이고 --from=script 로 다시 만드세요`);
+        }
+        console.log(`  음성(${dir || "네이버"}): ${s.toFixed(1)}초`);
+      }
     },
     async render() {
-      const script = ClipScript.parse(await readJson(at("script.json")));
-      const timing = Timing.parse(await readJson(at("timing.json")));
-      const props = buildRenderProps(script, timing, `jobs/${postId}/audio.wav`);
-      await writeFile(at("props.json"), JSON.stringify(props, null, 2) + "\n");
-      execFileSync("npx", ["remotion", "render", "src/index.ts", "card-v1", at("out.mp4"), `--props=${JSON.stringify({ postId })}`, "--log=error"], {
-        cwd: RENDER_DIR,
-        stdio: ["ignore", "inherit", "inherit"],
-      });
+      for (const dir of await variantDirs(job)) {
+        const d = join(job, dir);
+        const script = ClipScript.parse(await readJson(join(d, "script.json")));
+        const timing = Timing.parse(await readJson(join(d, "timing.json")));
+        const rel = dir ? `jobs/${postId}/${dir}` : `jobs/${postId}`;
+        const props = buildRenderProps(script, timing, `${rel}/audio.wav`);
+        await writeFile(join(d, "props.json"), JSON.stringify(props, null, 2) + "\n");
+        const input = dir ? { postId, variant: dir } : { postId };
+        execFileSync("npx", ["remotion", "render", "src/index.ts", "card-v1", join(d, "out.mp4"), `--props=${JSON.stringify(input)}`, "--log=error"], {
+          cwd: RENDER_DIR,
+          stdio: ["ignore", "inherit", "inherit"],
+        });
+      }
     },
     async upload() {
       const post = PostData.parse(await readJson(at("post.json")));
       const script = ClipScript.parse(await readJson(at("script.json")));
-      await writeFile(at("upload.md"), buildUploadMd(post, script));
+      const sns = script.intent === "store_pick" ? ClipScript.parse(await readJson(at("sns/script.json"))) : undefined;
+      await writeFile(at("upload.md"), buildUploadMd(post, script, sns));
       // 훅·이미지 사용 기록. 같은 글의 이전 기록은 지우고 새로 남깁니다
       const date = new Date().toISOString().slice(0, 10);
       const hook = script.scenes[0]!.narration.map((s) => s.say).join(" ");
-      const refs = script.scenes.flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : [])).filter((r): r is string => !!r);
+      const refs = [script, ...(sns ? [sns] : [])].flatMap((v) => v.scenes).flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : [])).filter((r): r is string => !!r).filter((r, i, all) => all.indexOf(r) === i);
       await rewriteLog(hooksFile, postId, { postId, hook, date });
       await rewriteLog(usageFile, postId, { postId, refs, date });
     },
@@ -106,6 +124,12 @@ export async function make(input: string, from?: string): Promise<void> {
     await run[stage]();
   }
   console.log(`${postId} ✅ jobs/${postId}/out.mp4, upload.md`);
+}
+
+// "" = 네이버용(jobs/<글번호>/), "sns" = SNS 버전. SNS 버전은 tts 단계에서 store_pick 일 때만 만들어집니다
+async function variantDirs(job: string): Promise<string[]> {
+  const script = ClipScript.parse(await readJson(join(job, "script.json")));
+  return script.intent === "store_pick" ? ["", "sns"] : [""];
 }
 
 async function rewriteLog(file: string, postId: string, entry: Log): Promise<void> {

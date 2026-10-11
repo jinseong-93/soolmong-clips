@@ -12,6 +12,25 @@ export const CTA: Record<Intent, string> = {
   store_pick: "구매 링크는 상품 태그에서 확인하세요.",
   review: "자세한 건 블로그에서 확인하세요.",
 };
+// 상품 태그가 없는 SNS(쇼츠·릴스·틱톡)용. 설명란 링크를 누를 수 없어 프로필 링크로 안내합니다 (context-notes 다중 플랫폼)
+export const CTA_SNS = "자세한 건 프로필 링크에서 확인하세요.";
+
+// 상품 태그 클립의 SNS 버전. 대본은 그대로 두고 CTA·수익 분기만 블로그형으로, 판매처 이미지는 SNS 용 슬롯으로 바꿉니다
+export function toSnsVariant(script: ClipScript, snsSlots: { hook: ImageSlot; product: ImageSlot }): ClipScript {
+  if (script.intent !== "store_pick") throw new Error("SNS 버전은 상품 태그 클립(store_pick)만 만듭니다");
+  const swap = (slot: ImageSlot, alt: ImageSlot) => (slot.source === "shopping" ? alt : slot);
+  return ClipScript.parse({
+    ...script,
+    intent: "review",
+    monetization: { mode: "blog_link", blogUrl: script.source.url },
+    scenes: script.scenes.map((s) => {
+      if (s.kind === "hook") return { ...s, bg: swap(s.bg, snsSlots.hook) };
+      if (s.kind === "product") return { ...s, image: swap(s.image, snsSlots.product) };
+      if (s.kind === "cta") return { ...s, variant: "blog", narration: [{ say: CTA_SNS }] };
+      return s;
+    }),
+  });
+}
 
 // 자막은 문장부호에서 화면을 나누므로(render Captions), 끝에 부호가 없으면 붙입니다. 장면 안은 쉼표, 장면 끝은 마침표
 const punct = (t: string, end: string) => (/[,.?!]$/.test(t.trim()) ? t.trim() : t.trim() + end);
