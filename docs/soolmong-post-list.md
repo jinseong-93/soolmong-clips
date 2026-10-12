@@ -2,7 +2,7 @@
 
 > 용도: ① 중복 주제 검토 ② 하단 "함께 읽으면 좋은 글" 내부 링크 삽입
 > 관리: 새 글 발행 시 이 파일에 한 줄 추가 후 프로젝트 지식에 재업로드
-> 💰 = 쇼핑커넥트(브랜드커넥트) 링크 삽입 글
+> 💰 = 전통주 쇼핑커넥트(마깨주 마켓) 상품 링크가 있는 글. 위스키·와인 글의 잔·용품 링크는 수익이 없어 2026-10 에 모두 뺐고 애드포스트만 둡니다
 > 📊 조회수 = **2026-10-11 기준 스냅샷** (계속 변동, 참고용)
 >
 > ★ 수익화 분기 규칙:
@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|
 | 01 | 술 입문 가이드 | 2026.01.20 | 24 | | https://blog.naver.com/soolmong/224153547492 |
 | 02 | 위스키 라벨 읽는 법 | 2026.01.21 | 155 | | https://blog.naver.com/soolmong/224154567443 |
-| 03 | 5만원 이하 가성비 위스키 | 2026.01.23 | 466 | 💰 | https://blog.naver.com/soolmong/224156997089 |
+| 03 | 5만원 이하 가성비 위스키 | 2026.01.23 | 466 | | https://blog.naver.com/soolmong/224156997089 |
 | 04 | 와인 품종 보는 법 | 2026.01.26 | 174 | | https://blog.naver.com/soolmong/224160081979 |
 | 05 | 마트 가성비 와인 | 2026.01.28 | 224 | | https://blog.naver.com/soolmong/224162479919 |
 | 06 | 남은 술 보관 | 2026.01.30 | 139 | | https://blog.naver.com/soolmong/224165458688 |
@@ -37,7 +37,7 @@
 | 23 | 화이트와인 쇼비뇽 vs 샤르도네 | 2026.03.27 | 216 | | https://blog.naver.com/soolmong/224231685385 |
 | 24 | 벚꽃 나들이 편의점 하이볼 추천 | 2026.03.31 | 255 | | https://blog.naver.com/soolmong/224235580339 |
 | 25 | 조니워커 라벨 계급도 | 2026.04.06 | 1,008 | | https://blog.naver.com/soolmong/224242292311 |
-| 26 | 1865 vs 몬테스알파 | 2026.04.08 | 508 | 💰 | https://blog.naver.com/soolmong/224244879157 |
+| 26 | 1865 vs 몬테스알파 | 2026.04.08 | 508 | | https://blog.naver.com/soolmong/224244879157 |
 | 27 | 이마트vs트레이더스 | 2026.04.10 | 300 | | https://blog.naver.com/soolmong/224247825238 |
 | 28 | 10만원 이하 샴페인 | 2026.04.13 | 389 | | https://blog.naver.com/soolmong/224250330864 |
 | 29 | 피트 위스키 (탈리스커 10년) | 2026.04.15 | 174 | | https://blog.naver.com/soolmong/224253143919 |
@@ -47,9 +47,9 @@
 | 33 | 버번 중급 | 2026.04.24 | 540 | | https://blog.naver.com/soolmong/224263938574 |
 | 34 | 피크닉 화이트&로제 와인 | 2026.04.27 | 72 | | https://blog.naver.com/soolmong/224266415470 |
 | 35 | 테이스팅노트 작성 방법 | 2026.05.02 | 22 | | https://blog.naver.com/soolmong/224272584842 |
-| 36 | 옐로우테일 분석 | 2026.05.04 | 449 | 💰 | https://blog.naver.com/soolmong/224274291199 |
+| 36 | 옐로우테일 분석 | 2026.05.04 | 449 | | https://blog.naver.com/soolmong/224274291199 |
 | 37 | mbti 성향별 와인/위스키 추천 | 2026.05.07 | 14 | | https://blog.naver.com/soolmong/224277389460 |
-| 38 | 싱글몰트 입문 삼대장 | 2026.05.08 | 1,273 | 💰 | https://blog.naver.com/soolmong/224279088809 |
+| 38 | 싱글몰트 입문 삼대장 | 2026.05.08 | 1,273 | | https://blog.naver.com/soolmong/224279088809 |
 | 39 | 마트와인 칠레/호주/미국 가성비 대결 | 2026.05.11 | 60 | | https://blog.naver.com/soolmong/224281508987 |
 | 40 | 테이스팅 용어 | 2026.05.12 | 214 | | https://blog.naver.com/soolmong/224283204194 |
 | 41 | 라프로익 단독 리뷰 | 2026.05.14 | 56 | | https://blog.naver.com/soolmong/224285116424 |
@@ -61,47 +61,47 @@
 | 47 | 와일드터키 레어브리드 | 2026.05.27 | 251 | | https://blog.naver.com/soolmong/224297731972 |
 | 48 | 프랑스 피노 누아 입문 | 2026.06.01 | 285 | | https://blog.naver.com/soolmong/224303111377 |
 | 49 | 로얄살루트/발렌타인21 (명절 부모님 선물) | 2026.06.04 | 132 | | https://blog.naver.com/soolmong/224305748282 |
-| 50 | 하이볼위스키 추천 - 산토리가쿠빈/짐빔 | 2026.06.08 | 602 | 💰 | https://blog.naver.com/soolmong/224309605436 |
+| 50 | 하이볼위스키 추천 - 산토리가쿠빈/짐빔 | 2026.06.08 | 602 | | https://blog.naver.com/soolmong/224309605436 |
 | 51 | 위스키 프로즌 샷 | 2026.06.11 | 223 | | https://blog.naver.com/soolmong/224312542187 |
 | 52 | 편의점 하정우 와인 | 2026.06.12 | 255 | | https://blog.naver.com/soolmong/224313818445 |
-| 53 | 편의점 신동엽 위스키 (블랙서클) | 2026.06.15 | 583 | 💰 | https://blog.naver.com/soolmong/224316624381 |
-| 54 | 산토리 수이진 | 2026.06.16 | 670 | 💰 | https://blog.naver.com/soolmong/224317733873 |
+| 53 | 편의점 신동엽 위스키 (블랙서클) | 2026.06.15 | 583 | | https://blog.naver.com/soolmong/224316624381 |
+| 54 | 산토리 수이진 | 2026.06.16 | 670 | | https://blog.naver.com/soolmong/224317733873 |
 | 55 | 미즈와리 뜻 비율 | 2026.06.19 | 345 | | https://blog.naver.com/soolmong/224320641021 |
 | 56 | 옐로우테일 쉬스키 배럴 | 2026.06.22 | 76 | | https://blog.naver.com/soolmong/224323504262 |
 | 57 | 가토 네그로 와인 | 2026.06.25 | 199 | | https://blog.naver.com/soolmong/224326670038 |
 | 58 | 하이볼 얼음 안녹게/탄산유지 | 2026.06.26 | 156 | | https://blog.naver.com/soolmong/224327706031 |
 | 59 | 잭다니엘 라인업 | 2026.06.28 | 162 | | https://blog.naver.com/soolmong/224329717807 |
-| 60 | 코스트코 커클랜드 | 2026.06.30 | 727 | 💰 | https://blog.naver.com/soolmong/224331996951 |
+| 60 | 코스트코 커클랜드 | 2026.06.30 | 727 | | https://blog.naver.com/soolmong/224331996951 |
 | 61 | 편의점 페이머스 그라우스 | 2026.07.02 | 313 | | https://blog.naver.com/soolmong/224334160005 |
 | 62 | 강민경 추천 샤또 데스클랑 위스퍼링 엔젤 | 2026.07.04 | 275 | | https://blog.naver.com/soolmong/224336369025 |
-| 63 | 장마철 홈술 와인 추천 | 2026.07.06 | 16 | 💰 | https://blog.naver.com/soolmong/224338473855 |
+| 63 | 장마철 홈술 와인 추천 | 2026.07.06 | 16 | | https://blog.naver.com/soolmong/224338473855 |
 | 64 | 캐스크 스트렝스 뜻 | 2026.07.08 | 60 | | https://blog.naver.com/soolmong/224340768685 |
-| 65 | 요즘 위스키 대세는 싱글몰트 | 2026.07.10 | 16 | 💰 | https://blog.naver.com/soolmong/224342863747 |
+| 65 | 요즘 위스키 대세는 싱글몰트 | 2026.07.10 | 16 | | https://blog.naver.com/soolmong/224342863747 |
 | 66 | 프리미엄 막걸리 추천 (마깨주 찹쌀막걸리) | 2026.07.12 | 73 | 💰 | https://blog.naver.com/soolmong/224343973532 |
 | 67 | 막걸리 도수 차이 | 2026.07.14 | 86 | | https://blog.naver.com/soolmong/224345996903 |
 | 68 | 전통주 추천 BEST 3 | 2026.07.14 | 52 | 💰 | https://blog.naver.com/soolmong/224346676352 |
 | 69 | 와인 온도 정리 | 2026.07.15 | 90 | | https://blog.naver.com/soolmong/224347471171 |
 | 70 | 과실주 추천 BEST 3 | 2026.07.16 | 40 | 💰 | https://blog.naver.com/soolmong/224348279767 |
 | 71 | 일품진로 후기 | 2026.07.17 | 718 | | https://blog.naver.com/soolmong/224349509792 |
-| 72 | 마트 가성비 위스키 블랙앤화이트 하이볼 | 2026.07.18 | 315 | 💰 | https://blog.naver.com/soolmong/224350509763 |
-| 73 | 뉴질랜드 와인 추천 | 2026.07.20 | 6 | 💰 | https://blog.naver.com/soolmong/224351761789 |
-| 74 | 조니워커 블랙 루비 | 2026.07.21 | 103 | 💰 | https://blog.naver.com/soolmong/224353265925 |
-| 75 | 마트 화이트와인 켄달잭슨 샤르도네 | 2026.07.22 | 83 | 💰 | https://blog.naver.com/soolmong/224354384148 |
-| 76 | 세븐일레븐 신동엽 블랙서클 맥스 | 2026.07.23 | 42 | 💰 | https://blog.naver.com/soolmong/224355904260 |
+| 72 | 마트 가성비 위스키 블랙앤화이트 하이볼 | 2026.07.18 | 315 | | https://blog.naver.com/soolmong/224350509763 |
+| 73 | 뉴질랜드 와인 추천 | 2026.07.20 | 6 | | https://blog.naver.com/soolmong/224351761789 |
+| 74 | 조니워커 블랙 루비 | 2026.07.21 | 103 | | https://blog.naver.com/soolmong/224353265925 |
+| 75 | 마트 화이트와인 켄달잭슨 샤르도네 | 2026.07.22 | 83 | | https://blog.naver.com/soolmong/224354384148 |
+| 76 | 세븐일레븐 신동엽 블랙서클 맥스 | 2026.07.23 | 42 | | https://blog.naver.com/soolmong/224355904260 |
 | 77 | 술담화 랜덤박스 (안동 국화주) | 2026.07.27 | 45 | | https://blog.naver.com/soolmong/224359462280 |
 | 78 | 추석 선물 술 추천 | 2026.07.29 | 31 | 💰 | https://blog.naver.com/soolmong/224362224069 |
-| 79 | 발렌타인 라인업 총정리 | 2026.07.30 | 68 | 💰 | https://blog.naver.com/soolmong/224362907086 |
-| 80 | 10만원대 위스키 추천 | 2026.07.31 | 49 | 💰 | https://blog.naver.com/soolmong/224364118499 |
+| 79 | 발렌타인 라인업 총정리 | 2026.07.30 | 68 | | https://blog.naver.com/soolmong/224362907086 |
+| 80 | 10만원대 위스키 추천 | 2026.07.31 | 49 | | https://blog.naver.com/soolmong/224364118499 |
 | 81 | 추석 선물 전통주 추천 | 2026.08.03 | 29 | 💰 | https://blog.naver.com/soolmong/224366589819 |
 | 82 | 위스키 안주 추천 (꿀팁) | 2026.08.05 | 26 | | https://blog.naver.com/soolmong/224368990508 |
-| 83 | 이마트 추석 와인세트 1865 더블배럴 | 2026.08.09 | 424 | 💰 | https://blog.naver.com/soolmong/224372751336 |
+| 83 | 이마트 추석 와인세트 1865 더블배럴 | 2026.08.09 | 424 | | https://blog.naver.com/soolmong/224372751336 |
 | 84 | 글렌피딕 코리아 리미티드 에디션 | 2026.08.10 | 142 | | https://blog.naver.com/soolmong/224374171693 |
 | 85 | 술담화 랜덤박스 애플 상그리아 (댄싱사이더) | 2026.08.12 | 39 | | https://blog.naver.com/soolmong/224376214733 |
 | 86 | 이마트 추석 와인세트 카사로호 마초맨&틴타피나 | 2026.08.14 | 268 | | https://blog.naver.com/soolmong/224378267057 |
 | 87 | 발베니 12년 더블우드 vs 싱글배럴 | 2026.08.18 | 522 | | https://blog.naver.com/soolmong/224382356898 |
 | 88 | 메이커스마크 vs 46 | 2026.08.19 | 101 | | https://blog.naver.com/soolmong/224383731055 |
 | 89 | 술담화 랜덤박스 고백주 (안동 자색고구마 약주) | 2026.08.20 | 47 | | https://blog.naver.com/soolmong/224384706271 |
-| 90 | 울프블라스 레드라벨 vs 옐로라벨 | 2026.08.24 | 91 | 💰 | https://blog.naver.com/soolmong/224388143965 |
+| 90 | 울프블라스 레드라벨 vs 옐로라벨 | 2026.08.24 | 91 | | https://blog.naver.com/soolmong/224388143965 |
 | 91 | 국순당 복분자주 선운산의아침 | 2026.08.27 | 28 | 💰 | https://blog.naver.com/soolmong/224392502792 |
 | 92 | 몰리두커 더 복서·투 레프트 피트 | 2026.09.02 | 158 | | https://blog.naver.com/soolmong/224398919464 |
 | 93 | 위스키 냉동보관 | 2026.09.07 | 52 | | https://blog.naver.com/soolmong/224403265061 |
