@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ClipScript, PostData } from "@soolmong/schema";
 import { describe, expect, it } from "vitest";
+import { exportFiles, safeName } from "./export.ts";
 import { startStage } from "./stages.ts";
 import { buildUploadMd, DISCLOSURE, imageCredits } from "./upload.ts";
 
@@ -81,5 +82,16 @@ describe("buildUploadMd", () => {
 
   it("텍스트 카드만 쓰면 이미지 출처 줄이 없다", () => {
     expect(imageCredits(script("blog", "text_card", "text_card"))).toEqual([]);
+  });
+});
+
+describe("exportFiles", () => {
+  it("제품명으로 폴더·파일 이름을 만들고, 파일 이름에 못 쓰는 문자는 뺀다", () => {
+    expect(exportFiles("안동 진맥소주 40도").map((f) => f.to)).toEqual([
+      "안동 진맥소주 40도/안동 진맥소주 40도_네이버클립.mp4",
+      "안동 진맥소주 40도/안동 진맥소주 40도_유튜브·인스타·틱톡.mp4",
+      "안동 진맥소주 40도/안동 진맥소주 40도_업로드정보.md",
+    ]);
+    expect(safeName("A/B: 12년 \"한정\"")).toBe("A B 12년 한정");
   });
 });

@@ -9,6 +9,7 @@ import { buildRenderProps } from "@soolmong/render/props";
 import { BlockedList, ClipScript, LibraryIndex, PostData, Timing } from "@soolmong/schema";
 import { generateScript, intentOf, toSnsVariant } from "@soolmong/script";
 import { synthesizeScript } from "@soolmong/tts";
+import { exportForUpload } from "./export.ts";
 import { buildUploadMd } from "./upload.ts";
 import { STAGES, type Stage, startStage } from "./stages.ts";
 
@@ -114,6 +115,9 @@ export async function make(input: string, from?: string): Promise<void> {
       const refs = [script, sns].flatMap((v) => v.scenes).flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : [])).filter((r): r is string => !!r).filter((r, i, all) => all.indexOf(r) === i);
       await rewriteLog(hooksFile, postId, { postId, hook, date });
       await rewriteLog(usageFile, postId, { postId, refs, date });
+      // 사람이 찾기 쉬운 이름의 업로드용 사본 (jobs/_업로드/<제품명>/)
+      const dir = await exportForUpload(join(ROOT, "jobs"), postId, post.products[0]!.name);
+      console.log(`  업로드용: ${dir.slice(ROOT.length + 1)}/`);
     },
   };
 
