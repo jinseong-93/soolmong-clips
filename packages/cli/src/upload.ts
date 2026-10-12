@@ -7,7 +7,7 @@ export const DISCLOSURE = "이 영상은 네이버 쇼핑 커넥트 활동의 �
 const CREDIT: Record<Exclude<ImageSlot["source"], "text_card">, string> = {
   photo: "직접 촬영",
   mood: "AI 생성 이미지(분위기 컷)",
-  shopping: "제품 이미지: 판매처 제공",
+  shopping: "제품 이미지: 마깨주 마켓 제공", // 전통주 쇼핑커넥트 판매처는 모두 마깨주 마켓이고 사용 허락을 받았습니다 (context-notes 2026-10-12)
 };
 
 export function imageCredits(script: ClipScript): string[] {

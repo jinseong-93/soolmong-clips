@@ -53,7 +53,7 @@ describe("buildUploadMd", () => {
     const n = section(buildUploadMd(post, naver, sns), "네이버 클립");
     const desc = n.split("### 설명\n")[1]!.split("\n");
     expect(desc[0]).toBe(DISCLOSURE);
-    expect(desc.slice(1, 4)).toEqual(["요약 한 줄", "https://blog.naver.com/soolmong/224423759599", "이미지 출처: 직접 촬영 / 제품 이미지: 판매처 제공"]);
+    expect(desc.slice(1, 4)).toEqual(["요약 한 줄", "https://blog.naver.com/soolmong/224423759599", "이미지 출처: 직접 촬영 / 제품 이미지: 마깨주 마켓 제공"]);
     expect(n).toContain("- 영상: `out.mp4`");
     expect(n).toContain("- 쇼핑커넥트 링크: https://naver.me/xEXdhgGd");
     expect(n).toContain("#진맥소주 #술몽");
