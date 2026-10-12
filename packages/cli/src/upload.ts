@@ -21,6 +21,8 @@ export function imageCredits(script: ClipScript): string[] {
 
 const hashtags = (tags: string[]) => tags.map((t) => `#${t}`).join(" ");
 const SNS_CTA_LINE = "자세한 리뷰는 프로필 링크에서 확인하세요.";
+// 틱톡은 팔로워 1,000명 전까지 프로필 링크를 걸 수 없어 검색으로 안내합니다 (context-notes 2026-10-12)
+const TIKTOK_CTA_LINE = "자세한 리뷰는 네이버에서 '술몽 블로그'를 검색하세요.";
 
 // sns: SNS 버전(jobs/<글번호>/sns/out.mp4, CTA 프로필 링크). 없으면 네이버용 영상을 모든 플랫폼에 올립니다
 export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScript): string {
@@ -50,6 +52,7 @@ export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScri
       : ["### 상품 태그", "- 달지 않습니다 (위스키·와인·링크 없는 전통주는 블로그 유입)"]),
   ];
   // SNS 에는 제휴 링크가 없으므로 대가성 문구를 넣지 않습니다
+  // 쇼츠 설명란 링크는 누를 수 없어 프로필(채널) 링크로 안내합니다. 태그 칸은 # 없이 쉼표로 구분합니다
   const youtube = [
     "## 유튜브 쇼츠",
     `- 영상: \`${snsFile}\``,
@@ -59,14 +62,17 @@ export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScri
     "",
     "### 설명",
     description,
-    `블로그: ${script.source.url}`,
+    SNS_CTA_LINE,
     ...credit(snsScript),
     "",
     hashtags(["Shorts", ...tags]),
+    "",
+    "### 태그",
+    tags.join(", "),
   ];
-  const caption = [title, description, SNS_CTA_LINE, ...credit(snsScript), "", hashtags(tags)];
-  const instagram = ["## 인스타그램 릴스", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption];
-  const tiktok = ["## 틱톡", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption];
+  const caption = (cta: string) => [title, description, cta, ...credit(snsScript), "", hashtags(tags)];
+  const instagram = ["## 인스타그램 릴스", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption(SNS_CTA_LINE)];
+  const tiktok = ["## 틱톡", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption(TIKTOK_CTA_LINE)];
 
   return [
     `# ${post.products[0]!.name} — 업로드 메타`,

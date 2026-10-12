@@ -53,7 +53,7 @@ describe("parseUploadMd", () => {
   it("### 항목을 복사할 칸으로 나눈다 (네이버 설명 첫 줄은 대가성 문구)", () => {
     expect(sections.naver!.fields.map((f) => f.label)).toEqual(["제목", "설명", "태그", "상품 태그 (수동 연결)"]);
     expect(sections.naver!.fields[1]!.text.split("\n")[0]).toBe(DISCLOSURE);
-    expect(sections.youtube!.fields.map((f) => f.label)).toEqual(["제목", "설명"]);
+    expect(sections.youtube!.fields.map((f) => f.label)).toEqual(["제목", "설명", "태그"]);
     expect(sections.youtube!.fields[1]!.text).toContain("#Shorts");
     expect(sections.instagram!.fields.map((f) => f.label)).toEqual(["캡션"]);
   });

@@ -69,6 +69,11 @@ describe("buildUploadMd", () => {
     }
     expect(section(md, "유튜브 쇼츠")).toContain("#Shorts #진맥소주 #술몽");
     expect(section(md, "인스타그램 릴스")).toContain("자세한 리뷰는 프로필 링크에서 확인하세요.");
+    expect(section(md, "유튜브 쇼츠")).toContain("자세한 리뷰는 프로필 링크에서 확인하세요.");
+    expect(section(md, "유튜브 쇼츠")).not.toContain("블로그: ");
+    expect(section(md, "유튜브 쇼츠").split("### 태그\n")[1]!.trim()).toBe("진맥소주, 술몽");
+    expect(section(md, "틱톡")).toContain("네이버에서 '술몽 블로그'를 검색하세요.");
+    expect(section(md, "틱톡")).not.toContain("프로필 링크");
   });
 
   it("review 클립은 대가성 문구·상품 태그가 없고, SNS 섹션은 SNS 버전 영상을 쓴다", () => {
