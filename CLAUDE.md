@@ -29,6 +29,7 @@
 | `context-notes.md` | 작업 중 내린 결정과 이유 | 결정할 때마다 |
 | `docs/troubleshooting/` | 막혔다 푼 이야기 | 해결 즉시 |
 | `docs/uploads.md` | 업로드 절차와 플랫폼별 업로드·성과 기록표 (8단계~) | 업로드할 때마다, D+7·D+14 |
+| `docs/uploads.json` | 플랫폼별 업로드 링크·날짜. 대시보드(`clip ui`)가 씁니다 | 업로드 기록할 때 (화면에서) |
 | `docs/DEV_LOG.md` | 포트폴리오용 개발 일지. 무엇을·왜·어떻게·결과 (이슈면 증상·원인·해결) | **의미 있는 작업마다** |
 
 **파서·대본·이미지·업로드 메타 코드를 건드리기 전에는 `soolmong-rules` 스킬을 먼저 읽으세요.** 규칙의 원본은 그쪽입니다. 이 파일에는 요약만 둡니다.
@@ -90,7 +91,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 | CLI | commander, tsx | |
 | 테스트 | vitest | 데이터시트 파서 회귀 테스트 |
 
-**쓰지 않는 것.** DB, 웹 서버, Notion, Figma, Remotion Lambda, 이미지 생성 API, 네이버 공식 검색 API(본문을 주지 않음), CLOVA Voice(파일 저장 불가 정책).
+**쓰지 않는 것.** DB, 웹 서버(로컬 전용 대시보드 `clip ui` 만 예외, 2026-10-12), Notion, Figma, Remotion Lambda, 이미지 생성 API, 네이버 공식 검색 API(본문을 주지 않음), CLOVA Voice(파일 저장 불가 정책).
 
 ### Claude Code 도구
 
@@ -124,6 +125,8 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
 - 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(네이버)·`sns/out.mp4`(쇼츠·릴스·틱톡), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
+- 원고 목록 가져오기: `node scripts/import-post-list.ts <post-list.md>` → `posts/index.json`
+- 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 영상 만들기(`clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
 
 ---
 
@@ -137,7 +140,7 @@ packages/
   tts/      provider 어댑터 (azure | elevenlabs) → audio + word timings
   assets/   이미지 슬롯 해석. library 에서만 선택, 사용 이력 관리
   render/   Remotion (Composition, 카드 컴포넌트, 자막, 진행 바)
-  cli/      오케스트레이터 (clip sync / list / make)
+  cli/      오케스트레이터 (clip sync / list / make / ui). ui/ 는 로컬 대시보드
 library/                  이미지 파일은 커밋하지 않음. 목록(json)만 커밋
   index.json              등록된 이미지 목록 (종류·제품·태그·status·sha256). 영상에는 status ok 만
   photos/<product-slug>/  직접 촬영 실물 사진
@@ -147,7 +150,7 @@ library/                  이미지 파일은 커밋하지 않음. 목록(json)�
   blocked.json            사용 금지 이미지 목록 (sha256)
   hooks.jsonl             과거 훅 문장 기록
 posts/
-  index.json              글 목록 (번호·제목·카테고리·등급·클립 제작 여부)
+  index.json              글 목록 (번호·제목·등록일·조회수·💰). post-list md 에서 가져옴. 제작 여부는 jobs/ 로 판단
   <글번호>/raw.html | manuscript.txt   본문 캐시
 fixtures/                 테스트용 글 7개 (HTML) + index.json + expected/ 기댓값. 커밋합니다
 scripts/                  일회성·보조 스크립트 (node 로 바로 실행)

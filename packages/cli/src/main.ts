@@ -20,4 +20,8 @@ program
     }
     if (failed) process.exitCode = 1;
   });
+program
+  .command("ui")
+  .description("로컬 대시보드 (http://localhost:4321): 글 목록 → 영상 만들기 → 플랫폼별 업로드 기록")
+  .action(async () => (await import("./ui/server.ts")).startUi());
 await program.parseAsync();
