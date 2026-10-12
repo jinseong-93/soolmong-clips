@@ -32,11 +32,13 @@ export const CardV1 = ({ data }: CardV1Props) => {
   const { fps } = useVideoConfig();
   if (!data) return null;
   const p = PALETTE;
+  // 상품 태그 클립(네이버 버전)은 처음·끝 장면에 경제적 이해관계를 표시합니다 (공정위 추천·보증 심사지침, context-notes 2026-10-12)
+  const disclose = data.scenes.some((rs) => rs.scene.kind === "cta" && rs.scene.variant === "shopping");
   return (
     <AbsoluteFill style={{ backgroundColor: p.bg, fontFamily: FONT, color: p.text }}>
       {data.scenes.map((rs) => (
         <Sequence key={rs.scene.id} name={rs.scene.kind} from={rs.startFrame} durationInFrames={rs.durationFrames} premountFor={fps}>
-          <SceneFrame rs={rs} p={p} />
+          <SceneFrame rs={rs} p={p} disclose={disclose && (rs.scene.kind === "hook" || rs.scene.kind === "cta")} />
         </Sequence>
       ))}
       <ProgressBar p={p} />
@@ -46,7 +48,7 @@ export const CardV1 = ({ data }: CardV1Props) => {
 };
 
 // 장면 하나: 진입·퇴장 전환 + 내용 + 자막
-const SceneFrame = ({ rs, p }: { rs: RenderScene; p: Palette }) => {
+const SceneFrame = ({ rs, p, disclose }: { rs: RenderScene; p: Palette; disclose: boolean }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 12 });
@@ -54,6 +56,7 @@ const SceneFrame = ({ rs, p }: { rs: RenderScene; p: Palette }) => {
   return (
     <AbsoluteFill style={{ opacity: Math.min(enter, exit) }}>
       <SceneBody rs={rs} p={p} enter={enter} />
+      {disclose ? <Disclosure p={p} /> : null}
       <Captions words={rs.words} startFrame={rs.startFrame} p={p} />
     </AbsoluteFill>
   );
@@ -242,6 +245,15 @@ const Cta = ({ s, p, lift }: { s: SceneOf<"cta">; p: Palette; lift: CSSPropertie
     </AbsoluteFill>
   );
 };
+
+// 대가성 표시. 업로드 설명 첫 줄의 공식 문구(cli/upload.ts DISCLOSURE)를 화면용으로 줄였습니다
+const Disclosure = ({ p }: { p: Palette }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center" }}>
+    <span style={{ fontSize: 36, fontWeight: 600, padding: "10px 24px", borderRadius: 999, backgroundColor: `${p.surface}${alpha(0.85)}`, color: p.text }}>
+      <span style={{ color: p.accent, fontWeight: 800 }}>광고</span> · 쇼핑 커넥트 판매 수수료를 받습니다
+    </span>
+  </div>
+);
 
 // 단어 하이라이트 자막. 문장부호로 끝나는 단어에서 페이지를 나눕니다
 const Captions = ({ words, startFrame, p }: { words: Word[]; startFrame: number; p: Palette }) => {
