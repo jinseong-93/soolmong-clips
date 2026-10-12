@@ -7,12 +7,6 @@
   },
   {
     "postId": "224316624381",
-    "platform": "youtube",
-    "url": "https://youtu.be/IBkpbaV_jeE",
-    "date": "2026-10-12"
-  },
-  {
-    "postId": "224316624381",
     "platform": "tiktok",
     "url": "https://www.tiktok.com/@soolmong/video/7695771162911067413",
     "date": "2026-10-12"
@@ -21,6 +15,12 @@
     "postId": "224316624381",
     "platform": "instagram",
     "url": "https://www.instagram.com/reels/DeZWAWZB2rx/",
+    "date": "2026-10-12"
+  },
+  {
+    "postId": "224316624381",
+    "platform": "youtube",
+    "url": "https://youtube.com/shorts/j9gSuuTs2QA",
     "date": "2026-10-12"
   }
 ]
