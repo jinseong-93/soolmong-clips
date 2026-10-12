@@ -304,3 +304,8 @@
 
 - 판매처 이미지 출처를 "제품 이미지: 판매처 제공" 에서 **"제품 이미지: 마깨주 마켓 제공"** 으로 바꿨습니다(사용자 결정). 전통주 쇼핑커넥트 판매처가 모두 마깨주 마켓이라 출처가 분명해지고 판매처 홍보도 됩니다. 스킬의 출처 표기 규칙도 함께 고쳤습니다.
 - 다른 판매처 상품을 연결하게 되면 이 문구를 판매처별로 나눠야 합니다. 그때 `library/index.json` 이미지 항목에 판매처를 넣습니다.
+
+## 2026-10-12 — 원고 목록 원본을 저장소에 (`docs/soolmong-post-list.md`)
+
+- 사용자가 준 post-list md 를 `docs/soolmong-post-list.md` 로 옮겨 커밋했습니다(사용자 동의). `posts/` 는 gitignore 대상이라 `posts/index.json` 만으로는 목록을 잃을 수 있기 때문입니다. 조회수 스냅샷만 있고 비밀 정보는 없습니다.
+- 대시보드는 여전히 `posts/index.json` 을 읽습니다. 목록 파일을 고친 뒤에는 `node scripts/import-post-list.ts docs/soolmong-post-list.md` 를 다시 실행합니다.

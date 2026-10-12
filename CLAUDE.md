@@ -29,6 +29,7 @@
 | `context-notes.md` | 작업 중 내린 결정과 이유 | 결정할 때마다 |
 | `docs/troubleshooting/` | 막혔다 푼 이야기 | 해결 즉시 |
 | `docs/uploads.md` | 업로드 절차와 플랫폼별 업로드·성과 기록표 (8단계~) | 업로드할 때마다, D+7·D+14 |
+| `docs/soolmong-post-list.md` | 블로그 글 목록(번호·제목·등록일·조회수·💰). 사용자가 관리하는 원본. `posts/index.json` 은 여기서 만듭니다 | 새 글 발행·조회수 갱신 때 (사용자) |
 | `docs/uploads.json` | 플랫폼별 업로드 링크·날짜. 대시보드(`clip ui`)가 씁니다 | 업로드 기록할 때 (화면에서) |
 | `docs/DEV_LOG.md` | 포트폴리오용 개발 일지. 무엇을·왜·어떻게·결과 (이슈면 증상·원인·해결) | **의미 있는 작업마다** |
 
@@ -125,7 +126,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 미제작 글 보기: `clip list --todo` (MVP 이후)
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
 - 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(네이버)·`sns/out.mp4`(쇼츠·릴스·틱톡), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
-- 원고 목록 가져오기: `node scripts/import-post-list.ts <post-list.md>` → `posts/index.json`
+- 원고 목록 가져오기: `node scripts/import-post-list.ts docs/soolmong-post-list.md` → `posts/index.json` (목록을 고친 뒤 다시 실행)
 - 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 영상 만들기(`clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
 
 ---
