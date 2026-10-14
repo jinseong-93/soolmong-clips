@@ -47,6 +47,6 @@ for (const postId of ids) {
     const sha256 = createHash("sha256").update(await readFile(file)).digest("hex");
     manifest.push({ file: `${t.name}.${ext}`, origin: t.origin, caption: t.caption ?? null, sha256 });
   }
-  await writeFile(join(dir, "manifest.json"), JSON.stringify({ postId, title, category: post?.category ?? null, images: manifest }, null, 2));
+  await writeFile(join(dir, "manifest.json"), JSON.stringify({ postId, title, category: post?.category ?? null, products: post?.products.map((p) => p.name) ?? [], images: manifest }, null, 2));
   console.log(postId, title, `${manifest.length}장`);
 }

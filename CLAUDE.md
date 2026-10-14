@@ -116,7 +116,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 설치:      `pnpm install`
 - 타입체크:  `pnpm typecheck` (전 패키지)
 - 테스트:    `pnpm test` (루트에서 vitest)
-- 이미지 수집: `node scripts/collect-images.ts [글번호...]` → `library/_inbox/<글번호>/` (생략하면 fixture 글). 분류 뒤 `library/` 로 옮기고 `index.json` 에 등록
+- 이미지 수집: `node scripts/collect-images.ts [글번호...]` → `library/_inbox/<글번호>/` (생략하면 fixture 글). 분류 뒤 `library/` 로 옮기고 `index.json` 에 등록. 대시보드 사진 카드에서 가져오기·분류·등록을 한 번에 할 수 있습니다
 
 아래는 해당 단계에서 만들 예정입니다.
 
@@ -127,7 +127,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
 - 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(네이버)·`sns/out.mp4`(쇼츠·릴스·틱톡), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
 - 원고 목록 가져오기: `node scripts/import-post-list.ts docs/soolmong-post-list.md` → `posts/index.json` (목록을 고친 뒤 다시 실행)
-- 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 영상 만들기(`clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
+- 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 사진 가져오기·확인·등록(`library/`) → 영상 만들기(`clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
 
 ---
 

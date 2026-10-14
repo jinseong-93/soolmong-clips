@@ -1,18 +1,23 @@
-// clip ui — 로컬 전용(127.0.0.1) 대시보드 서버. 글 목록·제작 상태·영상 미리보기·clip make 실행·업로드 기록.
+// clip ui — 로컬 전용(127.0.0.1) 대시보드 서버. 글 목록·제작 상태·사진 확인·영상 미리보기·clip make 실행·업로드 기록.
 import { execFile, spawn } from "node:child_process";
 import { createReadStream, existsSync } from "node:fs";
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { BlockedList, LibraryIndex } from "@soolmong/schema";
 import { EXPORT_DIR, exportFiles } from "../export.ts";
 import { startStage } from "../stages.ts";
 import { isPlatform, parseUploadMd, PLATFORMS, setUpload, type PostEntry, type UploadRecord } from "./data.ts";
+import { imageSize, inboxState, planRegistration, type InboxManifest, type PhotoChoice } from "./photos.ts";
 
 const ROOT = join(import.meta.dirname, "../../../..");
 const PORT = 4321;
 const UPLOADS = join(ROOT, "docs/uploads.json");
 const VIDEOS = { naver: "out.mp4", sns: "sns/out.mp4" } as const;
 const MAX_LOG = 500;
+const INDEX = join(ROOT, "library/index.json");
+const BLOCKED = join(ROOT, "library/blocked.json");
+const IMAGE_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif" };
 
 type Run = { running: boolean; log: string[]; exitCode: number | null };
 const runs = new Map<string, Run>();
@@ -55,6 +60,68 @@ async function postDetail(id: string) {
     uploads: (await readUploads()).filter((u) => u.postId === id),
     run: runs.get(id) ?? null,
   };
+}
+
+const inboxDir = (id: string) => join(ROOT, "library/_inbox", id);
+const readManifest = (id: string) => readJson<InboxManifest | null>(join(inboxDir(id), "manifest.json"), null);
+const readLibrary = async () => ({
+  index: LibraryIndex.parse(JSON.parse(await readFile(INDEX, "utf8"))),
+  blocked: BlockedList.parse(JSON.parse(await readFile(BLOCKED, "utf8"))),
+});
+
+// _inbox 파일이 없으면(등록하며 옮긴 예전 사진) library 에 등록된 사본을 씁니다
+function photoFile(id: string, sha256: string, file: string, index: LibraryIndex): string | null {
+  const inboxFile = join(inboxDir(id), file);
+  if (existsSync(inboxFile)) return inboxFile;
+  const lib = index.images.find((i) => i.sha256 === sha256);
+  return lib && existsSync(join(ROOT, lib.file)) ? join(ROOT, lib.file) : null;
+}
+
+// _inbox 에 받아 둔 사진과 각 사진의 등록 상태. 제품명은 manifest 에 없으면(10-14 이전에 받은 글) post.json 에서 읽습니다
+async function photoDetail(id: string) {
+  const m = await readManifest(id);
+  if (!m) return { collected: false, category: null, products: [], images: [] };
+  const { index, blocked } = await readLibrary();
+  const post = await readJson<{ products: { name: string }[] } | null>(join(jobDir(id), "post.json"), null);
+  return {
+    collected: true,
+    category: m.category,
+    products: m.products ?? post?.products.map((p) => p.name) ?? [],
+    images: m.images.map((img) => ({ ...img, ...inboxState(img, index, blocked), missing: !photoFile(id, img.sha256, img.file, index) })),
+  };
+}
+
+// 사진 파일을 library/ 로 복사한 뒤 index.json·blocked.json 을 씁니다
+async function registerPhotos(id: string, choices: PhotoChoice[]): Promise<number> {
+  const m = await readManifest(id);
+  if (!m) throw new Error("사진을 먼저 가져오세요");
+  const { index, blocked } = await readLibrary();
+  // manifest 에 있는 파일만 읽습니다. 나머지는 planRegistration 이 거부합니다
+  const sizes = Object.fromEntries(await Promise.all(choices.filter((c) => c.kind !== "block" && m.images.some((i) => i.file === c.file))
+    .map(async (c) => {
+      const file = join(inboxDir(id), c.file);
+      if (!existsSync(file)) throw new Error(`${c.file}: 사진 파일이 없습니다. 다시 가져오기를 누르세요`);
+      return [c.file, imageSize(await readFile(file))] as const;
+    })));
+  const plan = planRegistration(m, choices, index, blocked, sizes);
+  for (const c of plan.copies) {
+    await mkdir(dirname(join(ROOT, c.to)), { recursive: true });
+    await copyFile(join(inboxDir(id), c.from), join(ROOT, c.to));
+  }
+  await writeFile(INDEX, JSON.stringify(LibraryIndex.parse(plan.index), null, 2) + "\n");
+  await writeFile(BLOCKED, JSON.stringify(BlockedList.parse(plan.blocked), null, 2) + "\n");
+  return choices.length;
+}
+
+// 블로그 사진을 library/_inbox/<글번호>/ 로 받습니다. 받은 파일은 다시 받지 않습니다
+function collectPhotos(id: string): Promise<{ code: number | null; log: string }> {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, ["scripts/collect-images.ts", id], { cwd: ROOT });
+    let log = "";
+    child.stdout.on("data", (c: Buffer) => (log += c));
+    child.stderr.on("data", (c: Buffer) => (log += c));
+    child.on("close", (code) => resolve({ code, log: log.slice(-2000) }));
+  });
 }
 
 // render 단계가 이벤트 루프를 막으므로 make() 를 직접 부르지 않고 clip make 를 자식 프로세스로 돌립니다
@@ -101,6 +168,7 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   const { pathname } = new URL(req.url ?? "/", "http://localhost");
   const post = /^\/api\/posts\/(\d+)(\/\w+)?$/.exec(pathname);
   const media = /^\/media\/(\d+)\/(naver|sns)$/.exec(pathname);
+  const inbox = /^\/inbox\/(\d+)\/((?:img|shop)-\d+\.(png|jpe?g|webp|gif))$/.exec(pathname);
 
   if (req.method === "GET" && pathname === "/") {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
@@ -132,6 +200,25 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     const next = setUpload(await readUploads(), { postId: post[1]!, platform, url, date: new Date().toISOString().slice(0, 10) });
     await writeFile(UPLOADS, JSON.stringify(next, null, 2) + "\n");
     json(res, 200, { ok: true });
+  } else if (req.method === "GET" && post?.[2] === "/photos") {
+    json(res, 200, await photoDetail(post[1]!));
+  } else if (req.method === "POST" && post?.[2] === "/collect") {
+    const { code, log } = await collectPhotos(post[1]!);
+    json(res, code === 0 ? 200 : 500, code === 0 ? { ok: true } : { error: `사진을 받지 못했습니다\n${log}` });
+  } else if (req.method === "POST" && post?.[2] === "/photos") {
+    const { choices } = await readBody(req);
+    if (!Array.isArray(choices) || choices.length === 0) return json(res, 400, { error: "등록할 사진을 고르세요" });
+    try {
+      json(res, 200, { registered: await registerPhotos(post[1]!, choices as PhotoChoice[]) });
+    } catch (e) {
+      json(res, 400, { error: (e as Error).message });
+    }
+  } else if (req.method === "GET" && inbox) {
+    const img = (await readManifest(inbox[1]!))?.images.find((i) => i.file === inbox[2]);
+    const file = img && photoFile(inbox[1]!, img.sha256, img.file, (await readLibrary()).index);
+    if (!file) return json(res, 404, { error: "사진 파일이 없습니다" });
+    res.writeHead(200, { "Content-Type": IMAGE_TYPES[inbox[3]!]! });
+    createReadStream(file).pipe(res);
   } else if (req.method === "GET" && media) {
     const file = join(jobDir(media[1]!), VIDEOS[media[2] as keyof typeof VIDEOS]);
     if (!existsSync(file)) return json(res, 404, { error: "영상 파일이 없습니다" });
