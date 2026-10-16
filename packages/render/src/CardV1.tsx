@@ -1,4 +1,4 @@
-// card-v1 템플릿. 장면(훅·제품·데이터시트·한줄평·CTA) + 단어 하이라이트 자막 + 하단 진행 바.
+// card-v1 템플릿. 장면(훅·제품·데이터시트·한줄평·CTA, list 의 제품 카드) + 단어 하이라이트 자막 + 하단 진행 바.
 import { Audio } from "@remotion/media";
 import type { ImageSlot, RenderProps, RenderScene, Scene, Word } from "@soolmong/schema";
 import { type CSSProperties, Fragment } from "react";
@@ -76,6 +76,8 @@ const SceneBody = ({ rs, p, enter }: { rs: RenderScene; p: Palette; enter: numbe
       return <Verdict s={s} p={p} lift={lift} />;
     case "cta":
       return <Cta s={s} p={p} lift={lift} />;
+    case "pick":
+      return <Pick s={s} p={p} durationFrames={rs.durationFrames} lift={lift} />;
   }
 };
 
@@ -210,6 +212,60 @@ const GaugeRow = (props: { label: string; value: number | undefined; text: strin
           ))}
         </div>
       )}
+    </div>
+  );
+};
+
+// list 클립의 제품 카드. 번호·별명·제품명 + 데이터시트 게이지 전부. 게이지는 장면 시작 뒤 차례로 채워집니다
+const Pick = ({ s, p, durationFrames, lift }: { s: SceneOf<"pick">; p: Palette; durationFrames: number; lift: CSSProperties }) => {
+  const { fps } = useVideoConfig();
+  const hasImage = s.image.source !== "text_card";
+  return (
+    <AbsoluteFill>
+      {hasImage ? (
+        <>
+          <MovingImage slot={{ ...s.image, motion: "static" }} durationFrames={durationFrames} style={{ filter: "blur(40px)", scale: "1.2" }} />
+          <Scrim p={p} strength={0.8} />
+        </>
+      ) : null}
+      <div style={{ position: "absolute", left: SIDE, right: SIDE, top: hasImage ? 130 : 400, ...lift }}>
+        {hasImage ? (
+          <div style={{ position: "relative", width: 420, height: 520, margin: "0 auto 48px", borderRadius: 32, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.45)" }}>
+            <MovingImage slot={s.image} durationFrames={durationFrames} />
+          </div>
+        ) : null}
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <div style={{ fontSize: 40, fontWeight: 800, color: p.bg, backgroundColor: p.accent, padding: "8px 24px", borderRadius: 999 }}>No.{s.rank}</div>
+          <div style={{ fontSize: 42, fontWeight: 600, color: p.accent }}>{s.nickname}</div>
+        </div>
+        <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -2, marginTop: 20, wordBreak: "keep-all" }}>{s.name}</div>
+        <div style={{ marginTop: hasImage ? 36 : 72, display: "flex", flexDirection: "column", gap: hasImage ? 22 : 36 }}>
+          {s.items.map((item, i) => (
+            <CompactGauge key={item.label} label={item.label} value={item.value} delay={Math.round(fps * (0.4 + i * 0.25))} p={p} />
+          ))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const CompactGauge = ({ label, value, delay, p }: { label: string; value: number; delay: number; p: Palette }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - delay;
+  const on = spring({ frame: local, fps, config: { damping: 200 }, durationInFrames: 10 });
+  const fill = interpolate(local, [0, 18], [0, value], { ...clamp, easing: ease });
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 28, opacity: interpolate(on, [0, 1], [0.35, 1]) }}>
+      <div style={{ width: 230, fontSize: 44, fontWeight: 700 }}>{label}</div>
+      <div style={{ flex: 1, display: "flex", gap: 12 }}>
+        {[0, 1, 2, 3, 4].map((d) => (
+          <div key={d} style={{ position: "relative", flex: 1, height: 24, borderRadius: 12, backgroundColor: p.track, overflow: "hidden" }}>
+            <div style={{ position: "absolute", inset: 0, width: `${Math.max(0, Math.min(1, fill - d)) * 100}%`, backgroundColor: p.accent }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ width: 90, textAlign: "right", fontSize: 48, fontWeight: 800, color: p.accent, opacity: on }}>{value}</div>
     </div>
   );
 };

@@ -33,3 +33,11 @@ export function selectSlots(input: SlotInput, index: LibraryIndex, blocked: Bloc
   const hook = list.find((i) => i !== product);
   return { product: toSlot(product, "product"), hook: toSlot(hook, "hook") };
 }
+
+// list 클립(제품 2~3개). 훅은 단독과 같은 우선순위에서 실물 사진을 뺀 첫 이미지, 제품 카드는 그 글에서 그 제품으로 등록한 실물 사진만 씁니다.
+// 다제품 글의 무드컷은 어느 제품 장면인지 알 수 없어 제품 카드에 쓰지 않습니다 (context-notes 2026-10-16)
+export function selectListSlots(input: SlotInput, products: string[], index: LibraryIndex, blocked: BlockedList): { hook: ImageSlot; picks: ImageSlot[] } {
+  const list = candidates({ ...input, storePick: false }, index, blocked);
+  const picks = products.map((name) => toSlot(list.find((i) => i.kind === "photo" && i.product === name), "product"));
+  return { hook: toSlot(list.find((i) => i.kind !== "photo"), "hook"), picks };
+}

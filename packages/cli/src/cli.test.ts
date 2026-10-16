@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ClipScript, PostData } from "@soolmong/schema";
 import { describe, expect, it } from "vitest";
-import { exportFiles, safeName } from "./export.ts";
+import { clipName, exportFiles, safeName } from "./export.ts";
 import { startStage } from "./stages.ts";
 import { buildUploadMd, DISCLOSURE, imageCredits } from "./upload.ts";
 
@@ -87,6 +87,15 @@ describe("buildUploadMd", () => {
 
   it("텍스트 카드만 쓰면 이미지 출처 줄이 없다", () => {
     expect(imageCredits(script("blog", "text_card", "text_card"))).toEqual([]);
+  });
+});
+
+describe("clipName", () => {
+  it("단독은 제품명, 2개는 vs, 3개는 가운뎃점", () => {
+    const n = (...names: string[]) => clipName({ products: names.map((name) => ({ name })) });
+    expect(n("일품진로")).toBe("일품진로");
+    expect(n("산토리 가쿠빈", "짐빔 화이트")).toBe("산토리 가쿠빈 vs 짐빔 화이트");
+    expect(n("A", "B", "C")).toBe("A·B·C");
   });
 });
 

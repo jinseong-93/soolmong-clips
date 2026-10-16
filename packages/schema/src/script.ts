@@ -57,8 +57,20 @@ export const Scene = z.discriminatedUnion("kind", [
     id: z.string(),
     kind: z.literal("verdict"),
     narration,
-    label: z.enum(["술몽's 한줄평", "술몽의 꿀팁"]),
+    // 술몽의 선택 = list 클립의 결론 ("깔끔하면 ①, 달콤하면 ②")
+    label: z.enum(["술몽's 한줄평", "술몽의 꿀팁", "술몽의 선택"]),
     text: z.string().min(1),
+  }),
+  // list 클립의 제품 카드. 제품 소개·데이터시트를 한 장면에 담습니다. 이름·게이지 값은 원문으로 코드가 채웁니다
+  z.object({
+    id: z.string(),
+    kind: z.literal("pick"),
+    narration,
+    rank: z.number().int().min(1).max(3),
+    nickname: z.string().min(1),
+    name: z.string().min(1),
+    items: z.array(z.object({ label: z.string().min(1), value: z.number().min(0).max(5).multipleOf(0.5) })).min(1),
+    image: ImageSlot,
   }),
   // profile = 상품 태그 클립의 SNS 버전 (쇼츠·릴스·틱톡, 프로필 링크로 안내)
   z.object({ id: z.string(), kind: z.literal("cta"), narration, variant: z.enum(["blog", "shopping", "profile"]) }),
@@ -75,7 +87,7 @@ export const ClipScript = z
   .object({
     version: z.literal(1),
     source: z.object({ postId: z.string().regex(/^\d+$/), url: z.url(), category: Category }),
-    // MVP 는 store_pick, review. compare·list 는 이후
+    // list = 제품 2~3개를 한 편에 (2026-10-16). compare 는 쓰지 않고 list 로 처리합니다
     intent: z.enum(["store_pick", "review", "compare", "list"]),
     template: z.literal("card-v1"),
     monetization: Monetization,

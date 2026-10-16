@@ -29,19 +29,21 @@ export function similarity(a: string, b: string): number {
   return A.size + B.size === 0 ? 0 : inter / (A.size + B.size - inter);
 }
 
+// 제품명 중 혼자서는 제품을 가리키지 못하는 말 (훅 제품명 검사에서 뺍니다)
+const GENERIC = new Set(["화이트", "레드", "블랙", "골드", "오리지널", "클래식", "스페셜", "리저브", "에디션", "와인", "위스키", "소주"]);
+
+type SceneOf<K extends ClipScript["scenes"][number]["kind"]> = Extract<ClipScript["scenes"][number], { kind: K }>;
+const find = <K extends ClipScript["scenes"][number]["kind"]>(script: ClipScript, kind: K) => script.scenes.find((s) => s.kind === kind) as SceneOf<K>;
+// 제품명 핵심. "안동 진맥소주 40도" 처럼 끝의 도수 표기는 빼고 봅니다
+const core = (name: string) => squash(name).replace(/\d+(\.\d+)?도$/, "");
+
 export function validateScript(post: PostData, script: ClipScript, recentHooks: string[]): string[] {
   const issues: string[] = [];
   const product = post.products[0]!;
-  const scene = <K extends ClipScript["scenes"][number]["kind"]>(kind: K) =>
-    script.scenes.find((s) => s.kind === kind) as Extract<ClipScript["scenes"][number], { kind: K }>;
+  const scene = <K extends ClipScript["scenes"][number]["kind"]>(kind: K) => find(script, kind);
 
   const order = script.scenes.map((s) => s.kind).join(",");
   if (order !== "hook,product,verdict,datasheet,cta") issues.push(`장면 순서가 규칙과 다릅니다: ${order}`);
-
-  const segs = script.scenes.flatMap((s) => s.narration);
-  const says = segs.map((s) => s.say);
-  const n = syllables(says.join(""));
-  if (n < SYLLABLES.min || n > SYLLABLES.max) issues.push(`내레이션이 ${n}음절입니다. ${SYLLABLES.min}~${SYLLABLES.max}음절로 맞추세요`);
 
   // 데이터시트: 항목당 한 구간, 값은 자막(숫자)과 읽기(한글) 양쪽에 그대로
   const ds = scene("datasheet");
@@ -59,19 +61,77 @@ export function validateScript(post: PostData, script: ClipScript, recentHooks: 
 
   // LLM 이 쓴 문구 전체
   const hook = scene("hook"), prod = scene("product"), verdict = scene("verdict");
-  const dsShows = ds.narration.map((s) => s.show ?? s.say);
   const written = [hook.headline, prod.nickname, prod.positioning, verdict.text, script.meta.title, script.meta.description,
     ...script.scenes.filter((s) => s.kind !== "datasheet").flatMap((s) => s.narration.map((x) => x.show ?? x.say))];
+  issues.push(...sharedIssues(post, script, recentHooks, written, ds.narration.map((s) => s.show ?? s.say), new Set(ds.items.map((i) => String(i.value)))));
 
-  // 원문에 없는 숫자 (도수·연수·수상 등을 만들지 않게). 데이터시트 값은 데이터시트 구간에서만 허용
-  const source = [post.title, product.name, product.nickname, product.positioning, product.verdict,
-    ...(product.datasheet?.items.flatMap((i) => [i.label, i.note, i.text]) ?? []),
+  if (!prod.narration.some((s) => squash(s.show ?? s.say).includes(squash(product.name)))) {
+    issues.push(`제품 소개 자막에 제품명 "${product.name}" 이 그대로 있어야 합니다`);
+  }
+  // 스킬 3.2. 첫 2초(훅)에 제품명
+  if (!squash([hook.headline, ...hook.narration.map((s) => s.show ?? s.say)].join("")).includes(core(product.name))) {
+    issues.push(`훅(헤드라인이나 내레이션)에 제품명 "${core(product.name)}" 이 있어야 합니다`);
+  }
+  return issues;
+}
+
+// list 클립(제품 2~3개) 검증. 제품 카드 내레이션에서 짚은 게이지 값을 그 제품 데이터시트와 대조합니다
+export function validateListScript(post: PostData, script: ClipScript, recentHooks: string[]): string[] {
+  const issues: string[] = [];
+  const n = post.products.length;
+  const order = script.scenes.map((s) => s.kind).join(",");
+  const want = ["hook", ...Array(n).fill("pick"), "verdict", "cta"].join(",");
+  if (order !== want) issues.push(`장면 순서가 규칙과 다릅니다: ${order} (기대: ${want})`);
+
+  const picks = script.scenes.filter((s): s is SceneOf<"pick"> => s.kind === "pick");
+  const pickShows: string[] = [];
+  const values = new Set<string>();
+  picks.forEach((pick, i) => {
+    const product = post.products[i];
+    if (!product) return;
+    if (!pick.narration.some((s) => squash(s.show ?? s.say).includes(squash(product.name)))) {
+      issues.push(`${i + 1}번 제품 카드 자막에 제품명 "${product.name}" 이 그대로 있어야 합니다`);
+    }
+    const own = new Set(pick.items.map((it) => it.value));
+    for (const s of pick.narration) {
+      const show = s.show ?? s.say;
+      pickShows.push(show);
+      for (const m of show.matchAll(/(\d(?:\.5)?)점/g)) {
+        const v = Number(m[1]);
+        values.add(String(v));
+        if (!own.has(v)) issues.push(`${i + 1}번(${product.name}) 데이터시트에 ${v}점 항목이 없습니다: "${show}"`);
+        else if (!squash(s.say).includes(gaugeSay(v))) issues.push(`${i + 1}번(${product.name}) 자막의 "${v}점" 을 읽기에 "${gaugeSay(v)}" 로 써야 합니다: "${s.say}"`);
+      }
+    }
+  });
+
+  const hook = find(script, "hook"), choice = find(script, "verdict");
+  const written = [hook.headline, choice.text, ...picks.map((p) => p.nickname), script.meta.title, script.meta.description,
+    ...script.scenes.filter((s) => s.kind !== "pick").flatMap((s) => s.narration.map((x) => x.show ?? x.say))];
+  issues.push(...sharedIssues(post, script, recentHooks, written, pickShows, values));
+
+  // 스킬 3.2 유입 공식. 2~3개를 다 넣으면 2초에 못 담으므로 하나 이상, 브랜드를 뺀 이름("가쿠빈")도 인정합니다 (context-notes 2026-10-16)
+  const hookText = squash([hook.headline, ...hook.narration.map((s) => s.show ?? s.say)].join(""));
+  const words = post.products.flatMap((p) => [core(p.name), ...p.name.split(/\s+/).filter((w) => w.length >= 2 && !GENERIC.has(w) && !/\d/.test(w))]);
+  if (!words.some((w) => hookText.includes(w))) issues.push(`훅(헤드라인이나 내레이션)에 제품명이 하나 이상 있어야 합니다 (${post.products.map((p) => p.name).join(", ")})`);
+  return issues;
+}
+
+// 단독·list 공통. written = 게이지 구간 밖 LLM 문구, gaugeShows = 게이지 값을 말해도 되는 구간의 자막, gaugeValues = 그 값들
+function sharedIssues(post: PostData, script: ClipScript, recentHooks: string[], written: string[], gaugeShows: string[], gaugeValues: Set<string>): string[] {
+  const issues: string[] = [];
+  const says = script.scenes.flatMap((s) => s.narration).map((s) => s.say);
+  const n = syllables(says.join(""));
+  if (n < SYLLABLES.min || n > SYLLABLES.max) issues.push(`내레이션이 ${n}음절입니다. ${SYLLABLES.min}~${SYLLABLES.max}음절로 맞추세요`);
+
+  // 원문에 없는 숫자 (도수·연수·수상 등을 만들지 않게). 데이터시트 값은 게이지 구간에서만 허용
+  const source = [post.title,
+    ...post.products.flatMap((p) => [p.name, p.nickname, p.positioning, p.verdict, ...(p.datasheet?.items.flatMap((i) => [i.label, i.note, i.text]) ?? [])]),
     ...post.tips.flatMap((t) => [t.title, ...t.bullets]), ...post.hashtags].filter(Boolean).join(" ").replace(/,/g, "");
   const nums = (t: string[]) => new Set(t.join(" ").replace(/,/g, "").match(/\d+(\.\d+)?/g) ?? []);
   const inSource = nums([source]);
-  const dsValues = new Set(ds.items.map((i) => String(i.value)));
   for (const num of nums(written)) if (!inSource.has(num)) issues.push(`원문에 없는 숫자 "${num}" 가 있습니다`);
-  for (const num of nums(dsShows)) if (!inSource.has(num) && !dsValues.has(num)) issues.push(`데이터시트 내레이션에 원문에 없는 숫자 "${num}" 가 있습니다`);
+  for (const num of nums(gaugeShows)) if (!inSource.has(num) && !gaugeValues.has(num)) issues.push(`데이터시트 내레이션에 원문에 없는 숫자 "${num}" 가 있습니다`);
 
   for (const t of [...written, ...says]) {
     const m = t.match(PRICE);
@@ -82,15 +142,8 @@ export function validateScript(post: PostData, script: ClipScript, recentHooks: 
     if (!post.experienced) for (const w of EXPERIENCE) if (t.includes(w)) issues.push(`원문이 체험형이 아니므로 "${w}" 를 쓸 수 없습니다: "${t}"`);
   }
 
-  if (!prod.narration.some((s) => squash(s.show ?? s.say).includes(squash(product.name)))) {
-    issues.push(`제품 소개 자막에 제품명 "${product.name}" 이 그대로 있어야 합니다`);
-  }
+  const hook = find(script, "hook");
   if (hook.headline.split("\n").length > 2) issues.push("훅 헤드라인은 2줄 이내여야 합니다");
-  // 스킬 3.2. 첫 2초(훅)에 제품명. "안동 진맥소주 40도" 처럼 끝의 도수 표기는 빼고 봅니다
-  const core = squash(product.name).replace(/\d+(\.\d+)?도$/, "");
-  if (!squash([hook.headline, ...hook.narration.map((s) => s.show ?? s.say)].join("")).includes(core)) {
-    issues.push(`훅(헤드라인이나 내레이션)에 제품명 "${core}" 이 있어야 합니다`);
-  }
 
   const hookText = hook.narration.map((s) => s.say).join(" ");
   for (const old of recentHooks) {

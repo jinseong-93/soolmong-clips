@@ -1,5 +1,6 @@
 // upload.md 만들기. 대가성 문구·블로그 주소·이미지 출처는 LLM 이 아니라 여기서 넣습니다 (스킬 5장).
 import type { ClipScript, ImageSlot, PostData } from "@soolmong/schema";
+import { clipName } from "./export.ts";
 
 // 블로그 원고 지침의 대가성 문구에서 "포스팅" 만 "영상" 으로 바꿨습니다. 클립 제휴 표시 방식이 정해지면 고칩니다 (CLAUDE.md 미정 항목)
 export const DISCLOSURE = "이 영상은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.";
@@ -14,7 +15,7 @@ export function imageCredits(script: ClipScript): string[] {
   const sources = new Set<ImageSlot["source"]>();
   for (const s of script.scenes) {
     if (s.kind === "hook") sources.add(s.bg.source);
-    if (s.kind === "product") sources.add(s.image.source);
+    if (s.kind === "product" || s.kind === "pick") sources.add(s.image.source);
   }
   return (["photo", "mood", "shopping"] as const).filter((k) => sources.has(k)).map((k) => CREDIT[k]);
 }
@@ -75,7 +76,7 @@ export function buildUploadMd(post: PostData, script: ClipScript, sns?: ClipScri
   const tiktok = ["## 틱톡", `- 영상: \`${snsFile}\``, "", "### 캡션", ...caption(TIKTOK_CTA_LINE)];
 
   return [
-    `# ${post.products[0]!.name} — 업로드 메타`,
+    `# ${clipName(post)} — 업로드 메타`,
     "",
     "> 쇼츠·릴스·틱톡은 플랫폼마다 주류 콘텐츠 정책(연령 제한 등)이 다릅니다. 업로드 화면에서 확인하세요.",
     "",

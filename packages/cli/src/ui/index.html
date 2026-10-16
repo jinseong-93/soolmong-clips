@@ -169,7 +169,8 @@ async function renderDetail() {
   if (p.running && !running) return loadList().then(renderDetail);
   p.running = running;
 
-  const mvpOut = d.products != null && d.products !== 1;
+  // 제품 2~3개는 list 한 편으로 만듭니다 (context-notes 2026-10-16)
+  const mvpOut = d.products != null && d.products > 3;
   const makeLabel = d.state === "partial" ? "이어서 만들기" : "영상 만들기";
   const head = h("div", { class: "card head" },
     h("h2", {}, `${p.no}. ${p.title}`),
@@ -181,7 +182,7 @@ async function renderDetail() {
     h("div", { class: "actions" },
       h("span", {}, running ? "만드는 중…" : STATE[d.state]),
       d.state !== "done" ? h("button", { class: "primary", disabled: running || mvpOut, onclick: () => startMake(id) }, makeLabel) : null),
-    mvpOut ? h("p", { class: "warn" }, `제품이 ${d.products}개인 글입니다. MVP 는 단독 리뷰만 만듭니다 (2개는 compare 로 나중에).`) : null,
+    mvpOut ? h("p", { class: "warn" }, `제품이 ${d.products}개인 글입니다. 영상은 제품 3개까지만 만듭니다.`) : null,
     d.state === "none" && !running ? h("p", { class: "sub" }, "ingest → 대본(Claude) → 음성(Azure) → 렌더 순서로 진행합니다. 편당 수 분, API 비용은 수십 원입니다.") : null,
     d.run && (running || d.run.exitCode !== 0) ? h("pre", { class: "log", id: "log" }, d.run.log.join("\n") || "시작하는 중…") : null,
     d.run && !running && d.run.exitCode !== 0 ? h("p", { class: "warn" }, `실패했습니다 (종료 코드 ${d.run.exitCode}). 위 로그를 확인하세요.`) : null);

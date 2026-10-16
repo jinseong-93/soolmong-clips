@@ -5,7 +5,7 @@ import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { BlockedList, LibraryIndex } from "@soolmong/schema";
-import { EXPORT_DIR, exportFiles } from "../export.ts";
+import { clipName, EXPORT_DIR, exportFiles } from "../export.ts";
 import { startStage } from "../stages.ts";
 import { isPlatform, parseUploadMd, PLATFORMS, setUpload, type PostEntry, type UploadRecord } from "./data.ts";
 import { imageSize, inboxState, planRegistration, type InboxManifest, type PhotoChoice } from "./photos.ts";
@@ -188,7 +188,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     const original = join(jobDir(post[1]!), VIDEOS[variant]);
     if (!existsSync(original)) return json(res, 404, { error: "영상 파일이 없습니다" });
     // 이름 붙은 업로드용 사본(jobs/_업로드/)이 있으면 그쪽을 엽니다. 유튜브는 파일 이름을 기본 제목으로 씁니다
-    const name = (await readJson<{ products: { name: string }[] }>(join(jobDir(post[1]!), "post.json"), { products: [] })).products[0]?.name;
+    const parsed = await readJson<{ products: { name: string }[] }>(join(jobDir(post[1]!), "post.json"), { products: [] });
+    const name = parsed.products.length ? clipName(parsed) : undefined;
     const copy = name ? exportFiles(name).find((f) => f.from === VIDEOS[variant]) : undefined;
     const file = copy && existsSync(join(ROOT, "jobs", EXPORT_DIR, copy.to)) ? join(ROOT, "jobs", EXPORT_DIR, copy.to) : original;
     execFile("open", ["-R", file]); // macOS Finder 에서 파일 선택

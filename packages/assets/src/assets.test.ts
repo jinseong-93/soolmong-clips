@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BlockedList, type LibraryImage, LibraryIndex } from "@soolmong/schema";
 import { describe, expect, it } from "vitest";
-import { selectSlots } from "./index.ts";
+import { selectListSlots, selectSlots } from "./index.ts";
 
 const root = join(import.meta.dirname, "../../..");
 const index = LibraryIndex.parse(JSON.parse(readFileSync(join(root, "library/index.json"), "utf8")));
@@ -64,5 +64,18 @@ describe("selectSlots — 규칙", () => {
     const lib = LibraryIndex.parse({ version: 1, images: [img({ postId: "3", file: "library/mood/whisky/z.jpg", sha256: "d".repeat(64) })] });
     const s = selectSlots({ postId: "1", category: "whisky", storePick: false, recentRefs: ["library/mood/whisky/z.jpg"] }, lib, none);
     expect(s.product.source).toBe("text_card");
+  });
+});
+
+describe("selectListSlots", () => {
+  const lib = LibraryIndex.parse({ version: 1, images: [
+    img({ kind: "photo", file: "library/photos/a/1.png", postId: "1", product: "A", sha256: "1".repeat(64) }),
+    img({ kind: "mood", file: "library/mood/whisky/1.jpg", postId: "1", sha256: "2".repeat(64) }),
+  ] });
+
+  it("제품 카드는 그 제품의 실물 사진, 없으면 텍스트. 훅은 실물 사진을 빼고 고른다", () => {
+    const s = selectListSlots({ postId: "1", category: "whisky", storePick: false }, ["A", "B"], lib, none);
+    expect(s.picks.map((p) => p.ref ?? p.source)).toEqual(["library/photos/a/1.png", "text_card"]);
+    expect(s.hook.ref).toBe("library/mood/whisky/1.jpg");
   });
 });

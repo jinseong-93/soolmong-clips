@@ -1,6 +1,6 @@
 // ScriptDraft + PostData + 이미지 슬롯 → ClipScript. 사실 필드(제품명·데이터시트 값·CTA·수익 분기)는 여기서 원문으로 채웁니다.
 import { ClipScript, type ImageSlot, type PostData, type Segment } from "@soolmong/schema";
-import type { DraftSegment, ScriptDraft } from "./draft.ts";
+import type { DraftSegment, ListDraft, ScriptDraft } from "./draft.ts";
 
 export type Intent = "store_pick" | "review";
 
@@ -23,7 +23,7 @@ export function toSnsVariant(script: ClipScript, snsSlots: { hook: ImageSlot; pr
     slot.source !== "shopping" ? slot : alt.ref && used.includes(alt.ref) ? { source: "text_card", motion: "static" } : alt;
   return ClipScript.parse({
     ...script,
-    intent: "review",
+    intent: script.intent === "store_pick" ? "review" : script.intent,
     monetization: { mode: "blog_link", blogUrl: script.source.url },
     scenes: script.scenes.map((s) => {
       if (s.kind === "hook") return { ...s, bg: swap(s.bg, snsSlots.hook) };
@@ -74,6 +74,35 @@ export function buildClipScript(post: PostData, draft: ScriptDraft, slots: { hoo
         narration: segs(draft.datasheet.map((d, i, all) => (i < all.length - 1 ? { say: toComma(d.say), show: toComma(d.show) } : d)), (i) => `gauge:${i}`),
       },
       { id: "s5", kind: "cta", variant: intent === "store_pick" ? "shopping" : "blog", narration: [{ say: CTA[intent] }] },
+    ],
+    meta: { title: draft.meta.title, description: draft.meta.description, tags: draft.meta.tags },
+  });
+}
+
+// 게이지형 데이터시트가 있는 제품 2~3개 글 → list 클립. 장면: 훅 → 제품 카드 N개 → 술몽의 선택 → CTA (context-notes 2026-10-16)
+export function buildListScript(post: PostData, draft: ListDraft, slots: { hook: ImageSlot; picks: ImageSlot[] }): ClipScript {
+  const n = post.products.length;
+  if (n < 2 || n > 3) throw new Error(`list 클립은 제품 2~3개 글만 만듭니다. 지금 ${n}개`);
+  const items = post.products.map((p) => {
+    const ds = p.datasheet;
+    if (!ds || ds.kind !== "gauge" || ds.items.some((i) => i.value === undefined)) throw new Error(`${p.name}: 게이지형 데이터시트가 없어 list 클립을 만들지 않습니다`);
+    return ds.items.map((i) => ({ label: i.label, value: i.value! }));
+  });
+  const blogUrl = `https://blog.naver.com/soolmong/${post.postId}`;
+  return ClipScript.parse({
+    version: 1,
+    source: { postId: post.postId, url: blogUrl, category: post.category },
+    intent: "list",
+    template: "card-v1",
+    monetization: { mode: "blog_link", blogUrl },
+    scenes: [
+      { id: "s1", kind: "hook", headline: draft.hook.headline, bg: slots.hook, narration: segs(draft.hook.narration) },
+      ...post.products.map((p, i) => ({
+        id: `s${i + 2}`, kind: "pick", rank: i + 1, nickname: draft.picks[i]!.nickname, name: p.name, items: items[i],
+        image: slots.picks[i] ?? { source: "text_card", motion: "static" }, narration: segs(draft.picks[i]!.narration),
+      })),
+      { id: `s${n + 2}`, kind: "verdict", label: "술몽의 선택", text: draft.choice.text, narration: segs(draft.choice.narration) },
+      { id: `s${n + 3}`, kind: "cta", variant: "blog", narration: [{ say: CTA.review }] },
     ],
     meta: { title: draft.meta.title, description: draft.meta.description, tags: draft.meta.tags },
   });

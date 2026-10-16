@@ -3,13 +3,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { selectSlots } from "@soolmong/assets";
+import { selectListSlots, selectSlots } from "@soolmong/assets";
 import { fetchPostHtml, parsePost, toPostId } from "@soolmong/ingest";
 import { buildRenderProps } from "@soolmong/render/props";
 import { BlockedList, ClipScript, LibraryIndex, PostData, Timing } from "@soolmong/schema";
-import { generateScript, intentOf, toSnsVariant } from "@soolmong/script";
+import { generateListScript, generateScript, intentOf, toSnsVariant } from "@soolmong/script";
 import { synthesizeScript } from "@soolmong/tts";
-import { exportForUpload } from "./export.ts";
+import { clipName, exportForUpload } from "./export.ts";
 import { buildUploadMd } from "./upload.ts";
 import { STAGES, type Stage, startStage } from "./stages.ts";
 
@@ -46,21 +46,31 @@ export async function make(input: string, from?: string): Promise<void> {
     async ingest() {
       const post = parsePost(await fetchPostHtml(postId, join(ROOT, "posts")));
       await writeFile(at("post.json"), JSON.stringify(post, null, 2) + "\n");
-      // MVP 범위: 단독 리뷰 글만 (CLAUDE.md). 다제품 글은 파싱까지만
-      if (post.products.length !== 1) throw new Error(`제품이 ${post.products.length}개인 글입니다. MVP 는 단독 리뷰만 만듭니다 (post.json 만 저장)`);
+      // 단독 리뷰, 또는 제품 2~3개를 한 편에 담는 list (context-notes 2026-10-16). 4개 이상은 파싱까지만
+      if (post.products.length > 3) throw new Error(`제품이 ${post.products.length}개인 글입니다. 3개까지만 만듭니다 (post.json 만 저장)`);
     },
     async script() {
       const post = PostData.parse(await readJson(at("post.json")));
       const index = LibraryIndex.parse(await readJson(join(ROOT, "library/index.json")));
       const blocked = BlockedList.parse(await readJson(join(ROOT, "library/blocked.json")));
       const recentRefs = others(await readLog(usageFile), postId, RECENT.clips).flatMap((l) => l.refs ?? []);
-      const slots = selectSlots({ postId, category: post.category, storePick: intentOf(post) === "store_pick", recentRefs }, index, blocked);
+      const input = { postId, category: post.category, storePick: intentOf(post) === "store_pick", recentRefs };
       const hooks = others(await readLog(hooksFile), postId, RECENT.hooks).flatMap((l) => (l.hook ? [l.hook] : []));
       try {
-        const { script, attempts } = await generateScript(post, slots, hooks);
+        let result, images;
+        if (post.products.length > 1) {
+          const slots = selectListSlots(input, post.products.map((p) => p.name), index, blocked);
+          result = await generateListScript(post, slots, hooks);
+          images = [slots.hook, ...slots.picks].map((s) => s.source).join("/");
+        } else {
+          const slots = selectSlots(input, index, blocked);
+          result = await generateScript(post, slots, hooks);
+          images = `${slots.hook.source}/${slots.product.source}`;
+        }
+        const { script, attempts } = result;
         await writeFile(at("script-attempts.json"), JSON.stringify(attempts, null, 2) + "\n");
         await writeFile(at("script.json"), JSON.stringify(script, null, 2) + "\n");
-        console.log(`  대본: 시도 ${attempts.length}회, 이미지 ${slots.hook.source}/${slots.product.source}`);
+        console.log(`  대본: 시도 ${attempts.length}회, 이미지 ${images}`);
       } catch (e) {
         const attempts = (e as { attempts?: unknown }).attempts;
         if (attempts) await writeFile(at("script-attempts.json"), JSON.stringify(attempts, null, 2) + "\n");
@@ -112,11 +122,11 @@ export async function make(input: string, from?: string): Promise<void> {
       // 훅·이미지 사용 기록. 같은 글의 이전 기록은 지우고 새로 남깁니다
       const date = new Date().toISOString().slice(0, 10);
       const hook = script.scenes[0]!.narration.map((s) => s.say).join(" ");
-      const refs = [script, sns].flatMap((v) => v.scenes).flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" ? [s.image.ref] : [])).filter((r): r is string => !!r).filter((r, i, all) => all.indexOf(r) === i);
+      const refs = [script, sns].flatMap((v) => v.scenes).flatMap((s) => (s.kind === "hook" ? [s.bg.ref] : s.kind === "product" || s.kind === "pick" ? [s.image.ref] : [])).filter((r): r is string => !!r).filter((r, i, all) => all.indexOf(r) === i);
       await rewriteLog(hooksFile, postId, { postId, hook, date });
       await rewriteLog(usageFile, postId, { postId, refs, date });
       // 사람이 찾기 쉬운 이름의 업로드용 사본 (jobs/_업로드/<제품명>/)
-      const dir = await exportForUpload(join(ROOT, "jobs"), postId, post.products[0]!.name);
+      const dir = await exportForUpload(join(ROOT, "jobs"), postId, clipName(post));
       console.log(`  업로드용: ${dir.slice(ROOT.length + 1)}/`);
     },
   };
