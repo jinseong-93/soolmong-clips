@@ -207,11 +207,12 @@ MVP 단계와 완료 기준은 계획서의 "MVP 단계와 완료 기준"을 따
 
 장면: 훅 → 제품 카드 N개(번호·별명·제품명·게이지 전부, 사진 있으면 사진) → 술몽의 선택(누구에게 어떤 제품) → CTA
 
-- [ ] schema: `pick` 장면, verdict 라벨 "술몽의 선택", `list` 의 장면 수 N+3
-- [ ] assets: list 슬롯 (훅 = 기존 규칙, 제품 카드 = 그 글·그 제품의 실물 사진, 없으면 텍스트)
-- [ ] script: ListDraft·buildListScript·validateListScript(제품별 게이지 인용 대조, 공통 검사 재사용)·프롬프트 + 테스트
-- [ ] render: Pick 카드 컴포넌트. Studio 스틸로 눈 확인
-- [ ] cli: ingest 1~3개 허용(4개 이상은 멈춤), 업로드 이름·이미지 출처·사용 기록에 pick 반영
-- [ ] 스킬 3장에 list 대본 규칙 추가
-- [ ] 가쿠빈 vs 짐빔 실제 생성(API 비용 수십 원) → 길이·화면 확인
+- [x] schema: `pick` 장면, verdict 라벨 "술몽의 선택", `list` 의 장면 수 N+3
+- [x] assets: list 슬롯 (훅 = 기존 규칙, 제품 카드 = 그 글·그 제품의 실물 사진, 없으면 텍스트)
+- [x] script: ListDraft·buildListScript·validateListScript(제품별 게이지 인용 대조, 공통 검사 재사용)·프롬프트 + 테스트
+- [x] render: Pick 카드 컴포넌트. Studio 스틸로 눈 확인
+- [x] cli: ingest 1~3개 허용(4개 이상은 멈춤), 업로드 이름·이미지 출처·사용 기록에 pick 반영
+- [x] 스킬 3장에 list 대본 규칙 추가
+- [x] 가쿠빈 vs 짐빔 실제 생성(API 비용 수십 원) → 길이·화면 확인
+- [ ] **사용자**: 가쿠빈 vs 짐빔 업로드 (리뷰 설정과 같음, 상품 태그 없음)
 - [ ] 2단계: 초기 형식 글(데이터시트 없음) 파서·게이지 없는 카드
