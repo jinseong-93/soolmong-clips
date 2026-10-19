@@ -2,7 +2,7 @@
 import { ClipScript, PostData } from "@soolmong/schema";
 import { describe, expect, it } from "vitest";
 import { buildUploadMd, DISCLOSURE } from "../upload.ts";
-import { parsePostList, parseUploadMd, setUpload } from "./data.ts";
+import { parsePostList, parseUploadMd, setUploaded } from "./data.ts";
 
 describe("parsePostList", () => {
   const md = [
@@ -59,12 +59,11 @@ describe("parseUploadMd", () => {
   });
 });
 
-describe("setUpload", () => {
-  const r = { postId: "1", platform: "youtube" as const, url: "https://youtu.be/a", date: "2026-10-12" };
-  it("같은 글·플랫폼 기록은 바꾸고, url 이 비면 지운다", () => {
-    const once = setUpload([], r);
-    expect(setUpload(once, { ...r, url: "https://youtu.be/b" })).toEqual([{ ...r, url: "https://youtu.be/b" }]);
-    expect(setUpload(once, { ...r, platform: "tiktok" })).toHaveLength(2);
-    expect(setUpload(once, { ...r, url: "" })).toEqual([]);
+describe("setUploaded", () => {
+  it("글마다 하나만 두고, 체크를 풀면 지운다", () => {
+    const once = setUploaded([], "1", true, "2026-10-19");
+    expect(setUploaded(once, "1", true, "2026-10-20")).toEqual([{ postId: "1", date: "2026-10-20" }]);
+    expect(setUploaded(once, "2", true, "2026-10-19")).toHaveLength(2);
+    expect(setUploaded(once, "1", false, "2026-10-19")).toEqual([]);
   });
 });

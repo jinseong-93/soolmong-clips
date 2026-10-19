@@ -31,7 +31,6 @@ export const PLATFORMS = [
   { id: "tiktok", name: "틱톡", uploadUrl: "https://www.tiktok.com/upload" },
 ] as const;
 export type PlatformId = (typeof PLATFORMS)[number]["id"];
-export const isPlatform = (s: string): s is PlatformId => PLATFORMS.some((p) => p.id === s);
 
 export type UploadSection = { video: string; fields: { label: string; text: string }[] };
 
@@ -53,10 +52,10 @@ export function parseUploadMd(md: string): Partial<Record<PlatformId, UploadSect
   return out;
 }
 
-export type UploadRecord = { postId: string; platform: PlatformId; url: string; date: string };
+// 영상(글) 단위 업로드 여부. 플랫폼별 링크는 기록하지 않습니다 (2026-10-19 사용자 결정)
+export type UploadRecord = { postId: string; date: string };
 
-// 같은 글·플랫폼 기록은 하나만 둡니다. url 이 비면 기록을 지웁니다
-export function setUpload(records: UploadRecord[], next: UploadRecord): UploadRecord[] {
-  const kept = records.filter((r) => !(r.postId === next.postId && r.platform === next.platform));
-  return next.url ? [...kept, next] : kept;
+export function setUploaded(records: UploadRecord[], postId: string, uploaded: boolean, date: string): UploadRecord[] {
+  const kept = records.filter((r) => r.postId !== postId);
+  return uploaded ? [...kept, { postId, date }] : kept;
 }

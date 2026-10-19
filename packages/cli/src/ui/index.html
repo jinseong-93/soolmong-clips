@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 술몽쇼츠 대시보드 화면 — 글 목록, 사진 확인·등록, 영상 만들기, 두 버전 미리보기, 플랫폼별 반자동 업로드와 기록 -->
+<!-- 술몽쇼츠 대시보드 화면 — 글 목록, 사진 확인·등록, 영상 만들기, 두 버전 미리보기, 플랫폼별 복사·업로드 페이지, 업로드 여부 체크 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -33,9 +33,6 @@
   .badge { border-radius: 4px; padding: 0 6px; font-size: 11px; background: var(--track); color: var(--sub); }
   .badge.done { background: var(--accent); color: var(--bg); }
   .badge.run { outline: 1px solid var(--accent); color: var(--accent); }
-  .chips { display: inline-flex; gap: 3px; }
-  .chip { width: 18px; text-align: center; border-radius: 3px; font-size: 10px; background: var(--track); color: var(--sub); }
-  .chip.on { background: var(--accent); color: var(--bg); font-weight: 700; }
   main { overflow-y: auto; padding: 24px 32px; }
   .empty { color: var(--sub); margin-top: 40vh; text-align: center; }
   .card { background: var(--card); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
@@ -53,8 +50,6 @@
   .field .lab { display: flex; justify-content: space-between; align-items: center; color: var(--sub); font-size: 12px; }
   .field pre { margin: 0; background: var(--bg); border-radius: 6px; padding: 8px; white-space: pre-wrap; word-break: break-all; font: inherit; font-size: 13px; max-height: 160px; overflow: auto; }
   .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .record { display: flex; gap: 6px; }
-  .record input { flex: 1; min-width: 0; }
   .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 10px 0; }
   .photo { display: grid; gap: 6px; align-content: start; font-size: 12px; }
   .photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; background: var(--bg); }
@@ -124,7 +119,6 @@ let posts = [], platforms = [], selected = null, poll = null;
 const picks = new Map();
 const picksInit = new Set(); // AI 제안으로 선택 칸을 채운 글 (한 번만 채웁니다)
 const KINDS = { photo: "실물 사진", mood: "무드컷 (AI)", shopping: "판매처 이미지", block: "금지" };
-const SHORT = { naver: "N", youtube: "Y", instagram: "I", tiktok: "T" };
 const STATE = { none: "미제작", partial: "일부 단계", done: "영상 완성" };
 
 async function loadList() {
@@ -137,10 +131,10 @@ function renderList() {
   const shown = posts.filter((p) =>
     (!q || p.title.includes(q)) && (!sc || p.shoppingConnect) &&
     (f === "all" || (f === "todo" && p.state !== "done") || (f === "done" && p.state === "done") ||
-     (f === "notUploaded" && p.state === "done" && p.uploaded.length < platforms.length) || (f === "uploaded" && p.uploaded.length > 0))
+     (f === "notUploaded" && p.state === "done" && !p.uploaded) || (f === "uploaded" && p.uploaded))
   ).sort((a, b) => b.no - a.no);
   const done = posts.filter((p) => p.state === "done").length;
-  const up = posts.filter((p) => p.uploaded.length).length;
+  const up = posts.filter((p) => p.uploaded).length;
   $("summary").textContent = `원고 ${posts.length}개 · 영상 완성 ${done}편 · 업로드 ${up}편 · 표시 ${shown.length}개`;
   $("list").replaceChildren(...shown.map((p) => h("li", { class: p.postId === selected ? "sel" : null, onclick: () => select(p.postId) },
     h("div", { class: "t" }, h("span", { class: "no" }, p.no), h("span", {}, p.title)),
@@ -149,7 +143,7 @@ function renderList() {
       p.products > 1 ? h("span", { class: "badge" }, `제품 ${p.products}개`) : null,
       p.shoppingConnect ? "💰" : null,
       h("span", {}, `${p.date} · 조회 ${p.views.toLocaleString()}`),
-      p.state === "done" ? h("span", { class: "chips" }, platforms.map((pl) => h("span", { class: `chip ${p.uploaded.includes(pl.id) ? "on" : ""}`, title: pl.name }, SHORT[pl.id]))) : null,
+      p.uploaded ? h("span", { class: "badge done" }, "✓ 업로드") : null,
     ))));
 }
 
@@ -197,8 +191,13 @@ async function renderDetail() {
         : h("div", { class: "sub" }, `${label} 없음`)))) : null;
 
   const plats = d.state === "done" ? h("div", {},
+    h("div", { class: "card" },
+      h("label", { class: "actions" },
+        h("input", { type: "checkbox", checked: Boolean(d.upload), onchange: (e) => saveUpload(id, e.target.checked) }),
+        h("strong", {}, "업로드 완료"),
+        d.upload ? h("span", { class: "sub" }, `${d.upload.date} 체크`) : h("span", { class: "sub" }, "네 플랫폼에 다 올렸으면 체크하세요"))),
     h("h3", {}, "업로드"),
-    h("div", { class: "platforms" }, platforms.map((pl) => platformCard(id, pl, d.sections[pl.id], d.uploads.find((u) => u.platform === pl.id))))) : null;
+    h("div", { class: "platforms" }, platforms.map((pl) => platformCard(id, pl, d.sections[pl.id])))) : null;
 
   // 만드는 중에는 1.5초마다 다시 그리므로 사진 카드를 숨깁니다
   $("detail").replaceChildren(head, running ? "" : photoCard(id, ph, d.state), make, videos ?? "", plats ?? "");
@@ -291,13 +290,11 @@ async function registerPhotos(id, thenMake) {
   await renderDetail();
 }
 
-function platformCard(id, pl, sec, rec) {
+function platformCard(id, pl, sec) {
   if (!sec) return h("div", { class: "card platform" }, h("h3", {}, pl.name), h("p", { class: "warn" }, "upload.md 에 이 플랫폼 섹션이 없습니다."));
   const variant = sec.video === "out.mp4" ? "naver" : "sns";
-  const input = h("input", { type: "url", placeholder: "업로드한 영상 링크 (https://…)", value: rec?.url ?? "" });
   return h("div", { class: "card platform" },
-    h("div", { class: "top" }, h("h3", {}, pl.name),
-      rec ? h("a", { href: rec.url, target: "_blank" }, `✓ ${rec.date} 업로드`) : h("span", { class: "sub" }, "미업로드")),
+    h("div", { class: "top" }, h("h3", {}, pl.name)),
     h("div", { class: "sub" }, `올릴 영상: ${sec.video}`),
     h("div", { class: "actions" },
       h("button", { onclick: () => reveal(id, variant) }, "Finder 에서 영상 보기"),
@@ -305,10 +302,7 @@ function platformCard(id, pl, sec, rec) {
         : h("button", { disabled: true, title: "PC 업로드 주소 미정" }, "업로드 페이지 미정 (앱에서 업로드)")),
     sec.fields.map((f) => h("div", { class: "field" },
       h("div", { class: "lab" }, h("span", {}, f.label), h("button", { onclick: () => copy(f.text, `${pl.name} ${f.label}`) }, "복사")),
-      h("pre", {}, f.text))),
-    h("div", { class: "record" }, input,
-      h("button", { class: "primary", onclick: () => saveUpload(id, pl.id, input.value.trim()) }, "기록"),
-      rec ? h("button", { onclick: () => saveUpload(id, pl.id, "") }, "삭제") : null));
+      h("pre", {}, f.text))));
 }
 
 async function copy(text, what) {
@@ -325,9 +319,9 @@ async function startMake(id) {
   renderList();
   await renderDetail();
 }
-async function saveUpload(id, platform, url) {
-  try { await api(`/api/posts/${id}/upload`, { platform, url }); } catch (e) { return toast(e.message); }
-  toast(url ? "업로드 기록 저장" : "기록 삭제");
+async function saveUpload(id, uploaded) {
+  try { await api(`/api/posts/${id}/upload`, { uploaded }); } catch (e) { return toast(e.message); }
+  toast(uploaded ? "업로드 완료로 체크" : "체크 해제");
   await loadList();
   await renderDetail();
 }

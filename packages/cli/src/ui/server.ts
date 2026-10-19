@@ -1,4 +1,4 @@
-// clip ui — 로컬 전용(127.0.0.1) 대시보드 서버. 글 목록·제작 상태·사진 확인·영상 미리보기·clip make 실행·업로드 기록.
+// clip ui — 로컬 전용(127.0.0.1) 대시보드 서버. 글 목록·제작 상태·사진 확인·영상 미리보기·clip make 실행·업로드 여부.
 import { execFile, spawn } from "node:child_process";
 import { createReadStream, existsSync } from "node:fs";
 import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { BlockedList, LibraryIndex } from "@soolmong/schema";
 import { clipName, EXPORT_DIR, exportFiles } from "../export.ts";
 import { startStage } from "../stages.ts";
-import { isPlatform, parseUploadMd, PLATFORMS, setUpload, type PostEntry, type UploadRecord } from "./data.ts";
+import { parseUploadMd, PLATFORMS, setUploaded, type PostEntry, type UploadRecord } from "./data.ts";
 import { imageSize, inboxState, planRegistration, type InboxManifest, type PhotoChoice } from "./photos.ts";
 import { suggestPhotos, type Review } from "./suggest.ts";
 
@@ -47,7 +47,7 @@ async function listPosts() {
     products: await productCount(p.postId),
     running: runs.get(p.postId)?.running ?? false,
     failed: Boolean(runs.get(p.postId)?.exitCode),
-    uploaded: uploads.filter((u) => u.postId === p.postId).map((u) => u.platform),
+    uploaded: uploads.some((u) => u.postId === p.postId),
   })));
 }
 
@@ -58,7 +58,7 @@ async function postDetail(id: string) {
     products: await productCount(id),
     videos: Object.fromEntries(Object.entries(VIDEOS).map(([k, f]) => [k, existsSync(join(jobDir(id), f))])),
     sections: existsSync(uploadMd) ? parseUploadMd(await readFile(uploadMd, "utf8")) : {},
-    uploads: (await readUploads()).filter((u) => u.postId === id),
+    upload: (await readUploads()).find((u) => u.postId === id) ?? null,
     run: runs.get(id) ?? null,
   };
 }
@@ -239,10 +239,9 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     execFile("open", ["-R", file]); // macOS Finder 에서 파일 선택
     json(res, 200, { ok: true });
   } else if (req.method === "POST" && post?.[2] === "/upload") {
-    const { platform, url } = await readBody(req);
-    if (typeof platform !== "string" || !isPlatform(platform)) return json(res, 400, { error: "모르는 플랫폼입니다" });
-    if (typeof url !== "string" || (url && !/^https:\/\//.test(url))) return json(res, 400, { error: "링크는 https:// 로 시작해야 합니다" });
-    const next = setUpload(await readUploads(), { postId: post[1]!, platform, url, date: new Date().toISOString().slice(0, 10) });
+    const { uploaded } = await readBody(req);
+    if (typeof uploaded !== "boolean") return json(res, 400, { error: "uploaded 는 true | false" });
+    const next = setUploaded(await readUploads(), post[1]!, uploaded, new Date().toISOString().slice(0, 10));
     await writeFile(UPLOADS, JSON.stringify(next, null, 2) + "\n");
     json(res, 200, { ok: true });
   } else if (req.method === "GET" && post?.[2] === "/photos") {
