@@ -268,6 +268,30 @@
       "status": "ok",
       "origin": "https://shop-phinf.pstatic.net/20230314_124/1678720710166Wu1J1_PNG/79856543921788865_2132131759.png",
       "sha256": "ba4727557410f051926c26f3203b4a6c1c03f0bc35d822a1bccb316aa8da24ca"
+    },
+    {
+      "file": "library/mood/whisky/224309605436-01.jpg",
+      "kind": "mood",
+      "postId": "224309605436",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfMjAz/MDAxNzg0MTY2NTY2NzY2.wbPGgKyLUXRxPrOgk5KLB0Qyw0XnOSLNhuyjyDm2T9Yg.R9ZBQWkeGaBbmDIUGXHTx0pibloY3DmNofg1S1p_1Ccg.JPEG/745e31f8-0f4a-44e6-8afb-fcaf03132a19.jpg",
+      "sha256": "3d796da13c0a2a5c1092195fc9cbe1943d9577acf1f8c5842558142ac08c3084"
+    },
+    {
+      "file": "library/mood/whisky/224309605436-02.jpg",
+      "kind": "mood",
+      "postId": "224309605436",
+      "category": "whisky",
+      "width": 765,
+      "height": 1024,
+      "tags": [],
+      "status": "ok",
+      "origin": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTZfOTQg/MDAxNzg0MTY2NTk5MDE3.Lt6PeSc9fuPaUuAb6kkNtUxIwde0HIY-6dwbQNay8Mkg.C7gr_AB7dghM7ipFB8Zrr0381FA6G_7_lzmVNOTmK-Ug.JPEG/77daa5b7-e6cd-44cf-8e2e-4f38a967082e.jpg",
+      "sha256": "cf5b18ae164af466cac90d5dbf16983d8b119eb06cb64a21ae42063ef7395643"
     }
   ]
 }
