@@ -9,6 +9,7 @@ import { clipName, EXPORT_DIR, exportFiles } from "../export.ts";
 import { startStage } from "../stages.ts";
 import { isPlatform, parseUploadMd, PLATFORMS, setUpload, type PostEntry, type UploadRecord } from "./data.ts";
 import { imageSize, inboxState, planRegistration, type InboxManifest, type PhotoChoice } from "./photos.ts";
+import { suggestPhotos, type Review } from "./suggest.ts";
 
 const ROOT = join(import.meta.dirname, "../../../..");
 const PORT = 4321;
@@ -69,6 +70,42 @@ const readLibrary = async () => ({
   blocked: BlockedList.parse(JSON.parse(await readFile(BLOCKED, "utf8"))),
 });
 
+const reviewFile = (id: string) => join(inboxDir(id), "review.json");
+const readReview = (id: string) => readJson<Review>(reviewFile(id), { reviewed: false, suggestions: [] });
+const writeReview = (id: string, r: Review) => writeFile(reviewFile(id), JSON.stringify(r, null, 2) + "\n");
+const productNames = async (id: string, m: InboxManifest) =>
+  m.products ?? (await readJson<{ products: { name: string }[] } | null>(join(jobDir(id), "post.json"), null))?.products.map((p) => p.name) ?? [];
+
+// 확인 전(등록·금지 안 됨) 사진 중 아직 제안이 없는 것만 Claude 에 보냅니다. 실패해도 사진 카드는 제안 없이 보여 줍니다
+async function ensureSuggestions(id: string): Promise<void> {
+  const m = await readManifest(id);
+  if (!m) return;
+  const { index, blocked } = await readLibrary();
+  const review = await readReview(id);
+  const todo = m.images.filter((img) => inboxState(img, index, blocked).state === "new" && !review.suggestions.some((s) => s.file === img.file)).map((i) => i.file);
+  if (todo.length === 0) return;
+  try {
+    const next = await suggestPhotos(m, await productNames(id, m), todo);
+    await writeReview(id, { reviewed: review.reviewed, suggestions: [...review.suggestions, ...next] });
+  } catch (e) {
+    await writeReview(id, { ...review, error: (e as Error).message });
+  }
+}
+
+// 영상 만들기 전 사진 준비. 사진을 받고, 확인 전 사진이 있으면 제안을 만들고 멈춥니다 (context-notes 2026-10-19)
+async function photosReady(id: string): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
+  if (!(await readManifest(id))) {
+    const { code, log } = await collectPhotos(id);
+    if (code !== 0) return { ok: false, status: 500, error: `사진을 받지 못했습니다\n${log}` };
+  }
+  const m = (await readManifest(id))!;
+  const { index, blocked } = await readLibrary();
+  const pending = m.images.filter((img) => inboxState(img, index, blocked).state === "new" && existsSync(join(inboxDir(id), img.file)));
+  if (pending.length === 0 || (await readReview(id)).reviewed) return { ok: true };
+  await ensureSuggestions(id);
+  return { ok: false, status: 409, error: `이 글 사진 ${pending.length}장을 먼저 확인하세요. 사진 카드에서 확인 후 "등록하고 영상 만들기" 를 누르세요` };
+}
+
 // _inbox 파일이 없으면(등록하며 옮긴 예전 사진) library 에 등록된 사본을 씁니다
 function photoFile(id: string, sha256: string, file: string, index: LibraryIndex): string | null {
   const inboxFile = join(inboxDir(id), file);
@@ -80,13 +117,16 @@ function photoFile(id: string, sha256: string, file: string, index: LibraryIndex
 // _inbox 에 받아 둔 사진과 각 사진의 등록 상태. 제품명은 manifest 에 없으면(10-14 이전에 받은 글) post.json 에서 읽습니다
 async function photoDetail(id: string) {
   const m = await readManifest(id);
-  if (!m) return { collected: false, category: null, products: [], images: [] };
+  if (!m) return { collected: false, category: null, products: [], images: [], reviewed: false, suggestions: [] };
   const { index, blocked } = await readLibrary();
-  const post = await readJson<{ products: { name: string }[] } | null>(join(jobDir(id), "post.json"), null);
+  const review = await readReview(id);
   return {
     collected: true,
     category: m.category,
-    products: m.products ?? post?.products.map((p) => p.name) ?? [],
+    products: await productNames(id, m),
+    reviewed: review.reviewed,
+    suggestions: review.suggestions,
+    suggestError: review.error ?? null,
     images: m.images.map((img) => ({ ...img, ...inboxState(img, index, blocked), missing: !photoFile(id, img.sha256, img.file, index) })),
   };
 }
@@ -110,6 +150,8 @@ async function registerPhotos(id: string, choices: PhotoChoice[]): Promise<numbe
   }
   await writeFile(INDEX, JSON.stringify(LibraryIndex.parse(plan.index), null, 2) + "\n");
   await writeFile(BLOCKED, JSON.stringify(BlockedList.parse(plan.blocked), null, 2) + "\n");
+  // 고르지 않은 사진(건너뛰기)까지 확인한 것으로 남깁니다
+  await writeReview(id, { ...(await readReview(id)), reviewed: true });
   return choices.length;
 }
 
@@ -180,6 +222,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   } else if (req.method === "POST" && post?.[2] === "/make") {
     const busy = [...runs].find(([, r]) => r.running);
     if (busy) return json(res, 409, { error: `${busy[0]} 를 만드는 중입니다. 한 번에 하나만 만듭니다` });
+    const ready = await photosReady(post[1]!);
+    if (!ready.ok) return json(res, ready.status, { error: ready.error, needsReview: ready.status === 409 });
     startMake(post[1]!);
     json(res, 202, { ok: true });
   } else if (req.method === "POST" && post?.[2] === "/reveal") {
@@ -205,10 +249,13 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     json(res, 200, await photoDetail(post[1]!));
   } else if (req.method === "POST" && post?.[2] === "/collect") {
     const { code, log } = await collectPhotos(post[1]!);
-    json(res, code === 0 ? 200 : 500, code === 0 ? { ok: true } : { error: `사진을 받지 못했습니다\n${log}` });
+    if (code !== 0) return json(res, 500, { error: `사진을 받지 못했습니다\n${log}` });
+    await ensureSuggestions(post[1]!);
+    json(res, 200, { ok: true });
   } else if (req.method === "POST" && post?.[2] === "/photos") {
     const { choices } = await readBody(req);
-    if (!Array.isArray(choices) || choices.length === 0) return json(res, 400, { error: "등록할 사진을 고르세요" });
+    // 빈 목록 = 전부 건너뛰고 확인 완료
+    if (!Array.isArray(choices)) return json(res, 400, { error: "choices 는 목록이어야 합니다" });
     try {
       json(res, 200, { registered: await registerPhotos(post[1]!, choices as PhotoChoice[]) });
     } catch (e) {

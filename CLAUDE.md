@@ -127,7 +127,7 @@ MVP 8단계와 각 완료 기준은 계획서의 "MVP 단계와 완료 기준"�
 - 대본 생성(확인용): `node --env-file=.env scripts/make-script.ts [글번호...]` (fixture → `jobs/<글번호>/post.json`, `script.json`)
 - 클립 생성:  `pnpm clip make <글번호|URL...> [--from=ingest|script|tts|render|upload]` → `jobs/<글번호>/out.mp4`(네이버)·`sns/out.mp4`(쇼츠·릴스·틱톡), 플랫폼별 `upload.md`. `--from` 이 없으면 산출물이 빠진 첫 단계부터
 - 원고 목록 가져오기: `node scripts/import-post-list.ts docs/soolmong-post-list.md` → `posts/index.json` (목록을 고친 뒤 다시 실행)
-- 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 사진 가져오기·확인·등록(`library/`) → 영상 만들기(`clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
+- 대시보드:  `pnpm clip ui` → http://localhost:4321 (127.0.0.1 전용). 원고 목록·제작 상태 → 영상 만들기(그 글 사진을 받아 Claude 가 분류 제안 → 사람이 확인·등록(`library/`) → `clip make` 실행) → 두 버전 미리보기 → 플랫폼별 복사·업로드 페이지·업로드 기록
 
 ---
 

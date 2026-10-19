@@ -55,6 +55,8 @@ export async function make(input: string, from?: string): Promise<void> {
       const blocked = BlockedList.parse(await readJson(join(ROOT, "library/blocked.json")));
       const recentRefs = others(await readLog(usageFile), postId, RECENT.clips).flatMap((l) => l.refs ?? []);
       const input = { postId, category: post.category, storePick: intentOf(post) === "store_pick", recentRefs };
+      // 다른 글 사진으로 조용히 넘어가지 않도록 알립니다 (context-notes 2026-10-19)
+      if (!index.images.some((i) => i.postId === postId)) console.log("  ⚠ 이 글에 등록된 사진이 없어 공용 무드컷·글자 카드를 씁니다 (대시보드 사진 카드에서 확인)");
       const hooks = others(await readLog(hooksFile), postId, RECENT.hooks).flatMap((l) => (l.hook ? [l.hook] : []));
       try {
         let result, images;
