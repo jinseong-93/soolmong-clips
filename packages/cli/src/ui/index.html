@@ -33,6 +33,8 @@
   .badge { border-radius: 4px; padding: 0 6px; font-size: 11px; background: var(--track); color: var(--sub); }
   .badge.done { background: var(--accent); color: var(--bg); }
   .badge.run { outline: 1px solid var(--accent); color: var(--accent); }
+  .badge.upchk { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+  .badge.upchk input { margin: 0; width: 11px; height: 11px; }
   main { overflow-y: auto; padding: 24px 32px; }
   .empty { color: var(--sub); margin-top: 40vh; text-align: center; }
   .card { background: var(--card); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
@@ -143,7 +145,9 @@ function renderList() {
       p.products > 1 ? h("span", { class: "badge" }, `제품 ${p.products}개`) : null,
       p.shoppingConnect ? "💰" : null,
       h("span", {}, `${p.date} · 조회 ${p.views.toLocaleString()}`),
-      p.uploaded ? h("span", { class: "badge done" }, "✓ 업로드") : null,
+      // 목록에서 바로 체크합니다. 행 클릭(상세 열기)과 겹치지 않게 막습니다
+      p.state === "done" ? h("label", { class: `badge upchk ${p.uploaded ? "done" : ""}`, onclick: (e) => e.stopPropagation() },
+        h("input", { type: "checkbox", checked: p.uploaded, onchange: (e) => saveUpload(p.postId, e.target.checked) }), "업로드") : null,
     ))));
 }
 
@@ -323,7 +327,7 @@ async function saveUpload(id, uploaded) {
   try { await api(`/api/posts/${id}/upload`, { uploaded }); } catch (e) { return toast(e.message); }
   toast(uploaded ? "업로드 완료로 체크" : "체크 해제");
   await loadList();
-  await renderDetail();
+  if (selected) await renderDetail();
 }
 
 for (const el of ["q", "f", "sc"]) $(el).addEventListener("input", renderList);
